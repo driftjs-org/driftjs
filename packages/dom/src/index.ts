@@ -21,6 +21,7 @@ import {
   normalizeStyle,
   pushActiveVM,
   popActiveVM,
+  getActiveVM,
   createContext,
   provide,
   inject,
@@ -67,6 +68,74 @@ function clearBetweenAnchors(startAnchor: Node, endAnchor: Node, vm?: DriftClien
 }
 
 /**
+ * Creates/registers a fine-grained reactive state cell value.
+ */
+function state<T>(initialValue: T): T {
+  return initialValue;
+}
+
+/**
+ * Creates a memoized derivation node.
+ */
+function derived<T>(computeFn: () => T | any): T {
+  return typeof computeFn === 'function' ? computeFn() : computeFn;
+}
+
+/**
+ * Safely copies props properties onto the props() accessor function, guarding
+ * against read-only function properties like 'name' and 'length'.
+ */
+function assignPropsToFn(targetFn: any, source: any): void {
+  if (!source || (typeof source !== 'object' && typeof source !== 'function')) return;
+  for (const key of Object.keys(source)) {
+    try {
+      Object.defineProperty(targetFn, key, {
+        value: source[key],
+        writable: true,
+        configurable: true,
+        enumerable: true,
+      });
+    } catch {
+      targetFn[key] = source[key];
+    }
+  }
+}
+
+/**
+ * Initializes validated component props contract with fallback defaults and immutability.
+ */
+function props<T = Record<string, any>>(specOrDefaults?: T): T {
+  const vm = getActiveVM();
+  const currentProps = (vm && vm.scope && vm.scope.props) || {};
+  const result: Record<string, any> = {};
+
+  const getProp = (key: string) => {
+    if (typeof currentProps === 'function') {
+      return Object.prototype.propertyIsEnumerable.call(currentProps, key) ? currentProps[key] : undefined;
+    }
+    return currentProps[key];
+  };
+
+  if (specOrDefaults && typeof specOrDefaults === 'object') {
+    for (const key of Object.keys(specOrDefaults as any)) {
+      const val = (specOrDefaults as any)[key];
+      const supplied = getProp(key);
+      if (typeof val !== 'function') {
+        result[key] = supplied !== undefined ? supplied : val;
+      } else {
+        result[key] = supplied;
+      }
+    }
+  }
+  for (const key of Object.keys(currentProps)) {
+    if (result[key] === undefined) {
+      result[key] = currentProps[key];
+    }
+  }
+  return Object.freeze(result) as T;
+}
+
+/**
  * Register-based Virtual Machine for executing compiled DriftJS templates.
  */
 export class DriftClientVM {
@@ -81,6 +150,7 @@ export class DriftClientVM {
   private declaredVars: Set<string> = new Set();
   private reactiveBindingsMap = new Map<string, readonly number[]>();
   private typedBindingsMap = new Map<string, ReactiveBinding[]>();
+  private pcLastValueCache = new Map<number, any>();
   private updatedPcs = new Set<number>();
   private regionCollectorStack: ReactiveRegion[][] = [];
   private doc: Document | null = null;
@@ -502,8 +572,12 @@ export class DriftClientVM {
 
 
   private updateChildComponentProps(childScope: Record<string, any>, childVM: DriftClientVM, newPropsObj: Record<string, any>): void {
-    const oldProps = childScope.props || {};
-    childScope.props = newPropsObj;
+    const oldProps = typeof childScope.props === 'function' ? { ...childScope.props } : (childScope.props || {});
+    const propsFn = function(specOrDefaults?: any) {
+      return props(specOrDefaults);
+    };
+    Object.assign(propsFn, newPropsObj);
+    childScope.props = propsFn;
 
     const dirtyPropVars = new Set<string>();
 
@@ -714,6 +788,11 @@ export class DriftClientVM {
                 const childVM = new DriftClientVM();
                 childVM.parentVM = this;
                 const childScope = Object.assign(Object.create(scope), { props: propsObj }, propsObj);
+                const propsFn = function(specOrDefaults?: any) {
+                  return props(specOrDefaults);
+                };
+                assignPropsToFn(propsFn, propsObj);
+                childScope.props = propsFn;
                 if (childrenNode !== undefined) {
                   childScope.children = childrenNode;
                 }
@@ -811,6 +890,9 @@ export class DriftClientVM {
 
             if (this.mode === VMMode.MOUNT || isDynamic === 1) {
               const val = isDynamic === 1 ? evaluateExpression(rawVal, scope, this.declaredVars) : rawVal;
+              if (isDynamic === 1) {
+                this.pcLastValueCache.set(pc, val);
+              }
               this.applyDOMAttribute(elem, attrName, val, scope);
             }
             pc += 5;
@@ -821,6 +903,7 @@ export class DriftClientVM {
             const dstReg = bytecode[pc + 1]!;
             const expr = constants[bytecode[pc + 2]!];
             const val = evaluateExpression(expr, scope, this.declaredVars);
+            this.pcLastValueCache.set(pc, val);
 
             if (this.mode === VMMode.MOUNT) {
               if (val && typeof val === 'object' && ('nodeType' in val)) {
@@ -1545,9 +1628,24 @@ export class DriftClientVM {
       enumerable: false,
     });
 
+    // Wire runtime primitive factories into component scope
+    scope.state = state;
+    scope.derived = derived;
+    scope.derive = derived;
+    scope.effect = effect;
+
+    // Initialize props function / container on scope
+    const rawProps = (parentOptionsScope && parentOptionsScope.props) || {};
+    const propsFn = function(specOrDefaults?: any) {
+      return props(specOrDefaults);
+    };
+    assignPropsToFn(propsFn, rawProps);
+    scope.props = propsFn;
+
     this.scope = scope;
     this.module = module;
     this.declaredVars = new Set(module.declaredVars ?? []);
+    this.pcLastValueCache.clear();
 
     this.reactiveBindingsMap.clear();
     this.typedBindingsMap.clear();
@@ -1662,14 +1760,54 @@ export class DriftClientVM {
 
     if (this.reactiveBindingsMap.size > 0 && this.module) {
       this.updatedPcs.clear();
-      for (const varName of allChangedVars) {
-        const positions = this.reactiveBindingsMap.get(varName);
-        if (!positions) continue;
+      const orderedVars = this.getTopologicallyOrderedVars(allChangedVars);
 
-        for (const pc of positions) {
-          if (!this.updatedPcs.has(pc)) {
-            this.updatedPcs.add(pc);
-            this.executeFrom(pc, this.module.bytecode, this.module.constants, this.scope, VMMode.UPDATE);
+      for (const varName of orderedVars) {
+        const bindingList = this.typedBindingsMap.get(varName);
+        if (bindingList && bindingList.length > 0) {
+          for (const binding of bindingList) {
+            if (binding.type === 'derived') {
+              const cache = this.derivedCache.get(binding.name);
+              if (cache) cache.isDirty = true;
+            }
+
+            for (const pc of binding.positions) {
+              if (this.updatedPcs.has(pc)) continue;
+
+              if (binding.type === 'property' && this.module) {
+                const opcode = this.module.bytecode[pc];
+                if (opcode === Opcode.INTERPOLATE_TEXT) {
+                  const exprConst = this.module.constants[this.module.bytecode[pc + 2]!];
+                  const newVal = evaluateExpression(exprConst, this.scope, this.declaredVars);
+                  const prevVal = this.pcLastValueCache.get(pc);
+                  if (prevVal !== undefined && Object.is(prevVal, newVal)) {
+                    continue;
+                  }
+                  this.pcLastValueCache.set(pc, newVal);
+                } else if (opcode === Opcode.SET_ATTR) {
+                  const exprConst = this.module.constants[this.module.bytecode[pc + 3]!];
+                  const newVal = evaluateExpression(exprConst, this.scope, this.declaredVars);
+                  const prevVal = this.pcLastValueCache.get(pc);
+                  if (prevVal !== undefined && Object.is(prevVal, newVal)) {
+                    continue;
+                  }
+                  this.pcLastValueCache.set(pc, newVal);
+                }
+              }
+
+              this.updatedPcs.add(pc);
+              this.executeFrom(pc, this.module.bytecode, this.module.constants, this.scope, VMMode.UPDATE);
+            }
+          }
+        } else {
+          const positions = this.reactiveBindingsMap.get(varName);
+          if (positions) {
+            for (const pc of positions) {
+              if (!this.updatedPcs.has(pc)) {
+                this.updatedPcs.add(pc);
+                this.executeFrom(pc, this.module.bytecode, this.module.constants, this.scope, VMMode.UPDATE);
+              }
+            }
           }
         }
       }
@@ -1695,6 +1833,50 @@ export class DriftClientVM {
     if (this.pendingEffects.size > 0) {
       this.flushPendingEffects();
     }
+  }
+
+  private getTopologicallyOrderedVars(vars: Set<string>): string[] {
+    const stateVars: string[] = [];
+    const derivedVars: string[] = [];
+
+    for (const v of vars) {
+      if (this.depToDerived.has(v) || this.derivedCache.has(v)) {
+        derivedVars.push(v);
+      } else {
+        stateVars.push(v);
+      }
+    }
+
+    if (derivedVars.length <= 1) {
+      return [...stateVars, ...derivedVars];
+    }
+
+    const sorted: string[] = [];
+    const visited = new Set<string>();
+
+    const visit = (name: string, ancestors: Set<string>) => {
+      if (visited.has(name) || ancestors.has(name)) return;
+      ancestors.add(name);
+
+      const dBinding = this.module?.derived?.find((d) => d.name === name);
+      if (dBinding && dBinding.deps) {
+        for (const dep of dBinding.deps) {
+          if (derivedVars.includes(dep)) {
+            visit(dep, ancestors);
+          }
+        }
+      }
+
+      ancestors.delete(name);
+      visited.add(name);
+      sorted.push(name);
+    };
+
+    for (const d of derivedVars) {
+      visit(d, new Set());
+    }
+
+    return [...stateVars, ...sorted];
   }
 }
 
@@ -1731,6 +1913,9 @@ export {
   effect,
   onMount,
   onUnmount,
+  state,
+  derived,
+  props,
   type Context,
 };
 

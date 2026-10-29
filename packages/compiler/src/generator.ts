@@ -175,7 +175,7 @@ export class DriftGenerator {
         return !(
           decl.init?.type === 'CallExpression' &&
           decl.init.callee?.type === 'Identifier' &&
-          decl.init.callee.name === 'derive'
+          (decl.init.callee.name === 'derived' || decl.init.callee.name === 'derive')
         );
       });
       if (nonDerivedDecls.length === 0) return null;

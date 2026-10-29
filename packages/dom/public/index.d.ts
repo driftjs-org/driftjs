@@ -13,6 +13,10 @@ declare module 'driftjs-dom' {
     type Context,
   } from 'driftjs-shared';
 
+  export function state<T>(initialValue: T): T;
+  export function derived<T>(computeFn: () => T | any): T;
+  export function props<T = Record<string, any>>(specOrDefaults?: T): T;
+
   // Bytecode Opcodes & VM Types
   export enum Opcode {
     RETURN = 0x00,

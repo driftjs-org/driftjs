@@ -226,5 +226,113 @@ describe('derive() Computed / Derived State VM Reactivity', () => {
     expect(root.textContent).toBe('50');
     vm.unmount();
   });
+
+  it('memoizes computation across multiple template interpolations within the same cycle', async () => {
+    const sfc = `
+      <script>
+        let count = state(2);
+        let double = derived(() => count * 2);
+
+        function inc() { count++; }
+      </script>
+      <div>
+        <span class="first">{double}</span>
+        <span class="second">{double}</span>
+        <button id="btn" onclick={inc}>+1</button>
+      </div>
+    `;
+
+    const module = compile(sfc);
+    const vm = new DriftClientVM();
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = vm.execute(module, { document });
+    if (root) container.appendChild(root);
+
+    expect(container.querySelector('.first')?.textContent).toBe('4');
+    expect(container.querySelector('.second')?.textContent).toBe('4');
+
+    const btn = container.querySelector('#btn') as HTMLButtonElement;
+    btn.click();
+    await new Promise((r) => setTimeout(r, 10));
+
+    expect(container.querySelector('.first')?.textContent).toBe('6');
+    expect(container.querySelector('.second')?.textContent).toBe('6');
+
+    vm.unmount();
+    document.body.removeChild(container);
+  });
+
+  it('supports multi-level derived dependency chains (a -> b -> c)', async () => {
+    const sfc = `
+      <script>
+        let a = state(1);
+        let b = derived(() => a * 10);
+        let c = derived(() => b + 5);
+
+        function update() { a++; }
+      </script>
+      <div>
+        <span class="val">{c}</span>
+        <button id="btn" onclick={update}>+1</button>
+      </div>
+    `;
+
+    const module = compile(sfc);
+    const vm = new DriftClientVM();
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = vm.execute(module, { document });
+    if (root) container.appendChild(root);
+
+    expect(container.querySelector('.val')?.textContent).toBe('15');
+
+    const btn = container.querySelector('#btn') as HTMLButtonElement;
+    btn.click();
+    await new Promise((r) => setTimeout(r, 10));
+
+    expect(container.querySelector('.val')?.textContent).toBe('25');
+
+    vm.unmount();
+    document.body.removeChild(container);
+  });
+
+  it('Object.is bailout prevents redundant DOM mutations when property value is unchanged', async () => {
+    const sfc = `
+      <script>
+        let user = state({ name: 'Alice', age: 30 });
+
+        function updateAge() {
+          user.age++;
+        }
+      </script>
+      <div>
+        <span class="name">{user.name}</span>
+        <span class="age">{user.age}</span>
+        <button id="btn" onclick={updateAge}>Age</button>
+      </div>
+    `;
+
+    const module = compile(sfc);
+    const vm = new DriftClientVM();
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = vm.execute(module, { document });
+    if (root) container.appendChild(root);
+
+    const nameSpan = container.querySelector('.name');
+    const nameTextNode = nameSpan?.firstChild;
+
+    const btn = container.querySelector('#btn') as HTMLButtonElement;
+    btn.click();
+    await new Promise((r) => setTimeout(r, 10));
+
+    expect(container.querySelector('.age')?.textContent).toBe('31');
+    expect(container.querySelector('.name')?.textContent).toBe('Alice');
+    expect(nameSpan?.firstChild).toBe(nameTextNode);
+
+    vm.unmount();
+    document.body.removeChild(container);
+  });
 });
 

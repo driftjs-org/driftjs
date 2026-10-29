@@ -16,7 +16,12 @@ declare module 'driftjs-ssr' {
 
   export interface SSRExecutionOptions {
     readonly scope?: Record<string, any> | undefined;
+    readonly props?: Record<string, any> | undefined;
   }
+
+  export function state<T>(initialValue: T): T;
+  export function derived<T>(computeFn: () => T | any): T;
+  export function props<T = Record<string, any>>(specOrDefaults?: T): T;
 
   export interface StreamOptions extends SSRExecutionOptions {
     readonly onShellReady?: (() => void) | undefined;

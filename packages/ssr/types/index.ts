@@ -1,5 +1,6 @@
 export interface SSRExecutionOptions {
   readonly scope?: Record<string, any> | undefined;
+  readonly props?: Record<string, any> | undefined;
 }
 
 export interface StreamOptions extends SSRExecutionOptions {

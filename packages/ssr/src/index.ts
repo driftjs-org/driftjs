@@ -6,6 +6,7 @@ import {
   normalizeStyle,
   pushActiveVM,
   popActiveVM,
+  getActiveVM,
   resolveIterable,
   VOID_ELEMENTS,
   createContext,
@@ -24,6 +25,74 @@ import {
 } from "driftjs-shared";
 import type { SSRExecutionOptions, StreamOptions, DriftStream, ServerNode, IslandRenderOptions } from "../types/index.js";
 
+/**
+ * Safely copies props properties onto the props() accessor function, guarding
+ * against read-only function properties like 'name' and 'length'.
+ */
+function assignPropsToFn(targetFn: any, source: any): void {
+  if (!source || (typeof source !== 'object' && typeof source !== 'function')) return;
+  for (const key of Object.keys(source)) {
+    try {
+      Object.defineProperty(targetFn, key, {
+        value: source[key],
+        writable: true,
+        configurable: true,
+        enumerable: true,
+      });
+    } catch {
+      targetFn[key] = source[key];
+    }
+  }
+}
+
+/**
+ * Synchronous state cell value for SSR execution.
+ */
+function state<T>(initialValue: T): T {
+  return initialValue;
+}
+
+/**
+ * Synchronous derived computation for SSR execution.
+ */
+function derived<T>(computeFn: () => T | any): T {
+  return typeof computeFn === 'function' ? computeFn() : computeFn;
+}
+
+/**
+ * Initializes component props contract with fallback defaults and immutability for SSR.
+ */
+function props<T = Record<string, any>>(specOrDefaults?: T): T {
+  const vm = getActiveVM();
+  const currentProps = (vm && vm.scope && vm.scope.props) || {};
+  const result: Record<string, any> = {};
+
+  const getProp = (key: string) => {
+    if (typeof currentProps === 'function') {
+      return Object.prototype.propertyIsEnumerable.call(currentProps, key) ? currentProps[key] : undefined;
+    }
+    return currentProps[key];
+  };
+
+  if (specOrDefaults && typeof specOrDefaults === 'object') {
+    for (const key of Object.keys(specOrDefaults as any)) {
+      const val = (specOrDefaults as any)[key];
+      const supplied = getProp(key);
+      if (typeof val !== 'function') {
+        result[key] = supplied !== undefined ? supplied : val;
+      } else {
+        result[key] = supplied;
+      }
+    }
+  }
+  for (const key of Object.keys(currentProps)) {
+    if (result[key] === undefined) {
+      result[key] = currentProps[key];
+    }
+  }
+  return Object.freeze(result) as T;
+}
+
 export * from "../types/index.js";
 export {
   createContext,
@@ -35,6 +104,9 @@ export {
   onMount,
   onUnmount,
   type Context,
+  state,
+  derived,
+  props,
 };
 
 const FORBIDDEN_SCOPE_KEYS = new Set(['__proto__', 'constructor', 'prototype', '__drift_mark_dirty__']);
@@ -78,7 +150,7 @@ function populateAsyncValue(
 export class DriftServerVM {
   private static readonly MAX_REGISTERS = 256;
   private readonly registers: ServerNode[] = new Array(DriftServerVM.MAX_REGISTERS);
-  private scope: Record<string, any> = {};
+  public scope: Record<string, any> = {};
   private declaredVars: Set<string> = new Set();
   public parentVM: DriftServerVM | null = null;
   public contextMap = new Map<symbol | string, any>();
@@ -119,6 +191,29 @@ export class DriftServerVM {
       Object.create(parentScope),
       module.scope
     );
+
+    Object.defineProperty(this.scope, '__drift_mark_dirty__', {
+      value: () => {},
+      writable: false,
+      configurable: false,
+      enumerable: false,
+    });
+
+    // Wire runtime primitive factories into component scope
+    this.scope.state = state;
+    this.scope.derived = derived;
+    this.scope.derive = derived;
+    this.scope.effect = () => {};
+    this.scope.onMount = () => {};
+    this.scope.onUnmount = () => {};
+
+    // Initialize props function / container on scope
+    const rawProps = (options.props) || (parentScope && parentScope.props) || {};
+    const propsFn = function(specOrDefaults?: any) {
+      return props(specOrDefaults);
+    };
+    assignPropsToFn(propsFn, rawProps);
+    this.scope.props = propsFn;
 
     if (module.derived && module.derived.length > 0) {
       for (const d of module.derived) {
@@ -188,6 +283,11 @@ export class DriftServerVM {
               const subVm = new DriftServerVM();
               subVm.parentVM = this;
               const childScope = Object.assign(Object.create(this.scope), { props: propsObj }, propsObj);
+              const propsFn = function(specOrDefaults?: any) {
+                return props(specOrDefaults);
+              };
+              assignPropsToFn(propsFn, propsObj);
+              childScope.props = propsFn;
               if (childrenNode !== undefined) {
                 childScope.children = childrenNode;
               }

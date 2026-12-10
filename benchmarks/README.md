@@ -1,122 +1,71 @@
-# DriftJS Benchmark Suite
+# DriftJS Feature-Wise Benchmark Suite
 
-> **Note:** This benchmark suite is a local, custom implementation modeled after the official [`js-framework-benchmark`](https://github.com/krausest/js-framework-benchmark) architecture. It is designed to rigorously benchmark, validate, and track the performance characteristics of different versions of **DriftJS** as the engine evolves, while comparing against other modern web UI frameworks.
-
----
-
-## Overview
-
-The DriftJS benchmark suite measures real-world browser performance across three core categories:
-
-1. **CPU Durations** — DOM operations (creation, replacement, partial updates, row selection, swapping, deletion, batch creation, appending, and clearing).
-2. **Memory Footprint** — JavaScript heap consumption measured via Chrome DevTools Protocol (`HeapProfiler`) with explicit garbage collection cycles.
-3. **Startup & Bundle Metrics** — Raw bundle sizes on disk, gzip-compressed transfer sizes, and First Contentful Paint (FCP) timings.
+The DriftJS Feature-Wise Benchmark Suite measures real runtime, server-rendering, hydration, routing, memory, and AOT compilation performance across DriftJS's core feature pillars—both standalone (`--frameworks=drift`) and comparatively against Vanilla JS, React 19, SolidJS, Svelte 5, and Vue 3.5.
 
 ---
 
-## Directory Structure
+## Feature Categories
 
-```
-benchmarks/
-├── common/                  # Shared styling and layout assets
-│   └── main.css
-├── frameworks/              # Implementations of the standard benchmark table
-│   ├── angular/             # Angular 22 implementation
-│   ├── drift/               # DriftJS Single File Component implementation
-│   ├── ember/               # Ember 7.2 implementation
-│   ├── react/               # React 19 implementation
-│   ├── solid/               # SolidJS 1.9 implementation
-│   ├── svelte/              # Svelte 5 implementation
-│   ├── vanilla/             # Vanilla JavaScript baseline implementation
-│   └── vue/                 # Vue 3.5 implementation
-├── runner/                  # Benchmark orchestration engine
-│   ├── app/                 # TypeScript + Vite web dashboard displaying results
-│   │   ├── index.html
-│   │   ├── package.json
-│   │   └── src/
-│   ├── src/                 # Playwright runner logic, metrics, and CLI
-│   │   ├── benchmarks.ts    # Benchmark definitions, runs, and warmup configuration
-│   │   ├── cli.ts           # Command-line interface and argument parser
-│   │   ├── frameworks.ts    # Target framework definitions and ports
-│   │   ├── reporter.ts      # JSON reporting and results serialization
-│   │   ├── runner.ts        # Playwright execution loop and statistical aggregation
-│   │   ├── server.ts        # Automated local Vite servers for each framework
-│   │   ├── stats.ts         # Statistical calculation (arithmetic mean)
-│   │   └── types.ts         # Type definitions
-│   └── package.json
-├── run-benchmarks.sh        # High-performance runner script (sets CPU governor & starts dashboard)
-├── package.json
-└── README.md
-```
+### 1. Basic Reactivity
+- **`basic-text-patch`**: In-place text interpolation (`{count}`), verifying `Text` node identity preservation.
+- **`basic-attr-patch`**: Dynamic class, style, and `data-*` attribute patching across 500 elements.
+- **`basic-batching`**: Synchronous burst of 500 `state()` mutations coalesced via `queueMicrotask`, verified via `MutationObserver`.
+- **`basic-object-mutation`**: Nested member mutations (`user.score++`) and `Object.is` unchanged-value short-circuiting.
 
----
+### 2. Computed Reactivity
+- **`computed-diamond`**: Root `state()` fanning through 32 intermediate `derive()` nodes into a leaf `derive()`, verifying zero glitches and exact evaluation counts.
+- **`computed-deep-chain`**: 200-level sequential `derive()` cascade propagation.
+- **`computed-memo-cache`**: Expensive `derive()` memoization while unrelated state mutates 200 times.
 
-## Included Benchmarks
+### 3. Effects and Lifecycle
+- **`effect-sync-execution`**: Reactive `effect()` re-runs with cleanup teardown callbacks.
+- **`effect-mount-unmount-churn`**: 60 mount/unmount cycles of 25 child `.drift` components tracking `DriftClientVM.activeVMCount`.
 
-### 1. CPU Benchmarks (Measured in `ms`)
+### 4. Context and Props
+- **`context-deep-tree`**: 50-level nested component tree providing `createContext` at root and injecting solely at leaf.
+- **`context-subtree-override`**: Root provider with mid-tree subtree override across 200 consumers.
+- **`props-children-projection`**: Immutable `props()` contracts and `{children}` slot projection across 200 cards.
+- **`comp-mount-instances`**: Mounting 1,000 discrete child component instances with local reactive state.
 
-| Benchmark                                | Description                                                             | Default Measured Runs | Default Warmup Runs |
-| :--------------------------------------- | :---------------------------------------------------------------------- | :-------------------: | :-----------------: |
-| **01. Create 1,000 rows**          | Creates 1,000 table rows upon clicking`#run`                          |          15          |          0          |
-| **02. Replace 1,000 rows**         | Replaces all 1,000 rows with 1,000 new rows upon clicking`#run`       |          15          |          5          |
-| **03. Update every 10th row (1k)** | Mutates every 10th row label in a 1k-row table upon clicking`#update` |          15          |          5          |
-| **04. Select row (1k)**            | Highlights the 2nd row in a 1k-row table upon clicking the row          |          25          |          5          |
-| **05. Swap rows (1k)**             | Swaps row 2 and row 999 in a 1k-row table upon clicking`#swaprows`    |          15          |          5          |
-| **06. Remove single row (1k)**     | Removes the 2nd row from a 1k-row table upon clicking`.remove`        |          15          |          5          |
-| **07. Create 10,000 rows**         | Renders a large 10,000-row table on an empty canvas                     |          15          |          0          |
-| **08. Append 1,000 rows to 1k**    | Appends 1,000 rows to an existing 1,000-row table (2,000 rows total)    |          15          |          0          |
-| **09. Clear 1,000 rows**           | Clears all rows from a 1,000-row table                                  |          15          |          0          |
+### 5. Control Flow and INP
+- **`flow-if-toggle`**: 100 conditional `@if / @else if / @else` regions toggled across 30 cycles.
+- **`flow-switch-branches`**: 8-way `@switch / @case / @default` view transitions.
+- **`flow-for-keyed-lis`**: 1,000-row keyed `@for` row patching and deterministic LIS shuffle (`created_nodes === 0`).
+- **`flow-async-blocks`**: 50 concurrent `@async / @fallback / @catch` promise boundaries.
+- **`inp-live-filter`**: Real `PerformanceObserver` (`event`) INP during live 2,000-entry dictionary filtering.
 
-### 2. Memory Benchmarks (Measured in `MB`)
+### 6. SSR and Hydration
+- **`ssr-render-string`**: Headless `renderToString` throughput (`req/s`, `p99`, RSS delta, HTML bytes).
+- **`ssr-render-stream`**: Real `ReadableStream` `renderToStream` TTFB and completion latency.
+- **`hydr-full-page`**: In-place client `hydrate()` over 500 pre-rendered server HTML items (`recreated_dom_nodes` via `MutationObserver`, TBT via `longtask`).
+- **`hydr-selective-islands`**: DriftJS `hydrateOnInteraction` deferred island setup and wake latency.
 
-- **21. Ready Memory** — JS Heap memory immediately after initial page load (1 run, 0 warmup).
-- **22. Run Memory (1k rows)** — JS Heap memory after rendering 1,000 rows (1 run, 0 warmup).
-- **25. Run-Clear Memory** — JS Heap memory after cycling creation and clearing of 1,000 rows 5 times (1 run, 0 warmup).
+### 7. Router and Memory
+- **`router-navigation`**: 200 `driftjs-router` (`createRouter` + `RouterView`) transitions followed by CDP `HeapProfiler.collectGarbage()`.
+- **`mem-sustained-churn`**: 100 rounds of 200-item list/component churn followed by CDP GC heap delta measurement.
 
-### 3. Startup & Size Benchmarks
-
-- **41. Uncompressed Size (`kB`)** — Total uncompressed JavaScript asset size on & Acknowledgementdisk (1 run, 0 warmup).
-- **42. Compressed Size (`kB`)** — Gzip-compressed JavaScript transfer size (1 run, 0 warmup).
-- **43. First Paint (`ms`)** — Time to First Contentful Paint / Initial Paint (3 runs, 1 warmup).
+### 8. Compiler and Build
+- **`compiler-aot-throughput`**: Real `compile()` and `compileToESM()` throughput across small, medium, and large `.drift` SFCs.
+- **`compiler-bundle-scaling`**: Real `vite build` output comparison between 1-component and 25-component apps.
+- **`compiler-cold-build`**: Real timed `vite build` duration and emitted JS footprint.
 
 ---
 
 ## Running Benchmarks
 
-### Option A: High Performance Mode (Recommended)
-
-Sets your CPU frequency governor / power profile to `performance` mode, runs the complete test matrix across all frameworks, and automatically starts the Vite web results dashboard:
-
 ```bash
-# From repository root
-pnpm run bench:perf
+# Build all packages & framework targets first
+pnpm build
 
-# Or execute script directly
+# Run full feature-wise benchmark suite across all frameworks
 ./benchmarks/run-benchmarks.sh
-```
 
-### Option B: Standard CLI Runner
+# Run DriftJS-only feature benchmarks quickly
+./node_modules/.bin/tsx benchmarks/runner/src/cli-runner.ts --frameworks=drift --iterations=3
 
-```bash
-# Run all benchmarks across all frameworks
-pnpm bench
+# Filter by feature category or specific scenarios
+./node_modules/.bin/tsx benchmarks/runner/src/cli-runner.ts --categories=basic_reactivity,computed_reactivity --frameworks=drift,solid,svelte
 
-# Filter specific frameworks
-pnpm bench --frameworks vanilla,drift,react
-
-# Filter specific benchmarks
-pnpm bench --benchmarks 01_run1k,02_replace1k
-
-# Run in headed browser mode
-pnpm bench --headed
-```
-
----
-
-## Results Dashboard
-
-The benchmark results are outputted to `benchmarks/runner/app/public/results.json`. You can launch the interactive dashboard at any time to review and inspect results:
-
-```bash
-pnpm --filter driftjs-benchmark-app dev
+# Launch interactive results dashboard
+pnpm bench:dashboard
 ```

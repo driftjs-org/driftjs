@@ -1,0 +1,65 @@
+<script>
+  import { DriftClientVM } from 'driftjs-dom';
+  import { createMemoryHistory, createRouter, RouterContext, RouterView } from 'driftjs-router';
+  import RouteViewA from './RouteViewA.drift';
+  import RouteViewB from './RouteViewB.drift';
+  import RouteViewC from './RouteViewC.drift';
+  import RouteViewD from './RouteViewD.drift';
+  import RouteViewE from './RouteViewE.drift';
+
+  let status = state('ready');
+  let hops = state(0);
+
+  const paths = ['/a', '/b', '/c', '/d', '/e'];
+  const history = createMemoryHistory('/a');
+  const router = createRouter({
+    history,
+    routes: [
+      { path: '/a', component: RouteViewA },
+      { path: '/b', component: RouteViewB },
+      { path: '/c', component: RouteViewC },
+      { path: '/d', component: RouteViewD },
+      { path: '/e', component: RouteViewE },
+    ],
+  });
+
+  RouterContext.provide(router);
+
+  async function run() {
+    status = 'running';
+    await router.isReady();
+    await Promise.resolve();
+
+    const baseVMs = DriftClientVM.activeVMCount;
+    const t0 = performance.now();
+
+    for (let i = 1; i <= 200; i++) {
+      const target = paths[i % paths.length];
+      await router.push(target);
+    }
+
+    await Promise.resolve();
+    const t1 = performance.now();
+
+    hops = 200;
+    const leaked = Math.max(0, DriftClientVM.activeVMCount - baseVMs);
+
+    if (typeof window !== 'undefined') {
+      window.__BENCH_METRICS__ = {
+        duration_ms: Math.round((t1 - t0) * 100) / 100,
+        leaked_vms: leaked,
+      };
+    }
+
+    status = 'done';
+  }
+</script>
+
+<div data-bench-status={status}>
+  <h2>DriftJS: Router Transitions &amp; Leak Check (200 Hops)</h2>
+  <button data-bench-action="trigger" onclick={run}>Run 200 Transitions</button>
+  <div data-bench-role="output">Hops: {hops}</div>
+  <div data-bench-role="container">
+    <RouterView />
+  </div>
+</div>

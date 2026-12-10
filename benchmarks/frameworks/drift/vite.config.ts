@@ -1,14 +1,12 @@
 import { defineConfig } from 'vite';
-import { vite } from 'driftjs-unplugin';
+import { vite as drift } from 'driftjs-unplugin';
 
 export default defineConfig({
-  plugins: [vite()],
-  optimizeDeps: {
-    rolldownOptions: {},
+  plugins: [drift()],
+  server: {
+    port: 5173,
   },
-  build: {
-    target: 'esnext',
-    minify: 'esbuild',
-    rolldownOptions: {},
+  preview: {
+    port: 5173,
   },
 });

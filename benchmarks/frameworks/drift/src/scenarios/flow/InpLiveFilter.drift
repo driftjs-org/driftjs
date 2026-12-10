@@ -1,0 +1,42 @@
+<script>
+  import { generateDictionary } from 'driftjs-benchmark-core';
+
+  let status = state('ready');
+  let query = state('');
+  const dictionary = generateDictionary(2000, 303);
+
+  let matches = derive(() => {
+    const q = query.toLowerCase().trim();
+    if (!q) return [];
+    const out = [];
+    for (let i = 0; i < dictionary.length; i++) {
+      if (dictionary[i].word.indexOf(q) !== -1) {
+        out.push(dictionary[i]);
+        if (out.length >= 50) break;
+      }
+    }
+    return out;
+  });
+
+  function onInput(e) {
+    query = e.target.value;
+  }
+</script>
+
+<div data-bench-status={status}>
+  <h2>DriftJS: Keystroke INP Under Keyed List Filtering</h2>
+  <input
+    type="text"
+    data-bench-action="input"
+    placeholder="Search dictionary..."
+    oninput={onInput}
+  />
+  <div data-bench-role="output">Matches: {matches.length}</div>
+  <ul>
+    @for (m in matches key m.word) {
+      <li>
+        <strong>{m.word}</strong>: {m.definition}
+      </li>
+    }
+  </ul>
+</div>

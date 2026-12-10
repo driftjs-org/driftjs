@@ -1,0 +1,82 @@
+<script>
+  import { hydrateOnInteraction } from 'driftjs-dom';
+  import { onMount, onUnmount } from 'driftjs-shared';
+  import { renderToString } from 'driftjs-ssr';
+  import HydrIslandCounter from './HydrIslandCounter.drift';
+
+  let status = state('initializing');
+  let outputText = state('50 SSR islands ready');
+  const controllers = [];
+  const islandHtml = renderToString(HydrIslandCounter);
+
+  onMount(() => {
+    queueMicrotask(() => {
+      const host = document.getElementById('islands-host');
+      if (host && !host.hasChildNodes()) {
+        const parts = [];
+        for (let i = 0; i < 50; i++) {
+          parts.push('<div class="island-slot" data-island="' + i + '">' + islandHtml + '</div>');
+        }
+        host.innerHTML = parts.join('');
+      }
+      status = 'ready';
+    });
+  });
+
+  onUnmount(() => {
+    for (const ctrl of controllers) {
+      if (ctrl && ctrl.vm) {
+        ctrl.vm.unmount();
+      }
+    }
+    controllers.length = 0;
+  });
+
+  async function run() {
+    status = 'running';
+    await Promise.resolve();
+
+    const host = document.getElementById('islands-host');
+    const slots = host ? Array.from(host.querySelectorAll('.island-slot')) : [];
+
+    const setupStart = performance.now();
+    for (const slot of slots) {
+      controllers.push(
+        hydrateOnInteraction(HydrIslandCounter, slot, {
+          events: ['click'],
+          replayEvent: true,
+        })
+      );
+    }
+    const setupEnd = performance.now();
+
+    // Wake 10 islands on click
+    const wakeStart = performance.now();
+    for (let i = 0; i < 10 && i < slots.length; i++) {
+      const btn = slots[i].querySelector('.island-btn');
+      if (btn) btn.click();
+    }
+    await Promise.resolve();
+    const wakeEnd = performance.now();
+
+    const initialSetupMs = Math.round((setupEnd - setupStart) * 100) / 100;
+    const totalMs = Math.round((wakeEnd - setupStart) * 100) / 100;
+
+    outputText = 'Deferred 50 islands, woke 10';
+    if (typeof window !== 'undefined') {
+      window.__BENCH_METRICS__ = {
+        duration_ms: totalMs,
+        initial_setup_ms: initialSetupMs,
+      };
+    }
+
+    status = 'done';
+  }
+</script>
+
+<div data-bench-status={status}>
+  <h2>DriftJS: Selective &amp; Island Hydration</h2>
+  <button data-bench-action="trigger" onclick={run}>Register &amp; Wake Islands</button>
+  <div data-bench-role="output">{outputText}</div>
+  <div id="islands-host" data-bench-role="container"></div>
+</div>

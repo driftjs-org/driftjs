@@ -1,0 +1,18 @@
+<script>
+  import { onUnmount } from 'driftjs-shared';
+  import { BenchThemeContext } from './bench-context.js';
+
+  const p = props({ id: 0 });
+  const channel = BenchThemeContext.inject();
+  let theme = state(channel.getValue());
+
+  const unsub = channel.subscribe((next) => {
+    theme = next;
+  });
+
+  onUnmount(() => {
+    unsub();
+  });
+</script>
+
+<span class="theme-consumer" data-id={p.id}>{theme}</span>

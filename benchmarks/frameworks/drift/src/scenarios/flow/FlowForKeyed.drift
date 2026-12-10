@@ -1,0 +1,60 @@
+<script>
+  import { SeededRandom, generateFeed } from 'driftjs-benchmark-core';
+
+  let status = state('ready');
+  let items = state(generateFeed(1000, 101));
+  let highlightTick = state(0);
+  const rng = new SeededRandom(777);
+
+  async function run() {
+    status = 'running';
+    await Promise.resolve();
+
+    // 1. Row-level fast patch without altering array order
+    for (let t = 1; t <= 5; t++) {
+      highlightTick = t;
+      await Promise.resolve();
+    }
+
+    // 2. Measure truly created DOM elements during deterministic keyed LIS shuffle
+    const container = document.querySelector('[data-bench-role="container"]');
+    const initialElements = container ? new Set(Array.from(container.children)) : new Set();
+
+    for (let s = 0; s < 5; s++) {
+      items = rng.shuffle(items);
+      await Promise.resolve();
+    }
+
+    let createdNodes = 0;
+    if (container) {
+      for (const child of Array.from(container.children)) {
+        if (!initialElements.has(child)) {
+          createdNodes++;
+        }
+      }
+    }
+
+    if (typeof window !== 'undefined') {
+      window.__BENCH_METRICS__ = {
+        created_nodes: createdNodes,
+      };
+    }
+
+    status = 'done';
+  }
+</script>
+
+<div data-bench-status={status}>
+  <h2>DriftJS: Keyed Loop &amp; LIS Reconciliation</h2>
+  <button data-bench-action="trigger" onclick={run}>Reconcile 1,000 Rows</button>
+  <div data-bench-role="output">Items: {items.length} (tick {highlightTick})</div>
+  <div data-bench-role="container">
+    @for (item in items key item.id) {
+      <div class={'feed-row feed-' + item.type} data-tick={highlightTick}>
+        <strong>{item.title}</strong>
+        <span>{item.author}</span>
+        <span>Likes: {item.metrics.likes + highlightTick}</span>
+      </div>
+    }
+  </div>
+</div>

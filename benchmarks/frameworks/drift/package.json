@@ -1,19 +1,22 @@
 {
-  "name": "benchmark-drift",
-  "version": "0.0.1",
+  "name": "benchmark-framework-drift",
   "private": true,
+  "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --port 5173",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview --port 5173"
   },
   "dependencies": {
+    "driftjs-benchmark-core": "workspace:*",
+    "driftjs-compiler": "workspace:*",
     "driftjs-dom": "workspace:*",
-    "driftjs-shared": "workspace:*"
+    "driftjs-router": "workspace:*",
+    "driftjs-shared": "workspace:*",
+    "driftjs-ssr": "workspace:*"
   },
   "devDependencies": {
-    "driftjs-compiler": "workspace:*",
     "driftjs-unplugin": "workspace:*",
     "typescript": "7.0.2",
     "vite": "8.3.1"

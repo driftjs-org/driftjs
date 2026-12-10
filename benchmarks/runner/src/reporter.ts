@@ -1,106 +1,175 @@
-import type { BenchmarkReport } from './types.js';
-import { FRAMEWORKS } from './frameworks.js';
-import { computeFactors, computeGeometricMean } from './stats.js';
-import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'fs';
-import { resolve } from 'path';
+/**
+ * @file reporter.ts
+ * Multi-dimensional metric aggregator, radar scorecard generator, and report serializer.
+ */
 
-function normalizeId(id: string): string {
-  return id.toLowerCase().replace(/[^a-z0-9]/g, '');
-}
+import {
+  BENCHMARK_CATEGORIES,
+  CATEGORY_LABELS,
+  SCENARIO_DEFINITIONS,
+  SCENARIO_MAP,
+  calculateStats,
+  normalizeMetricScore,
+  type BenchmarkCategory,
+  type BenchmarkRunResult,
+  type FrameworkId,
+  type RadarScorecard,
+  type ScenarioDefinition,
+} from 'driftjs-benchmark-core';
+import type { BenchmarkSuiteReport, IterationMetrics, RunnerCliOptions } from './types.js';
 
-export function saveReport(report: BenchmarkReport, outputDir: string): { jsonPath: string } {
-  mkdirSync(outputDir, { recursive: true });
-  const jsonPath = resolve(outputDir, 'results.json');
+export class BenchmarkReporter {
+  private rawResults: BenchmarkRunResult[] = [];
 
-  let finalReport = report;
+  recordScenarioResult(
+    framework: FrameworkId,
+    scenario: ScenarioDefinition,
+    iterations: readonly IterationMetrics[]
+  ): BenchmarkRunResult {
+    const rawMetrics: Record<string, number[]> = {};
 
-  if (existsSync(jsonPath)) {
-    try {
-      const existing: BenchmarkReport = JSON.parse(readFileSync(jsonPath, 'utf-8'));
-      if (existing && Array.isArray(existing.tables)) {
-        for (const newTable of report.tables) {
-          const existingTable = existing.tables.find(t => t.category === newTable.category);
-          if (existingTable) {
-            // Merge rows with normalized id matching
-            for (const newRow of newTable.rows) {
-              const normNewId = normalizeId(newRow.id);
-              const existingRow = existingTable.rows.find(r => normalizeId(r.id) === normNewId);
+    for (const metricDef of scenario.metrics) {
+      rawMetrics[metricDef.key] = iterations.map((it) => it[metricDef.key] ?? 0);
+    }
 
-              if (existingRow) {
-                existingRow.id = newRow.id;
-                existingRow.name = newRow.name;
-                existingRow.description = newRow.description;
-                existingRow.unit = newRow.unit;
+    const stats: Record<string, ReturnType<typeof calculateStats>> = {};
+    for (const [key, values] of Object.entries(rawMetrics)) {
+      stats[key] = calculateStats(values);
+    }
 
-                Object.assign(existingRow.values, newRow.values);
-              } else {
-                existingTable.rows.push(newRow);
-              }
-            }
+    const result: BenchmarkRunResult = {
+      framework,
+      scenario: scenario.id,
+      timestamp: Date.now(),
+      passed: true,
+      rawMetrics,
+      stats,
+    };
 
-            // Recalculate factors for all rows against fastest (minimum) value
-            for (const row of existingTable.rows) {
-              row.factors = computeFactors(row.values);
-            }
+    this.rawResults.push(result);
+    return result;
+  }
 
-            // Collect all framework IDs present across rows
-            const presentFrameworkIds = new Set<string>();
-            for (const row of existingTable.rows) {
-              for (const fwId of Object.keys(row.values)) {
-                presentFrameworkIds.add(fwId);
-              }
-            }
+  generateScorecards(frameworks: readonly FrameworkId[]): Record<FrameworkId, RadarScorecard> {
+    const scorecards: Partial<Record<FrameworkId, RadarScorecard>> = {};
 
-            // Recompute geometric mean of all factors in the table for each framework
-            const geometricMean: Record<string, number> = {};
-            for (const fwId of presentFrameworkIds) {
-              const fwFactors = existingTable.rows
-                .map(r => r.factors[fwId])
-                .filter((f): f is number => typeof f === 'number' && Number.isFinite(f));
-              if (fwFactors.length > 0) {
-                geometricMean[fwId] = computeGeometricMean(fwFactors);
-              }
-            }
-            existingTable.geometricMean = geometricMean;
+    const scenarioScores = new Map<string, Map<FrameworkId, number>>();
+    const scenariosMap = new Map<string, BenchmarkRunResult[]>();
 
-            // Sort present frameworks by geometric mean ascending
-            const sortedFwIds = Array.from(presentFrameworkIds).sort((a, b) => {
-              const gmA = geometricMean[a] ?? Infinity;
-              const gmB = geometricMean[b] ?? Infinity;
-              return gmA - gmB;
-            });
+    for (const res of this.rawResults) {
+      const list = scenariosMap.get(res.scenario) ?? [];
+      list.push(res);
+      scenariosMap.set(res.scenario, list);
+    }
 
-            const orderedHeaders = ['Metric / Benchmark', 'Unit'];
-            for (const fwId of sortedFwIds) {
-              const fwDef = FRAMEWORKS.find(f => f.id === fwId);
-              const name = fwDef ? fwDef.name : fwId;
-              orderedHeaders.push(name);
-            }
+    for (const [scenarioId, resList] of scenariosMap.entries()) {
+      const def = SCENARIO_MAP.get(scenarioId as ScenarioDefinition['id']);
+      const metricKey = def?.primaryMetricKey ?? 'duration_ms';
+      const primaryDef = def?.metrics.find((m) => m.key === metricKey) ?? def?.metrics[0];
+      const lowerIsBetter = primaryDef?.lowerIsBetter ?? true;
 
-            existingTable.headers = orderedHeaders;
-          } else {
-            existing.tables.push(newTable);
+      const fwValues = new Map<FrameworkId, number>();
+      for (const res of resList) {
+        const stat = res.stats[metricKey] ?? Object.values(res.stats)[0];
+        if (stat && stat.mean !== undefined) {
+          fwValues.set(res.framework, stat.mean);
+        }
+      }
+
+      if (fwValues.size > 0) {
+        const values = Array.from(fwValues.values());
+        const bestVal = lowerIsBetter ? Math.min(...values) : Math.max(...values);
+        const worstVal = lowerIsBetter ? Math.max(...values) : Math.min(...values);
+
+        const scoreMap = new Map<FrameworkId, number>();
+        for (const [fw, val] of fwValues.entries()) {
+          const score = normalizeMetricScore(val, bestVal, worstVal, lowerIsBetter);
+          scoreMap.set(fw, score);
+        }
+        scenarioScores.set(scenarioId, scoreMap);
+      }
+    }
+
+    for (const fw of frameworks) {
+      const categoryScores = {} as Record<BenchmarkCategory, number>;
+      for (const cat of BENCHMARK_CATEGORIES) {
+        categoryScores[cat] = 0;
+      }
+
+      const measuredCategories: BenchmarkCategory[] = [];
+
+      for (const cat of BENCHMARK_CATEGORIES) {
+        const catScenarios = SCENARIO_DEFINITIONS.filter((s) => s.category === cat);
+        const scoresInCat: number[] = [];
+
+        for (const sc of catScenarios) {
+          const scScore = scenarioScores.get(sc.id)?.get(fw);
+          if (scScore !== undefined) {
+            scoresInCat.push(scScore);
           }
         }
-        existing.timestamp = report.timestamp;
-        existing.runs = report.runs;
-        finalReport = existing;
+
+        if (scoresInCat.length > 0) {
+          let sum = 0;
+          for (const s of scoresInCat) sum += s;
+          categoryScores[cat] = Math.round(sum / scoresInCat.length);
+          measuredCategories.push(cat);
+        }
       }
-    } catch {
-      // Fallback to fresh report
+
+      let compositeScore = 0;
+      if (measuredCategories.length > 0) {
+        let total = 0;
+        for (const cat of measuredCategories) {
+          total += categoryScores[cat];
+        }
+        compositeScore = Math.round(total / measuredCategories.length);
+      }
+
+      scorecards[fw] = {
+        framework: fw,
+        scores: categoryScores,
+        compositeScore,
+      };
     }
+
+    return scorecards as Record<FrameworkId, RadarScorecard>;
   }
 
-  const jsonContent = JSON.stringify(finalReport, null, 2);
-  writeFileSync(jsonPath, jsonContent, 'utf-8');
-
-  // Also sync to dist if dist folder exists
-  const distDir = resolve(outputDir, '../dist');
-  if (existsSync(distDir)) {
-    try {
-      writeFileSync(resolve(distDir, 'results.json'), jsonContent, 'utf-8');
-    } catch {}
+  generateReport(cliOptions: RunnerCliOptions): BenchmarkSuiteReport {
+    const scorecards = this.generateScorecards(cliOptions.frameworks);
+    return {
+      timestamp: Date.now(),
+      cliOptions,
+      results: this.rawResults,
+      scorecards,
+    };
   }
 
-  return { jsonPath };
+  formatAsciiTable(report: BenchmarkSuiteReport): string {
+    const lines: string[] = [];
+    lines.push('=============================================================================================================');
+    lines.push('                        DRIFTJS FEATURE-WISE FRONTEND BENCHMARK SCORECARD                                   ');
+    lines.push('=============================================================================================================');
+    lines.push('');
+
+    const headers = ['Framework', ...BENCHMARK_CATEGORIES.map((c) => CATEGORY_LABELS[c]), 'Composite'];
+    const widths = headers.map((h, i) => (i === 0 ? 11 : Math.max(h.length, 9)));
+    const pad = (val: string | number, w: number) => String(val).padEnd(w, ' ');
+
+    lines.push(headers.map((h, i) => pad(h, widths[i]!)).join(' | '));
+    lines.push(widths.map((w) => '-'.repeat(w)).join('-+-'));
+
+    for (const [fw, card] of Object.entries(report.scorecards)) {
+      const cells = [
+        pad(fw, widths[0]!),
+        ...BENCHMARK_CATEGORIES.map((cat, idx) => pad(card.scores[cat], widths[idx + 1]!)),
+        pad(card.compositeScore, widths[widths.length - 1]!),
+      ];
+      lines.push(cells.join(' | '));
+    }
+
+    lines.push('=============================================================================================================');
+    return lines.join('\n');
+  }
 }

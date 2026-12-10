@@ -1,0 +1,41 @@
+<script>
+  import CardSlot from './CardSlot.drift';
+
+  let status = state('ready');
+  let cards = state([]);
+  let tick = state(0);
+
+  async function run() {
+    status = 'running';
+    await Promise.resolve();
+
+    cards = Array.from({ length: 200 }, (_, i) => {
+      return {
+        id: i + 1,
+        title: 'Card #' + (i + 1),
+        badge: 'v' + ((i % 4) + 1),
+      };
+    });
+    await Promise.resolve();
+
+    for (let t = 1; t <= 10; t++) {
+      tick = t;
+      await Promise.resolve();
+    }
+
+    status = 'done';
+  }
+</script>
+
+<div data-bench-status={status}>
+  <h2>DriftJS: Props Contract &amp; Children Projection</h2>
+  <button data-bench-action="trigger" onclick={run}>Project 200 Cards</button>
+  <div data-bench-role="output">Cards: {cards.length} (tick {tick})</div>
+  <div data-bench-role="container">
+    @for (card in cards key card.id) {
+      <CardSlot title={card.title} badge={card.badge}>
+        <p>Body projection #{card.id} - tick {tick}</p>
+      </CardSlot>
+    }
+  </div>
+</div>

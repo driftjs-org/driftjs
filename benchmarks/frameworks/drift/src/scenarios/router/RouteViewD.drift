@@ -1,0 +1,8 @@
+<script>
+  let metric = state(42);
+</script>
+
+<div class="route-page route-d">
+  <h3>Route D</h3>
+  <strong>Metric: {metric}</strong>
+</div>

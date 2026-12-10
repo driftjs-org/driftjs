@@ -1,18 +1,20 @@
 import { defineConfig } from 'vite';
-import { resolve } from 'path';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
-  server: {
-    fs: {
-      allow: ['..'],
+  resolve: {
+    alias: {
+      'driftjs-benchmark-core': path.resolve(__dirname, '../../core/src/index.ts'),
     },
   },
-  optimizeDeps: {
-    rolldownOptions: {},
+  server: {
+    port: 5170,
+    host: true,
   },
-  build: {
-    target: 'esnext',
-    minify: 'esbuild',
-    rolldownOptions: {},
+  preview: {
+    port: 5170,
   },
 });

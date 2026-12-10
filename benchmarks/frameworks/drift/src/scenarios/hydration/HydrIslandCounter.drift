@@ -1,0 +1,11 @@
+<script>
+  let count = state(0);
+  function inc() {
+    count++;
+  }
+</script>
+
+<div class="island-counter">
+  <span class="island-count">{count}</span>
+  <button class="island-btn" onclick={inc}>+1</button>
+</div>

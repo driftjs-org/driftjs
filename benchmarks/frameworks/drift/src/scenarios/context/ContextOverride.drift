@@ -1,0 +1,43 @@
+<script>
+  import { BenchThemeContext, createContextChannel } from './bench-context.js';
+  import ThemeConsumer from './ThemeConsumer.drift';
+  import ContextOverrideBranch from './ContextOverrideBranch.drift';
+
+  let status = state('ready');
+  let rootTheme = state('root-0');
+  const rootChannel = createContextChannel('root-0');
+  const overrideChannel = createContextChannel('override-0');
+
+  BenchThemeContext.provide(rootChannel);
+
+  const rootItems = Array.from({ length: 100 }, (_, i) => { return { id: i + 1 }; });
+  const overrideItems = Array.from({ length: 100 }, (_, i) => { return { id: i + 101 }; });
+
+  async function run() {
+    status = 'running';
+    await Promise.resolve();
+
+    for (let i = 1; i <= 50; i++) {
+      const nextRoot = 'root-' + i;
+      const nextOverride = 'override-' + i;
+      rootChannel.setValue(nextRoot);
+      overrideChannel.setValue(nextOverride);
+      rootTheme = nextRoot;
+      await Promise.resolve();
+    }
+
+    status = 'done';
+  }
+</script>
+
+<div data-bench-status={status}>
+  <h2>DriftJS: Context Override &amp; Multi-Consumer Fanout</h2>
+  <button data-bench-action="trigger" onclick={run}>Fanout Context</button>
+  <div data-bench-role="output">Theme: {rootTheme}</div>
+  <div data-bench-role="container">
+    @for (item in rootItems key item.id) {
+      <ThemeConsumer id={item.id} />
+    }
+    <ContextOverrideBranch items={overrideItems} channelRef={overrideChannel} />
+  </div>
+</div>

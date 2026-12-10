@@ -1,0 +1,14 @@
+<script>
+  let count = state(1);
+  const rows = [1, 2, 3, 4, 5];
+</script>
+
+<div class="route-page route-a">
+  <h3>Route A</h3>
+  <span>Counter: {count}</span>
+  <ul>
+    @for (r in rows key r) {
+      <li>Alpha item {r}</li>
+    }
+  </ul>
+</div>

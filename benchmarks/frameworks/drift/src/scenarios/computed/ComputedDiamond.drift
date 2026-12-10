@@ -1,0 +1,80 @@
+<script>
+  let status = state('ready');
+  let root = state(0);
+  let evalCount = 0;
+  let glitchCount = 0;
+
+  let d0 = derive(root * 1);
+  let d1 = derive(root * 2);
+  let d2 = derive(root * 3);
+  let d3 = derive(root * 4);
+  let d4 = derive(root * 5);
+  let d5 = derive(root * 6);
+  let d6 = derive(root * 7);
+  let d7 = derive(root * 8);
+  let d8 = derive(root * 9);
+  let d9 = derive(root * 10);
+  let d10 = derive(root * 11);
+  let d11 = derive(root * 12);
+  let d12 = derive(root * 13);
+  let d13 = derive(root * 14);
+  let d14 = derive(root * 15);
+  let d15 = derive(root * 16);
+  let d16 = derive(root * 17);
+  let d17 = derive(root * 18);
+  let d18 = derive(root * 19);
+  let d19 = derive(root * 20);
+  let d20 = derive(root * 21);
+  let d21 = derive(root * 22);
+  let d22 = derive(root * 23);
+  let d23 = derive(root * 24);
+  let d24 = derive(root * 25);
+  let d25 = derive(root * 26);
+  let d26 = derive(root * 27);
+  let d27 = derive(root * 28);
+  let d28 = derive(root * 29);
+  let d29 = derive(root * 30);
+  let d30 = derive(root * 31);
+  let d31 = derive(root * 32);
+
+  let leaf = derive(() => {
+    const sum =
+      d0 + d1 + d2 + d3 + d4 + d5 + d6 + d7 +
+      d8 + d9 + d10 + d11 + d12 + d13 + d14 + d15 +
+      d16 + d17 + d18 + d19 + d20 + d21 + d22 + d23 +
+      d24 + d25 + d26 + d27 + d28 + d29 + d30 + d31;
+    evalCount++;
+    if (sum !== root * 528) {
+      glitchCount++;
+    }
+    return sum;
+  });
+
+  async function run() {
+    status = 'running';
+    evalCount = 0;
+    glitchCount = 0;
+    await Promise.resolve();
+
+    for (let cycle = 0; cycle < 200; cycle++) {
+      root++;
+      await Promise.resolve();
+    }
+
+    if (typeof window !== 'undefined') {
+      window.__BENCH_GLITCH_COUNT__ = glitchCount;
+      window.__BENCH_METRICS__ = {
+        eval_count: evalCount,
+        glitch_count: glitchCount,
+      };
+    }
+
+    status = 'done';
+  }
+</script>
+
+<div data-bench-status={status}>
+  <h2>DriftJS: Computed Diamond Dependency DAG</h2>
+  <button data-bench-action="trigger" onclick={run}>Mutate Diamond</button>
+  <div data-bench-role="output">{leaf}</div>
+</div>

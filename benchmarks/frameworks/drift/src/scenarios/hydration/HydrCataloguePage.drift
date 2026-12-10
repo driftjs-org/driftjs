@@ -1,0 +1,41 @@
+<script>
+  const p = props({
+    items: [],
+    title: 'Store Catalogue',
+  });
+
+  let selectedId = state('');
+  let totalValue = derive(() => {
+    let sum = 0;
+    for (let i = 0; i < p.items.length; i++) {
+      sum += p.items[i].price;
+    }
+    return Math.round(sum * 100) / 100;
+  });
+
+  function selectItem(id) {
+    selectedId = id;
+  }
+</script>
+
+<div class="ssr-catalogue" data-selected={selectedId}>
+  <header>
+    <h1>{p.title} ({p.items.length} items)</h1>
+    <span class="total-val">Total: ${totalValue}</span>
+  </header>
+  <main class="catalogue-grid">
+    @for (item in p.items key item.id) {
+      <div class="product-card" data-sku={item.sku} onclick={() => selectItem(item.id)}>
+        <h3>{item.name}</h3>
+        <span class="price">${item.price}</span>
+        <span class="rating">{item.rating}</span>
+        @if item.inStock {
+          <span class="stock in">In Stock</span>
+        } @else {
+          <span class="stock out">Out of Stock</span>
+        }
+        <p class="desc">{item.description}</p>
+      </div>
+    }
+  </main>
+</div>

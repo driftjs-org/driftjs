@@ -3,6 +3,7 @@ packages:
   - 'examples/*'
   - 'playground'
   - 'benchmarks'
+  - 'benchmarks/core'
   - 'benchmarks/runner'
   - 'benchmarks/runner/app'
   - 'benchmarks/frameworks/*'

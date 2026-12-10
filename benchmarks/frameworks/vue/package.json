@@ -1,18 +1,20 @@
 {
-  "name": "benchmark-vue",
+  "name": "benchmark-framework-vue",
   "version": "0.0.1",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --port 5178",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview --port 5178"
   },
   "dependencies": {
+    "driftjs-benchmark-core": "workspace:*",
     "vue": "3.5.43"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "6.0.9",
+    "typescript": "7.0.2",
     "vite": "8.3.1"
   }
 }

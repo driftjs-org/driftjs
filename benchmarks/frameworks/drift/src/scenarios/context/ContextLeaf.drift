@@ -1,0 +1,17 @@
+<script>
+  import { onUnmount } from 'driftjs-shared';
+  import { BenchDeepContext } from './bench-context.js';
+
+  const channel = BenchDeepContext.inject();
+  let leafVal = state(channel.getValue());
+
+  const unsubscribe = channel.subscribe((next) => {
+    leafVal = next;
+  });
+
+  onUnmount(() => {
+    unsubscribe();
+  });
+</script>
+
+<span class="ctx-leaf-value">Leaf Context Value: {leafVal}</span>

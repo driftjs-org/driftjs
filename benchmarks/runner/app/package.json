@@ -1,12 +1,15 @@
 {
-  "name": "driftjs-benchmark-app",
-  "version": "0.0.1",
+  "name": "driftjs-benchmark-dashboard",
   "private": true,
+  "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --port 5170",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview --port 5170"
+  },
+  "dependencies": {
+    "driftjs-benchmark-core": "workspace:*"
   },
   "devDependencies": {
     "typescript": "7.0.2",

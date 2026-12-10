@@ -1,18 +1,29 @@
 {
   "name": "driftjs-benchmark-runner",
   "version": "0.0.1",
-  "private": true,
+  "description": "Multi-dimensional browser CDP, SSR, and compiler benchmark engine for DriftJS.",
   "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
   "scripts": {
-    "start": "tsx src/cli.ts",
-    "bench": "tsx src/cli.ts",
-    "app": "pnpm --filter driftjs-benchmark-app dev",
-    "build": "pnpm --filter driftjs-benchmark-app build"
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "driftjs-benchmark-core": "workspace:*",
+    "driftjs-compiler": "workspace:*"
   },
   "devDependencies": {
-    "@types/node": "26.6.3",
+    "@playwright/test": "^1.63.0",
     "playwright": "1.63.0",
-    "tsx": "4.23.15",
-    "typescript": "7.0.2"
+    "typescript": "7.0.2",
+    "vite": "8.3.1",
+    "vitest": "5.0.2"
   }
 }

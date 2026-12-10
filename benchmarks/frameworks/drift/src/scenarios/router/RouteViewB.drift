@@ -1,0 +1,10 @@
+<script>
+  let active = state(true);
+</script>
+
+<div class="route-page route-b">
+  <h3>Route B</h3>
+  @if active {
+    <p>Active Route B panel</p>
+  }
+</div>

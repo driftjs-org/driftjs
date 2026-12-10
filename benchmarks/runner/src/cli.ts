@@ -1,59 +1,72 @@
-import { runBenchmarks } from './runner.js';
-import { saveReport } from './reporter.js';
-import { FRAMEWORKS } from './frameworks.js';
-import type { RunOptions } from './types.js';
-import { resolve } from 'path';
-import { fileURLToPath } from 'url';
+/**
+ * @file cli.ts
+ * Command-line interface argument parser for the benchmark runner.
+ */
 
-const __dirname = fileURLToPath(new URL('.', import.meta.url));
-const defaultOutDir = resolve(__dirname, '../app/public');
+import {
+  BENCHMARK_CATEGORIES,
+  FRAMEWORK_IDS,
+  type BenchmarkCategory,
+  type FrameworkId,
+  type ScenarioId,
+} from 'driftjs-benchmark-core';
+import { DEFAULT_CLI_OPTIONS } from './config.js';
+import type { RunnerCliOptions } from './types.js';
 
-function parseArgs(): RunOptions {
-  const args = process.argv.slice(2);
-  const options: RunOptions = {
-    runs: 5,
-    warmup: 1,
-    headless: true,
-    port: 5200,
-    trace: false,
-    outputDir: defaultOutDir,
-  };
+export function parseCliArgs(args: readonly string[]): RunnerCliOptions {
+  let frameworks: FrameworkId[] = [...DEFAULT_CLI_OPTIONS.frameworks];
+  let categories: BenchmarkCategory[] = [...DEFAULT_CLI_OPTIONS.categories];
+  let scenarios: ScenarioId[] = [...DEFAULT_CLI_OPTIONS.scenarios];
+  let iterations: number | undefined = undefined;
+  let warmup: number | undefined = undefined;
+  let headless = DEFAULT_CLI_OPTIONS.headless;
+  let browser: 'chromium' | 'firefox' | 'webkit' = DEFAULT_CLI_OPTIONS.browser;
+  let portBase = DEFAULT_CLI_OPTIONS.portBase;
+  let outputFile = DEFAULT_CLI_OPTIONS.outputFile;
+  let verbose = false;
 
   for (let i = 0; i < args.length; i++) {
     const arg = args[i]!;
-    if (arg === '--runs' && args[i + 1]) {
-      options.runs = parseInt(args[++i]!, 10);
-    } else if (arg === '--warmup' && args[i + 1]) {
-      options.warmup = parseInt(args[++i]!, 10);
-    } else if (arg === '--frameworks' && args[i + 1]) {
-      options.frameworks = args[++i]!.split(',').map(s => s.trim());
-    } else if (arg === '--benchmarks' && args[i + 1]) {
-      options.benchmarks = args[++i]!.split(',').map(s => s.trim());
-    } else if (arg === '--out' && args[i + 1]) {
-      options.outputDir = resolve(process.cwd(), args[++i]!);
-    } else if (arg === '--no-headless' || arg === '--headed') {
-      options.headless = false;
+
+    if (arg.startsWith('--frameworks=')) {
+      const val = arg.split('=')[1]!;
+      frameworks = val.split(',').filter((f): f is FrameworkId => FRAMEWORK_IDS.includes(f as FrameworkId));
+    } else if (arg.startsWith('--categories=')) {
+      const val = arg.split('=')[1]!;
+      categories = val.split(',').filter((c): c is BenchmarkCategory => BENCHMARK_CATEGORIES.includes(c as BenchmarkCategory));
+    } else if (arg.startsWith('--scenarios=')) {
+      const val = arg.split('=')[1]!;
+      scenarios = val.split(',') as ScenarioId[];
+    } else if (arg.startsWith('--iterations=')) {
+      iterations = parseInt(arg.split('=')[1]!, 10);
+    } else if (arg.startsWith('--warmup=')) {
+      warmup = parseInt(arg.split('=')[1]!, 10);
+    } else if (arg === '--headed' || arg === '--no-headless') {
+      headless = false;
+    } else if (arg.startsWith('--browser=')) {
+      const b = arg.split('=')[1]!;
+      if (b === 'chromium' || b === 'firefox' || b === 'webkit') {
+        browser = b;
+      }
+    } else if (arg.startsWith('--port=')) {
+      portBase = parseInt(arg.split('=')[1]!, 10);
+    } else if (arg.startsWith('--output=')) {
+      outputFile = arg.split('=')[1]!;
+    } else if (arg === '--verbose' || arg === '-v') {
+      verbose = true;
     }
   }
 
-  return options;
+  return {
+    frameworks,
+    categories,
+    scenarios,
+    ...(iterations !== undefined ? { iterations } : {}),
+    ...(warmup !== undefined ? { warmup } : {}),
+    headless,
+    browser,
+    portBase,
+    outputFile,
+    ...(verbose ? { verbose: true } : {}),
+  };
 }
-
-async function main() {
-  const options = parseArgs();
-
-  const selectedFrameworks = options.frameworks && options.frameworks.length > 0
-    ? FRAMEWORKS.filter(f => options.frameworks!.includes(f.id))
-    : FRAMEWORKS;
-
-  const report = await runBenchmarks(options);
-  const { jsonPath } = saveReport(report, options.outputDir);
-
-  console.log(`\n✅ Benchmarks complete!`);
-  console.log(`📊 JSON Data:   ${jsonPath}\n`);
-}
-
-main().catch(err => {
-  console.error(`❌ Benchmark error:`, err);
-  process.exit(1);
-});

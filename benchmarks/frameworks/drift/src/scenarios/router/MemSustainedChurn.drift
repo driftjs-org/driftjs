@@ -1,0 +1,37 @@
+<script>
+  import ChildInstance from '../context/ChildInstance.drift';
+
+  let status = state('ready');
+  let items = state([]);
+  let rounds = state(0);
+
+  async function run() {
+    status = 'running';
+    await Promise.resolve();
+
+    for (let r = 0; r < 100; r++) {
+      const next = [];
+      for (let i = 0; i < 200; i++) {
+        next.push({ id: r * 1000 + i });
+      }
+      items = next;
+      await Promise.resolve();
+    }
+
+    items = [];
+    await Promise.resolve();
+    rounds = 100;
+    status = 'done';
+  }
+</script>
+
+<div data-bench-status={status}>
+  <h2>DriftJS: Sustained Reactive Churn &amp; GC Pause</h2>
+  <button data-bench-action="trigger" onclick={run}>Run Sustained Churn</button>
+  <div data-bench-role="output">Rounds: {rounds}</div>
+  <div data-bench-role="container">
+    @for (item in items key item.id) {
+      <ChildInstance id={item.id} />
+    }
+  </div>
+</div>

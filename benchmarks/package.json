@@ -1,11 +1,9 @@
 {
-  "name": "driftjs-benchmarks-root",
+  "name": "driftjs-benchmarks",
   "version": "0.0.1",
   "private": true,
   "type": "module",
   "scripts": {
-    "bench": "pnpm --filter driftjs-benchmark-runner start",
-    "bench:perf": "./run-benchmarks.sh",
-    "bench:build": "pnpm -r --filter \"./frameworks/**\" build"
+    "test": "vitest run"
   }
 }

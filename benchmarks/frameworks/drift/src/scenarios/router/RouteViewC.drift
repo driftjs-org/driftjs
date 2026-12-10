@@ -1,0 +1,8 @@
+<script>
+  let label = state('Gamma');
+</script>
+
+<div class="route-page route-c">
+  <h3>Route C - {label}</h3>
+  <p>Workspace overview</p>
+</div>

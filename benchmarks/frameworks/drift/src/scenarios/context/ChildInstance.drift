@@ -1,0 +1,12 @@
+<script>
+  const p = props({ id: 0 });
+  let localCount = state(p.id);
+
+  function increment() {
+    localCount++;
+  }
+</script>
+
+<div class="drift-comp-instance" onclick={increment}>
+  <span>Component #{p.id} (State: {localCount})</span>
+</div>

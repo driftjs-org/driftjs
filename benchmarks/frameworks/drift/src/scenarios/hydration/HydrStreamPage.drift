@@ -1,0 +1,23 @@
+<script>
+  const p = props({ items: [], deferredDeals: null });
+</script>
+
+<div id="app">
+  <header><h1>Store Catalogue ({p.items.length} items)</h1></header>
+  <section class="deals-banner">
+    @async (p.deferredDeals as deals) {
+      <div class="deals-loaded">Featured: {deals}</div>
+    } @fallback {
+      <div class="deals-loading">Loading featured deals...</div>
+    }
+  </section>
+  <main class="catalogue-grid">
+    @for (item in p.items key item.id) {
+      <div class="product-card" data-sku={item.sku}>
+        <h3>{item.name}</h3>
+        <span class="price">${item.price}</span>
+        <p class="desc">{item.description}</p>
+      </div>
+    }
+  </main>
+</div>

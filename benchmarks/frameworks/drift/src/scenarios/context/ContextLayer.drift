@@ -1,0 +1,23 @@
+<script>
+  import ContextLeaf from './ContextLeaf.drift';
+
+  const p = props({
+    depth: 1,
+    layerComp: null,
+    onLayerRender: null,
+  });
+
+  if (p.onLayerRender) {
+    p.onLayerRender();
+  }
+
+  const NextLayer = p.layerComp;
+</script>
+
+<div class="ctx-layer">
+  @if (p.depth <= 1) {
+    <ContextLeaf />
+  } @else {
+    <NextLayer depth={p.depth - 1} layerComp={p.layerComp} onLayerRender={p.onLayerRender} />
+  }
+</div>

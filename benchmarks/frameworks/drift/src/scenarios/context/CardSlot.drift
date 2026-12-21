@@ -1,0 +1,16 @@
+<script>
+  const p = props({ title: 'Card', badge: 'tag' });
+</script>
+
+<div class="slot-card">
+  <header>
+    <h4>{p.title}</h4>
+    <span class="badge">{p.badge}</span>
+  </header>
+  <section class="slot-body">
+    {children}
+  </section>
+  <footer>
+    <button type="button">Action</button>
+  </footer>
+</div>

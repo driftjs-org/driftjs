@@ -1,0 +1,55 @@
+<script>
+  let status = state('ready');
+  let tick = state(0);
+  let ids = Array.from({ length: 500 }, (_, i) => i + 1);
+
+  async function run() {
+    status = 'running';
+    await Promise.resolve();
+
+    const container = document.querySelector('[data-bench-role="container"]');
+    let recreatedNodes = 0;
+    let observer = null;
+
+    if (container && typeof MutationObserver !== 'undefined') {
+      observer = new MutationObserver((mutations) => {
+        for (const m of mutations) {
+          recreatedNodes += m.addedNodes.length + m.removedNodes.length;
+        }
+      });
+      observer.observe(container, { childList: true, subtree: true });
+    }
+
+    for (let cycle = 0; cycle < 20; cycle++) {
+      tick++;
+      await Promise.resolve();
+    }
+
+    if (observer) {
+      observer.disconnect();
+    }
+
+    if (typeof window !== 'undefined') {
+      window.__BENCH_METRICS__ = {
+        recreated_nodes: recreatedNodes,
+      };
+    }
+
+    status = 'done';
+  }
+</script>
+
+<div data-bench-status={status}>
+  <h2>DriftJS: Reactive Attribute & Style Patching</h2>
+  <button data-bench-action="trigger" onclick={run}>Patch Attributes</button>
+  <div data-bench-role="output">Tick: {tick}</div>
+  <div data-bench-role="container">
+    @for (id in ids key id) {
+      <div
+        class={tick % 2 === 0 ? 'attr-row even' : 'attr-row odd'}
+        data-active={tick % 2 === 0}
+        style={'opacity:' + (0.5 + (tick % 5) * 0.1)}
+      >Row {id}</div>
+    }
+  </div>
+</div>

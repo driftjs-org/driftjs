@@ -1,0 +1,58 @@
+<script>
+  let status = state('ready');
+  let entries = state([]);
+  let settledCount = state(0);
+
+  async function run() {
+    status = 'running';
+    settledCount = 0;
+    await Promise.resolve();
+
+    const resolvers = [];
+    const rejectors = [];
+    const next = [];
+
+    for (let i = 0; i < 50; i++) {
+      const p = new Promise((resolve, reject) => {
+        if (i % 10 === 9) {
+          rejectors.push(() => reject('Err #' + i));
+        } else {
+          resolvers.push(() => resolve('Data #' + i));
+        }
+      });
+      next.push({ id: i, promise: p });
+    }
+
+    entries = next;
+    await Promise.resolve();
+
+    for (const fn of resolvers) fn();
+    for (const fn of rejectors) fn();
+
+    await Promise.allSettled(next.map((e) => e.promise));
+    await Promise.resolve();
+    await Promise.resolve();
+
+    settledCount = next.length;
+    status = 'done';
+  }
+</script>
+
+<div data-bench-status={status}>
+  <h2>DriftJS: Async Suspense &amp; Catch Resolution</h2>
+  <button data-bench-action="trigger" onclick={run}>Resolve 50 Async Blocks</button>
+  <div data-bench-role="output">Settled: {settledCount}</div>
+  <div data-bench-role="container">
+    @for (entry in entries key entry.id) {
+      <div class="async-slot">
+        @async (entry.promise as msg) {
+          <span class="async-ok">{msg}</span>
+        } @fallback {
+          <span class="async-wait">Loading...</span>
+        } @catch (err) {
+          <span class="async-err">{err}</span>
+        }
+      </div>
+    }
+  </div>
+</div>

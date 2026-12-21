@@ -1,0 +1,47 @@
+<script>
+  let status = state('ready');
+  let base = state(5);
+  let unrelated = state(0);
+  let computeCount = 0;
+
+  let expensive = derive(() => {
+    computeCount++;
+    let acc = base;
+    for (let i = 1; i <= 50; i++) {
+      acc = (acc * 31 + i) % 1000003;
+    }
+    return acc;
+  });
+
+  async function run() {
+    status = 'running';
+    await Promise.resolve();
+    const evalsBefore = computeCount;
+
+    for (let i = 0; i < 200; i++) {
+      unrelated++;
+      await Promise.resolve();
+    }
+
+    const redundant = Math.max(0, computeCount - evalsBefore);
+
+    if (typeof window !== 'undefined') {
+      window.__BENCH_METRICS__ = {
+        redundant_evals: redundant,
+      };
+    }
+
+    status = 'done';
+  }
+</script>
+
+<div data-bench-status={status}>
+  <h2>DriftJS: Derived Memoization &amp; Cache Hit</h2>
+  <button data-bench-action="trigger" onclick={run}>Mutate Unrelated State</button>
+  <div data-bench-role="output">
+    <span>{expensive}</span>
+    <span>{expensive + 1}</span>
+    <span>{expensive + 2}</span>
+    <span>{unrelated}</span>
+  </div>
+</div>

@@ -1,0 +1,52 @@
+<script>
+  let status = state('ready');
+  let user = state({ name: 'Ada', score: 0 });
+  let stable = state(42);
+
+  async function run() {
+    status = 'running';
+    await Promise.resolve();
+
+    for (let i = 0; i < 150; i++) {
+      user.score++;
+      await Promise.resolve();
+    }
+
+    const stableEl = document.querySelector('.stable-cell');
+    let redundantCommits = 0;
+    let observer = null;
+
+    if (stableEl && typeof MutationObserver !== 'undefined') {
+      observer = new MutationObserver((mutations) => {
+        redundantCommits += mutations.length;
+      });
+      observer.observe(stableEl, { characterData: true, childList: true, subtree: true });
+    }
+
+    for (let i = 0; i < 150; i++) {
+      stable = 42;
+      await Promise.resolve();
+    }
+
+    if (observer) {
+      observer.disconnect();
+    }
+
+    if (typeof window !== 'undefined') {
+      window.__BENCH_METRICS__ = {
+        redundant_commits: redundantCommits,
+      };
+    }
+
+    status = 'done';
+  }
+</script>
+
+<div data-bench-status={status}>
+  <h2>DriftJS: Object Member & Dirty-Check Skip</h2>
+  <button data-bench-action="trigger" onclick={run}>Run Mutations</button>
+  <div data-bench-role="output">
+    <span>{user.name}: {user.score}</span>
+    <span class="stable-cell">{stable}</span>
+  </div>
+</div>

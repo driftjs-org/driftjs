@@ -1,0 +1,8 @@
+<script>
+  let statusText = state('Ready');
+</script>
+
+<div class="route-page route-e">
+  <h3>Route E</h3>
+  <em>{statusText}</em>
+</div>

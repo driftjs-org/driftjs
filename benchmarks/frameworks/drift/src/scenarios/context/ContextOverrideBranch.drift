@@ -1,0 +1,14 @@
+<script>
+  import { BenchThemeContext, createContextChannel } from './bench-context.js';
+  import ThemeConsumer from './ThemeConsumer.drift';
+
+  const p = props({ items: [], channelRef: null });
+  const overrideChannel = p.channelRef || createContextChannel('override-initial');
+  BenchThemeContext.provide(overrideChannel);
+</script>
+
+<div class="override-branch">
+  @for (item in p.items key item.id) {
+    <ThemeConsumer id={item.id} />
+  }
+</div>

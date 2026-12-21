@@ -1,0 +1,44 @@
+<script>
+  let status = state('ready');
+  let count = state(0);
+
+  async function run() {
+    status = 'running';
+    await Promise.resolve();
+
+    const outputEl = document.querySelector('[data-bench-role="output"]');
+    let domMutations = 0;
+    let observer = null;
+
+    if (outputEl && typeof MutationObserver !== 'undefined') {
+      observer = new MutationObserver((mutations) => {
+        domMutations += mutations.length;
+      });
+      observer.observe(outputEl, { characterData: true, childList: true, subtree: true });
+    }
+
+    for (let i = 0; i < 500; i++) {
+      count++;
+    }
+
+    await Promise.resolve();
+    if (observer) {
+      domMutations += observer.takeRecords().length;
+      observer.disconnect();
+    }
+
+    if (typeof window !== 'undefined') {
+      window.__BENCH_METRICS__ = {
+        dom_mutations: domMutations,
+      };
+    }
+
+    status = 'done';
+  }
+</script>
+
+<div data-bench-status={status}>
+  <h2>DriftJS: Microtask Batching Under Burst</h2>
+  <button data-bench-action="trigger" onclick={run}>Trigger Burst</button>
+  <div data-bench-role="output">Count: {count}</div>
+</div>

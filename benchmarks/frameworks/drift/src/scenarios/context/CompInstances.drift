@@ -1,0 +1,27 @@
+<script>
+  import ChildInstance from './ChildInstance.drift';
+
+  let status = state('ready');
+  let items = state([]);
+
+  async function run() {
+    status = 'running';
+    await Promise.resolve();
+
+    items = Array.from({ length: 1000 }, (_, i) => { return { id: i + 1 }; });
+    await Promise.resolve();
+
+    status = 'done';
+  }
+</script>
+
+<div data-bench-status={status}>
+  <h2>DriftJS: 1,000 Child Component Instances</h2>
+  <button data-bench-action="trigger" onclick={run}>Mount 1,000 Components</button>
+  <div data-bench-role="output">Mounted: {items.length}</div>
+  <div data-bench-role="container">
+    @for (item in items key item.id) {
+      <ChildInstance id={item.id} />
+    }
+  </div>
+</div>

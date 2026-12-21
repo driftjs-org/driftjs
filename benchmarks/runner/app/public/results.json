@@ -1,0 +1,7463 @@
+{
+  "timestamp": 1796889318138,
+  "cliOptions": {
+    "frameworks": [
+      "drift",
+      "vanilla",
+      "react",
+      "solid",
+      "svelte",
+      "vue"
+    ],
+    "categories": [
+      "basic_reactivity",
+      "computed_reactivity",
+      "effects_lifecycle",
+      "context_props",
+      "control_flow",
+      "ssr_hydration",
+      "router_memory",
+      "compiler_build"
+    ],
+    "scenarios": [
+      "basic-text-patch",
+      "basic-attr-patch",
+      "basic-batching",
+      "basic-object-mutation",
+      "computed-diamond",
+      "computed-deep-chain",
+      "computed-memo-cache",
+      "effect-sync-execution",
+      "effect-mount-unmount-churn",
+      "context-deep-tree",
+      "context-subtree-override",
+      "props-children-projection",
+      "comp-mount-instances",
+      "flow-if-toggle",
+      "flow-switch-branches",
+      "flow-for-keyed-lis",
+      "flow-async-blocks",
+      "inp-live-filter",
+      "ssr-render-string",
+      "ssr-render-stream",
+      "hydr-full-page",
+      "hydr-selective-islands",
+      "router-navigation",
+      "mem-sustained-churn",
+      "compiler-aot-throughput",
+      "compiler-bundle-scaling",
+      "compiler-cold-build"
+    ],
+    "iterations": 1,
+    "warmup": 0,
+    "headless": true,
+    "browser": "chromium",
+    "portBase": 5170,
+    "outputFile": "./benchmarks/results.json"
+  },
+  "results": [
+    {
+      "framework": "drift",
+      "scenario": "basic-text-patch",
+      "timestamp": 1796888639433,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          93.9
+        ],
+        "recreated_nodes": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 93.9,
+          "max": 93.9,
+          "mean": 93.9,
+          "median": 93.9,
+          "trimmedMean": 93.9,
+          "p50": 93.9,
+          "p90": 93.9,
+          "p95": 93.9,
+          "p99": 93.9,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "recreated_nodes": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vanilla",
+      "scenario": "basic-text-patch",
+      "timestamp": 1796888639744,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          50.6
+        ],
+        "recreated_nodes": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 50.6,
+          "max": 50.6,
+          "mean": 50.6,
+          "median": 50.6,
+          "trimmedMean": 50.6,
+          "p50": 50.6,
+          "p90": 50.6,
+          "p95": 50.6,
+          "p99": 50.6,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "recreated_nodes": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "react",
+      "scenario": "basic-text-patch",
+      "timestamp": 1796888640504,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          100.1
+        ],
+        "recreated_nodes": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 100.1,
+          "max": 100.1,
+          "mean": 100.1,
+          "median": 100.1,
+          "trimmedMean": 100.1,
+          "p50": 100.1,
+          "p90": 100.1,
+          "p95": 100.1,
+          "p99": 100.1,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "recreated_nodes": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "solid",
+      "scenario": "basic-text-patch",
+      "timestamp": 1796888640804,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          65.6
+        ],
+        "recreated_nodes": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 65.6,
+          "max": 65.6,
+          "mean": 65.6,
+          "median": 65.6,
+          "trimmedMean": 65.6,
+          "p50": 65.6,
+          "p90": 65.6,
+          "p95": 65.6,
+          "p99": 65.6,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "recreated_nodes": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "svelte",
+      "scenario": "basic-text-patch",
+      "timestamp": 1796888641180,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          68.2
+        ],
+        "recreated_nodes": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 68.2,
+          "max": 68.2,
+          "mean": 68.2,
+          "median": 68.2,
+          "trimmedMean": 68.2,
+          "p50": 68.2,
+          "p90": 68.2,
+          "p95": 68.2,
+          "p99": 68.2,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "recreated_nodes": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vue",
+      "scenario": "basic-text-patch",
+      "timestamp": 1796888641511,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          66.2
+        ],
+        "recreated_nodes": [
+          1
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 66.2,
+          "max": 66.2,
+          "mean": 66.2,
+          "median": 66.2,
+          "trimmedMean": 66.2,
+          "p50": 66.2,
+          "p90": 66.2,
+          "p95": 66.2,
+          "p99": 66.2,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "recreated_nodes": {
+          "min": 1,
+          "max": 1,
+          "mean": 1,
+          "median": 1,
+          "trimmedMean": 1,
+          "p50": 1,
+          "p90": 1,
+          "p95": 1,
+          "p99": 1,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "drift",
+      "scenario": "basic-attr-patch",
+      "timestamp": 1796888642035,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          181.9
+        ],
+        "recreated_nodes": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 181.9,
+          "max": 181.9,
+          "mean": 181.9,
+          "median": 181.9,
+          "trimmedMean": 181.9,
+          "p50": 181.9,
+          "p90": 181.9,
+          "p95": 181.9,
+          "p99": 181.9,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "recreated_nodes": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vanilla",
+      "scenario": "basic-attr-patch",
+      "timestamp": 1796888642386,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          107.7
+        ],
+        "recreated_nodes": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 107.7,
+          "max": 107.7,
+          "mean": 107.7,
+          "median": 107.7,
+          "trimmedMean": 107.7,
+          "p50": 107.7,
+          "p90": 107.7,
+          "p95": 107.7,
+          "p99": 107.7,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "recreated_nodes": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "react",
+      "scenario": "basic-attr-patch",
+      "timestamp": 1796888642864,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          154.2
+        ],
+        "recreated_nodes": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 154.2,
+          "max": 154.2,
+          "mean": 154.2,
+          "median": 154.2,
+          "trimmedMean": 154.2,
+          "p50": 154.2,
+          "p90": 154.2,
+          "p95": 154.2,
+          "p99": 154.2,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "recreated_nodes": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "solid",
+      "scenario": "basic-attr-patch",
+      "timestamp": 1796888643236,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          120.4
+        ],
+        "recreated_nodes": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 120.4,
+          "max": 120.4,
+          "mean": 120.4,
+          "median": 120.4,
+          "trimmedMean": 120.4,
+          "p50": 120.4,
+          "p90": 120.4,
+          "p95": 120.4,
+          "p99": 120.4,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "recreated_nodes": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "svelte",
+      "scenario": "basic-attr-patch",
+      "timestamp": 1796888643689,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          151
+        ],
+        "recreated_nodes": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 151,
+          "max": 151,
+          "mean": 151,
+          "median": 151,
+          "trimmedMean": 151,
+          "p50": 151,
+          "p90": 151,
+          "p95": 151,
+          "p99": 151,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "recreated_nodes": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vue",
+      "scenario": "basic-attr-patch",
+      "timestamp": 1796888644117,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          155.6
+        ],
+        "recreated_nodes": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 155.6,
+          "max": 155.6,
+          "mean": 155.6,
+          "median": 155.6,
+          "trimmedMean": 155.6,
+          "p50": 155.6,
+          "p90": 155.6,
+          "p95": 155.6,
+          "p99": 155.6,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "recreated_nodes": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "drift",
+      "scenario": "basic-batching",
+      "timestamp": 1796888644445,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          61.4
+        ],
+        "dom_mutations": [
+          1
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 61.4,
+          "max": 61.4,
+          "mean": 61.4,
+          "median": 61.4,
+          "trimmedMean": 61.4,
+          "p50": 61.4,
+          "p90": 61.4,
+          "p95": 61.4,
+          "p99": 61.4,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "dom_mutations": {
+          "min": 1,
+          "max": 1,
+          "mean": 1,
+          "median": 1,
+          "trimmedMean": 1,
+          "p50": 1,
+          "p90": 1,
+          "p95": 1,
+          "p99": 1,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vanilla",
+      "scenario": "basic-batching",
+      "timestamp": 1796888644765,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          59.9
+        ],
+        "dom_mutations": [
+          1
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 59.9,
+          "max": 59.9,
+          "mean": 59.9,
+          "median": 59.9,
+          "trimmedMean": 59.9,
+          "p50": 59.9,
+          "p90": 59.9,
+          "p95": 59.9,
+          "p99": 59.9,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "dom_mutations": {
+          "min": 1,
+          "max": 1,
+          "mean": 1,
+          "median": 1,
+          "trimmedMean": 1,
+          "p50": 1,
+          "p90": 1,
+          "p95": 1,
+          "p99": 1,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "react",
+      "scenario": "basic-batching",
+      "timestamp": 1796888645111,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          81.9
+        ],
+        "dom_mutations": [
+          1
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 81.9,
+          "max": 81.9,
+          "mean": 81.9,
+          "median": 81.9,
+          "trimmedMean": 81.9,
+          "p50": 81.9,
+          "p90": 81.9,
+          "p95": 81.9,
+          "p99": 81.9,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "dom_mutations": {
+          "min": 1,
+          "max": 1,
+          "mean": 1,
+          "median": 1,
+          "trimmedMean": 1,
+          "p50": 1,
+          "p90": 1,
+          "p95": 1,
+          "p99": 1,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "solid",
+      "scenario": "basic-batching",
+      "timestamp": 1796888645402,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          61.7
+        ],
+        "dom_mutations": [
+          1
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 61.7,
+          "max": 61.7,
+          "mean": 61.7,
+          "median": 61.7,
+          "trimmedMean": 61.7,
+          "p50": 61.7,
+          "p90": 61.7,
+          "p95": 61.7,
+          "p99": 61.7,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "dom_mutations": {
+          "min": 1,
+          "max": 1,
+          "mean": 1,
+          "median": 1,
+          "trimmedMean": 1,
+          "p50": 1,
+          "p90": 1,
+          "p95": 1,
+          "p99": 1,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "svelte",
+      "scenario": "basic-batching",
+      "timestamp": 1796888645716,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          59
+        ],
+        "dom_mutations": [
+          1
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 59,
+          "max": 59,
+          "mean": 59,
+          "median": 59,
+          "trimmedMean": 59,
+          "p50": 59,
+          "p90": 59,
+          "p95": 59,
+          "p99": 59,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "dom_mutations": {
+          "min": 1,
+          "max": 1,
+          "mean": 1,
+          "median": 1,
+          "trimmedMean": 1,
+          "p50": 1,
+          "p90": 1,
+          "p95": 1,
+          "p99": 1,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vue",
+      "scenario": "basic-batching",
+      "timestamp": 1796888646168,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          93.2
+        ],
+        "dom_mutations": [
+          1
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 93.2,
+          "max": 93.2,
+          "mean": 93.2,
+          "median": 93.2,
+          "trimmedMean": 93.2,
+          "p50": 93.2,
+          "p90": 93.2,
+          "p95": 93.2,
+          "p99": 93.2,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "dom_mutations": {
+          "min": 1,
+          "max": 1,
+          "mean": 1,
+          "median": 1,
+          "trimmedMean": 1,
+          "p50": 1,
+          "p90": 1,
+          "p95": 1,
+          "p99": 1,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "drift",
+      "scenario": "basic-object-mutation",
+      "timestamp": 1796888646516,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          79
+        ],
+        "redundant_commits": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 79,
+          "max": 79,
+          "mean": 79,
+          "median": 79,
+          "trimmedMean": 79,
+          "p50": 79,
+          "p90": 79,
+          "p95": 79,
+          "p99": 79,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "redundant_commits": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vanilla",
+      "scenario": "basic-object-mutation",
+      "timestamp": 1796888646821,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          67.3
+        ],
+        "redundant_commits": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 67.3,
+          "max": 67.3,
+          "mean": 67.3,
+          "median": 67.3,
+          "trimmedMean": 67.3,
+          "p50": 67.3,
+          "p90": 67.3,
+          "p95": 67.3,
+          "p99": 67.3,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "redundant_commits": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "react",
+      "scenario": "basic-object-mutation",
+      "timestamp": 1796888647225,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          92.1
+        ],
+        "redundant_commits": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 92.1,
+          "max": 92.1,
+          "mean": 92.1,
+          "median": 92.1,
+          "trimmedMean": 92.1,
+          "p50": 92.1,
+          "p90": 92.1,
+          "p95": 92.1,
+          "p99": 92.1,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "redundant_commits": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "solid",
+      "scenario": "basic-object-mutation",
+      "timestamp": 1796888647521,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          66.2
+        ],
+        "redundant_commits": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 66.2,
+          "max": 66.2,
+          "mean": 66.2,
+          "median": 66.2,
+          "trimmedMean": 66.2,
+          "p50": 66.2,
+          "p90": 66.2,
+          "p95": 66.2,
+          "p99": 66.2,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "redundant_commits": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "svelte",
+      "scenario": "basic-object-mutation",
+      "timestamp": 1796888647848,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          69.3
+        ],
+        "redundant_commits": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 69.3,
+          "max": 69.3,
+          "mean": 69.3,
+          "median": 69.3,
+          "trimmedMean": 69.3,
+          "p50": 69.3,
+          "p90": 69.3,
+          "p95": 69.3,
+          "p99": 69.3,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "redundant_commits": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vue",
+      "scenario": "basic-object-mutation",
+      "timestamp": 1796888648198,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          78.6
+        ],
+        "redundant_commits": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 78.6,
+          "max": 78.6,
+          "mean": 78.6,
+          "median": 78.6,
+          "trimmedMean": 78.6,
+          "p50": 78.6,
+          "p90": 78.6,
+          "p95": 78.6,
+          "p99": 78.6,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "redundant_commits": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "drift",
+      "scenario": "computed-diamond",
+      "timestamp": 1796888648846,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          363.1
+        ],
+        "glitch_count": [
+          0
+        ],
+        "eval_count": [
+          20100
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 363.1,
+          "max": 363.1,
+          "mean": 363.1,
+          "median": 363.1,
+          "trimmedMean": 363.1,
+          "p50": 363.1,
+          "p90": 363.1,
+          "p95": 363.1,
+          "p99": 363.1,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "glitch_count": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "eval_count": {
+          "min": 20100,
+          "max": 20100,
+          "mean": 20100,
+          "median": 20100,
+          "trimmedMean": 20100,
+          "p50": 20100,
+          "p90": 20100,
+          "p95": 20100,
+          "p99": 20100,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vanilla",
+      "scenario": "computed-diamond",
+      "timestamp": 1796888649115,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          65.7
+        ],
+        "glitch_count": [
+          0
+        ],
+        "eval_count": [
+          200
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 65.7,
+          "max": 65.7,
+          "mean": 65.7,
+          "median": 65.7,
+          "trimmedMean": 65.7,
+          "p50": 65.7,
+          "p90": 65.7,
+          "p95": 65.7,
+          "p99": 65.7,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "glitch_count": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "eval_count": {
+          "min": 200,
+          "max": 200,
+          "mean": 200,
+          "median": 200,
+          "trimmedMean": 200,
+          "p50": 200,
+          "p90": 200,
+          "p95": 200,
+          "p99": 200,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "react",
+      "scenario": "computed-diamond",
+      "timestamp": 1796888649455,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          82.5
+        ],
+        "glitch_count": [
+          0
+        ],
+        "eval_count": [
+          200
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 82.5,
+          "max": 82.5,
+          "mean": 82.5,
+          "median": 82.5,
+          "trimmedMean": 82.5,
+          "p50": 82.5,
+          "p90": 82.5,
+          "p95": 82.5,
+          "p99": 82.5,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "glitch_count": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "eval_count": {
+          "min": 200,
+          "max": 200,
+          "mean": 200,
+          "median": 200,
+          "trimmedMean": 200,
+          "p50": 200,
+          "p90": 200,
+          "p95": 200,
+          "p99": 200,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "solid",
+      "scenario": "computed-diamond",
+      "timestamp": 1796888649772,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          67.6
+        ],
+        "glitch_count": [
+          0
+        ],
+        "eval_count": [
+          200
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 67.6,
+          "max": 67.6,
+          "mean": 67.6,
+          "median": 67.6,
+          "trimmedMean": 67.6,
+          "p50": 67.6,
+          "p90": 67.6,
+          "p95": 67.6,
+          "p99": 67.6,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "glitch_count": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "eval_count": {
+          "min": 200,
+          "max": 200,
+          "mean": 200,
+          "median": 200,
+          "trimmedMean": 200,
+          "p50": 200,
+          "p90": 200,
+          "p95": 200,
+          "p99": 200,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "svelte",
+      "scenario": "computed-diamond",
+      "timestamp": 1796888650108,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          75.6
+        ],
+        "glitch_count": [
+          0
+        ],
+        "eval_count": [
+          200
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 75.6,
+          "max": 75.6,
+          "mean": 75.6,
+          "median": 75.6,
+          "trimmedMean": 75.6,
+          "p50": 75.6,
+          "p90": 75.6,
+          "p95": 75.6,
+          "p99": 75.6,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "glitch_count": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "eval_count": {
+          "min": 200,
+          "max": 200,
+          "mean": 200,
+          "median": 200,
+          "trimmedMean": 200,
+          "p50": 200,
+          "p90": 200,
+          "p95": 200,
+          "p99": 200,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vue",
+      "scenario": "computed-diamond",
+      "timestamp": 1796888650437,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          65.3
+        ],
+        "glitch_count": [
+          0
+        ],
+        "eval_count": [
+          200
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 65.3,
+          "max": 65.3,
+          "mean": 65.3,
+          "median": 65.3,
+          "trimmedMean": 65.3,
+          "p50": 65.3,
+          "p90": 65.3,
+          "p95": 65.3,
+          "p99": 65.3,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "glitch_count": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "eval_count": {
+          "min": 200,
+          "max": 200,
+          "mean": 200,
+          "median": 200,
+          "trimmedMean": 200,
+          "p50": 200,
+          "p90": 200,
+          "p95": 200,
+          "p99": 200,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "drift",
+      "scenario": "computed-deep-chain",
+      "timestamp": 1796888651267,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          576.5
+        ],
+        "eval_count": [
+          2020000
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 576.5,
+          "max": 576.5,
+          "mean": 576.5,
+          "median": 576.5,
+          "trimmedMean": 576.5,
+          "p50": 576.5,
+          "p90": 576.5,
+          "p95": 576.5,
+          "p99": 576.5,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "eval_count": {
+          "min": 2020000,
+          "max": 2020000,
+          "mean": 2020000,
+          "median": 2020000,
+          "trimmedMean": 2020000,
+          "p50": 2020000,
+          "p90": 2020000,
+          "p95": 2020000,
+          "p99": 2020000,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vanilla",
+      "scenario": "computed-deep-chain",
+      "timestamp": 1796888651538,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          61.2
+        ],
+        "eval_count": [
+          20000
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 61.2,
+          "max": 61.2,
+          "mean": 61.2,
+          "median": 61.2,
+          "trimmedMean": 61.2,
+          "p50": 61.2,
+          "p90": 61.2,
+          "p95": 61.2,
+          "p99": 61.2,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "eval_count": {
+          "min": 20000,
+          "max": 20000,
+          "mean": 20000,
+          "median": 20000,
+          "trimmedMean": 20000,
+          "p50": 20000,
+          "p90": 20000,
+          "p95": 20000,
+          "p99": 20000,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "react",
+      "scenario": "computed-deep-chain",
+      "timestamp": 1796888651896,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          80.8
+        ],
+        "eval_count": [
+          20000
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 80.8,
+          "max": 80.8,
+          "mean": 80.8,
+          "median": 80.8,
+          "trimmedMean": 80.8,
+          "p50": 80.8,
+          "p90": 80.8,
+          "p95": 80.8,
+          "p99": 80.8,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "eval_count": {
+          "min": 20000,
+          "max": 20000,
+          "mean": 20000,
+          "median": 20000,
+          "trimmedMean": 20000,
+          "p50": 20000,
+          "p90": 20000,
+          "p95": 20000,
+          "p99": 20000,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "solid",
+      "scenario": "computed-deep-chain",
+      "timestamp": 1796888652254,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          101
+        ],
+        "eval_count": [
+          20000
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 101,
+          "max": 101,
+          "mean": 101,
+          "median": 101,
+          "trimmedMean": 101,
+          "p50": 101,
+          "p90": 101,
+          "p95": 101,
+          "p99": 101,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "eval_count": {
+          "min": 20000,
+          "max": 20000,
+          "mean": 20000,
+          "median": 20000,
+          "trimmedMean": 20000,
+          "p50": 20000,
+          "p90": 20000,
+          "p95": 20000,
+          "p99": 20000,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "svelte",
+      "scenario": "computed-deep-chain",
+      "timestamp": 1796888652583,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          54.6
+        ],
+        "eval_count": [
+          20000
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 54.6,
+          "max": 54.6,
+          "mean": 54.6,
+          "median": 54.6,
+          "trimmedMean": 54.6,
+          "p50": 54.6,
+          "p90": 54.6,
+          "p95": 54.6,
+          "p99": 54.6,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "eval_count": {
+          "min": 20000,
+          "max": 20000,
+          "mean": 20000,
+          "median": 20000,
+          "trimmedMean": 20000,
+          "p50": 20000,
+          "p90": 20000,
+          "p95": 20000,
+          "p99": 20000,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vue",
+      "scenario": "computed-deep-chain",
+      "timestamp": 1796888652957,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          111.9
+        ],
+        "eval_count": [
+          20000
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 111.9,
+          "max": 111.9,
+          "mean": 111.9,
+          "median": 111.9,
+          "trimmedMean": 111.9,
+          "p50": 111.9,
+          "p90": 111.9,
+          "p95": 111.9,
+          "p99": 111.9,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "eval_count": {
+          "min": 20000,
+          "max": 20000,
+          "mean": 20000,
+          "median": 20000,
+          "trimmedMean": 20000,
+          "p50": 20000,
+          "p90": 20000,
+          "p95": 20000,
+          "p99": 20000,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "drift",
+      "scenario": "computed-memo-cache",
+      "timestamp": 1796888653351,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          93.2
+        ],
+        "redundant_evals": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 93.2,
+          "max": 93.2,
+          "mean": 93.2,
+          "median": 93.2,
+          "trimmedMean": 93.2,
+          "p50": 93.2,
+          "p90": 93.2,
+          "p95": 93.2,
+          "p99": 93.2,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "redundant_evals": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vanilla",
+      "scenario": "computed-memo-cache",
+      "timestamp": 1796888653723,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          54.6
+        ],
+        "redundant_evals": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 54.6,
+          "max": 54.6,
+          "mean": 54.6,
+          "median": 54.6,
+          "trimmedMean": 54.6,
+          "p50": 54.6,
+          "p90": 54.6,
+          "p95": 54.6,
+          "p99": 54.6,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "redundant_evals": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "react",
+      "scenario": "computed-memo-cache",
+      "timestamp": 1796888654070,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          82.9
+        ],
+        "redundant_evals": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 82.9,
+          "max": 82.9,
+          "mean": 82.9,
+          "median": 82.9,
+          "trimmedMean": 82.9,
+          "p50": 82.9,
+          "p90": 82.9,
+          "p95": 82.9,
+          "p99": 82.9,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "redundant_evals": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "solid",
+      "scenario": "computed-memo-cache",
+      "timestamp": 1796888654344,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          66.5
+        ],
+        "redundant_evals": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 66.5,
+          "max": 66.5,
+          "mean": 66.5,
+          "median": 66.5,
+          "trimmedMean": 66.5,
+          "p50": 66.5,
+          "p90": 66.5,
+          "p95": 66.5,
+          "p99": 66.5,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "redundant_evals": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "svelte",
+      "scenario": "computed-memo-cache",
+      "timestamp": 1796888654663,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          62
+        ],
+        "redundant_evals": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 62,
+          "max": 62,
+          "mean": 62,
+          "median": 62,
+          "trimmedMean": 62,
+          "p50": 62,
+          "p90": 62,
+          "p95": 62,
+          "p99": 62,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "redundant_evals": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vue",
+      "scenario": "computed-memo-cache",
+      "timestamp": 1796888655004,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          68.8
+        ],
+        "redundant_evals": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 68.8,
+          "max": 68.8,
+          "mean": 68.8,
+          "median": 68.8,
+          "trimmedMean": 68.8,
+          "p50": 68.8,
+          "p90": 68.8,
+          "p95": 68.8,
+          "p99": 68.8,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "redundant_evals": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "drift",
+      "scenario": "effect-sync-execution",
+      "timestamp": 1796888655507,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          263.5
+        ],
+        "cleanup_runs": [
+          40200
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 263.5,
+          "max": 263.5,
+          "mean": 263.5,
+          "median": 263.5,
+          "trimmedMean": 263.5,
+          "p50": 263.5,
+          "p90": 263.5,
+          "p95": 263.5,
+          "p99": 263.5,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "cleanup_runs": {
+          "min": 40200,
+          "max": 40200,
+          "mean": 40200,
+          "median": 40200,
+          "trimmedMean": 40200,
+          "p50": 40200,
+          "p90": 40200,
+          "p95": 40200,
+          "p99": 40200,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vanilla",
+      "scenario": "effect-sync-execution",
+      "timestamp": 1796888655775,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          54
+        ],
+        "cleanup_runs": [
+          199
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 54,
+          "max": 54,
+          "mean": 54,
+          "median": 54,
+          "trimmedMean": 54,
+          "p50": 54,
+          "p90": 54,
+          "p95": 54,
+          "p99": 54,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "cleanup_runs": {
+          "min": 199,
+          "max": 199,
+          "mean": 199,
+          "median": 199,
+          "trimmedMean": 199,
+          "p50": 199,
+          "p90": 199,
+          "p95": 199,
+          "p99": 199,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "react",
+      "scenario": "effect-sync-execution",
+      "timestamp": 1796888656130,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          91.8
+        ],
+        "cleanup_runs": [
+          200
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 91.8,
+          "max": 91.8,
+          "mean": 91.8,
+          "median": 91.8,
+          "trimmedMean": 91.8,
+          "p50": 91.8,
+          "p90": 91.8,
+          "p95": 91.8,
+          "p99": 91.8,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "cleanup_runs": {
+          "min": 200,
+          "max": 200,
+          "mean": 200,
+          "median": 200,
+          "trimmedMean": 200,
+          "p50": 200,
+          "p90": 200,
+          "p95": 200,
+          "p99": 200,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "solid",
+      "scenario": "effect-sync-execution",
+      "timestamp": 1796888656413,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          68.9
+        ],
+        "cleanup_runs": [
+          200
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 68.9,
+          "max": 68.9,
+          "mean": 68.9,
+          "median": 68.9,
+          "trimmedMean": 68.9,
+          "p50": 68.9,
+          "p90": 68.9,
+          "p95": 68.9,
+          "p99": 68.9,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "cleanup_runs": {
+          "min": 200,
+          "max": 200,
+          "mean": 200,
+          "median": 200,
+          "trimmedMean": 200,
+          "p50": 200,
+          "p90": 200,
+          "p95": 200,
+          "p99": 200,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "svelte",
+      "scenario": "effect-sync-execution",
+      "timestamp": 1796888656719,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          62.3
+        ],
+        "cleanup_runs": [
+          200
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 62.3,
+          "max": 62.3,
+          "mean": 62.3,
+          "median": 62.3,
+          "trimmedMean": 62.3,
+          "p50": 62.3,
+          "p90": 62.3,
+          "p95": 62.3,
+          "p99": 62.3,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "cleanup_runs": {
+          "min": 200,
+          "max": 200,
+          "mean": 200,
+          "median": 200,
+          "trimmedMean": 200,
+          "p50": 200,
+          "p90": 200,
+          "p95": 200,
+          "p99": 200,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vue",
+      "scenario": "effect-sync-execution",
+      "timestamp": 1796888657020,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          61.2
+        ],
+        "cleanup_runs": [
+          200
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 61.2,
+          "max": 61.2,
+          "mean": 61.2,
+          "median": 61.2,
+          "trimmedMean": 61.2,
+          "p50": 61.2,
+          "p90": 61.2,
+          "p95": 61.2,
+          "p99": 61.2,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "cleanup_runs": {
+          "min": 200,
+          "max": 200,
+          "mean": 200,
+          "median": 200,
+          "trimmedMean": 200,
+          "p50": 200,
+          "p90": 200,
+          "p95": 200,
+          "p99": 200,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "drift",
+      "scenario": "effect-mount-unmount-churn",
+      "timestamp": 1796888657578,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          285.9
+        ],
+        "leaked_vms": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 285.9,
+          "max": 285.9,
+          "mean": 285.9,
+          "median": 285.9,
+          "trimmedMean": 285.9,
+          "p50": 285.9,
+          "p90": 285.9,
+          "p95": 285.9,
+          "p99": 285.9,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "leaked_vms": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vanilla",
+      "scenario": "effect-mount-unmount-churn",
+      "timestamp": 1796888657829,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          59.2
+        ],
+        "leaked_vms": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 59.2,
+          "max": 59.2,
+          "mean": 59.2,
+          "median": 59.2,
+          "trimmedMean": 59.2,
+          "p50": 59.2,
+          "p90": 59.2,
+          "p95": 59.2,
+          "p99": 59.2,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "leaked_vms": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "react",
+      "scenario": "effect-mount-unmount-churn",
+      "timestamp": 1796888658196,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          121.2
+        ],
+        "leaked_vms": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 121.2,
+          "max": 121.2,
+          "mean": 121.2,
+          "median": 121.2,
+          "trimmedMean": 121.2,
+          "p50": 121.2,
+          "p90": 121.2,
+          "p95": 121.2,
+          "p99": 121.2,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "leaked_vms": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "solid",
+      "scenario": "effect-mount-unmount-churn",
+      "timestamp": 1796888658536,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          136.6
+        ],
+        "leaked_vms": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 136.6,
+          "max": 136.6,
+          "mean": 136.6,
+          "median": 136.6,
+          "trimmedMean": 136.6,
+          "p50": 136.6,
+          "p90": 136.6,
+          "p95": 136.6,
+          "p99": 136.6,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "leaked_vms": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "svelte",
+      "scenario": "effect-mount-unmount-churn",
+      "timestamp": 1796888658937,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          152.8
+        ],
+        "leaked_vms": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 152.8,
+          "max": 152.8,
+          "mean": 152.8,
+          "median": 152.8,
+          "trimmedMean": 152.8,
+          "p50": 152.8,
+          "p90": 152.8,
+          "p95": 152.8,
+          "p99": 152.8,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "leaked_vms": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vue",
+      "scenario": "effect-mount-unmount-churn",
+      "timestamp": 1796888659329,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          158.4
+        ],
+        "leaked_vms": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 158.4,
+          "max": 158.4,
+          "mean": 158.4,
+          "median": 158.4,
+          "trimmedMean": 158.4,
+          "p50": 158.4,
+          "p90": 158.4,
+          "p95": 158.4,
+          "p99": 158.4,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "leaked_vms": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "drift",
+      "scenario": "context-deep-tree",
+      "timestamp": 1796888659629,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          58.5
+        ],
+        "intermediate_renders": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 58.5,
+          "max": 58.5,
+          "mean": 58.5,
+          "median": 58.5,
+          "trimmedMean": 58.5,
+          "p50": 58.5,
+          "p90": 58.5,
+          "p95": 58.5,
+          "p99": 58.5,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "intermediate_renders": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vanilla",
+      "scenario": "context-deep-tree",
+      "timestamp": 1796888659894,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          59.5
+        ],
+        "intermediate_renders": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 59.5,
+          "max": 59.5,
+          "mean": 59.5,
+          "median": 59.5,
+          "trimmedMean": 59.5,
+          "p50": 59.5,
+          "p90": 59.5,
+          "p95": 59.5,
+          "p99": 59.5,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "intermediate_renders": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "react",
+      "scenario": "context-deep-tree",
+      "timestamp": 1796888660215,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          71.9
+        ],
+        "intermediate_renders": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 71.9,
+          "max": 71.9,
+          "mean": 71.9,
+          "median": 71.9,
+          "trimmedMean": 71.9,
+          "p50": 71.9,
+          "p90": 71.9,
+          "p95": 71.9,
+          "p99": 71.9,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "intermediate_renders": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "solid",
+      "scenario": "context-deep-tree",
+      "timestamp": 1796888660474,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          54.5
+        ],
+        "intermediate_renders": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 54.5,
+          "max": 54.5,
+          "mean": 54.5,
+          "median": 54.5,
+          "trimmedMean": 54.5,
+          "p50": 54.5,
+          "p90": 54.5,
+          "p95": 54.5,
+          "p99": 54.5,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "intermediate_renders": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "svelte",
+      "scenario": "context-deep-tree",
+      "timestamp": 1796888660783,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          69.1
+        ],
+        "intermediate_renders": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 69.1,
+          "max": 69.1,
+          "mean": 69.1,
+          "median": 69.1,
+          "trimmedMean": 69.1,
+          "p50": 69.1,
+          "p90": 69.1,
+          "p95": 69.1,
+          "p99": 69.1,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "intermediate_renders": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vue",
+      "scenario": "context-deep-tree",
+      "timestamp": 1796888661076,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          51.2
+        ],
+        "intermediate_renders": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 51.2,
+          "max": 51.2,
+          "mean": 51.2,
+          "median": 51.2,
+          "trimmedMean": 51.2,
+          "p50": 51.2,
+          "p90": 51.2,
+          "p95": 51.2,
+          "p99": 51.2,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "intermediate_renders": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "drift",
+      "scenario": "context-subtree-override",
+      "timestamp": 1796888661613,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          263.9
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 263.9,
+          "max": 263.9,
+          "mean": 263.9,
+          "median": 263.9,
+          "trimmedMean": 263.9,
+          "p50": 263.9,
+          "p90": 263.9,
+          "p95": 263.9,
+          "p99": 263.9,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vanilla",
+      "scenario": "context-subtree-override",
+      "timestamp": 1796888661896,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          82
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 82,
+          "max": 82,
+          "mean": 82,
+          "median": 82,
+          "trimmedMean": 82,
+          "p50": 82,
+          "p90": 82,
+          "p95": 82,
+          "p99": 82,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "react",
+      "scenario": "context-subtree-override",
+      "timestamp": 1796888662292,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          135.5
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 135.5,
+          "max": 135.5,
+          "mean": 135.5,
+          "median": 135.5,
+          "trimmedMean": 135.5,
+          "p50": 135.5,
+          "p90": 135.5,
+          "p95": 135.5,
+          "p99": 135.5,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "solid",
+      "scenario": "context-subtree-override",
+      "timestamp": 1796888662589,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          78.2
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 78.2,
+          "max": 78.2,
+          "mean": 78.2,
+          "median": 78.2,
+          "trimmedMean": 78.2,
+          "p50": 78.2,
+          "p90": 78.2,
+          "p95": 78.2,
+          "p99": 78.2,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "svelte",
+      "scenario": "context-subtree-override",
+      "timestamp": 1796888662956,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          106.4
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 106.4,
+          "max": 106.4,
+          "mean": 106.4,
+          "median": 106.4,
+          "trimmedMean": 106.4,
+          "p50": 106.4,
+          "p90": 106.4,
+          "p95": 106.4,
+          "p99": 106.4,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vue",
+      "scenario": "context-subtree-override",
+      "timestamp": 1796888663366,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          146
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 146,
+          "max": 146,
+          "mean": 146,
+          "median": 146,
+          "trimmedMean": 146,
+          "p50": 146,
+          "p90": 146,
+          "p95": 146,
+          "p99": 146,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "drift",
+      "scenario": "props-children-projection",
+      "timestamp": 1796888663797,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          183.4
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 183.4,
+          "max": 183.4,
+          "mean": 183.4,
+          "median": 183.4,
+          "trimmedMean": 183.4,
+          "p50": 183.4,
+          "p90": 183.4,
+          "p95": 183.4,
+          "p99": 183.4,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vanilla",
+      "scenario": "props-children-projection",
+      "timestamp": 1796888664090,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          89.3
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 89.3,
+          "max": 89.3,
+          "mean": 89.3,
+          "median": 89.3,
+          "trimmedMean": 89.3,
+          "p50": 89.3,
+          "p90": 89.3,
+          "p95": 89.3,
+          "p99": 89.3,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "react",
+      "scenario": "props-children-projection",
+      "timestamp": 1796888664532,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          165.2
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 165.2,
+          "max": 165.2,
+          "mean": 165.2,
+          "median": 165.2,
+          "trimmedMean": 165.2,
+          "p50": 165.2,
+          "p90": 165.2,
+          "p95": 165.2,
+          "p99": 165.2,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "solid",
+      "scenario": "props-children-projection",
+      "timestamp": 1796888664863,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          116.5
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 116.5,
+          "max": 116.5,
+          "mean": 116.5,
+          "median": 116.5,
+          "trimmedMean": 116.5,
+          "p50": 116.5,
+          "p90": 116.5,
+          "p95": 116.5,
+          "p99": 116.5,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "svelte",
+      "scenario": "props-children-projection",
+      "timestamp": 1796888665296,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          130.4
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 130.4,
+          "max": 130.4,
+          "mean": 130.4,
+          "median": 130.4,
+          "trimmedMean": 130.4,
+          "p50": 130.4,
+          "p90": 130.4,
+          "p95": 130.4,
+          "p99": 130.4,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vue",
+      "scenario": "props-children-projection",
+      "timestamp": 1796888665761,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          213.8
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 213.8,
+          "max": 213.8,
+          "mean": 213.8,
+          "median": 213.8,
+          "trimmedMean": 213.8,
+          "p50": 213.8,
+          "p90": 213.8,
+          "p95": 213.8,
+          "p99": 213.8,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "drift",
+      "scenario": "comp-mount-instances",
+      "timestamp": 1796888666242,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          242.9
+        ],
+        "heap_used_mb": [
+          5.84
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 242.9,
+          "max": 242.9,
+          "mean": 242.9,
+          "median": 242.9,
+          "trimmedMean": 242.9,
+          "p50": 242.9,
+          "p90": 242.9,
+          "p95": 242.9,
+          "p99": 242.9,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "heap_used_mb": {
+          "min": 5.84,
+          "max": 5.84,
+          "mean": 5.84,
+          "median": 5.84,
+          "trimmedMean": 5.84,
+          "p50": 5.84,
+          "p90": 5.84,
+          "p95": 5.84,
+          "p99": 5.84,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vanilla",
+      "scenario": "comp-mount-instances",
+      "timestamp": 1796888666539,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          80
+        ],
+        "heap_used_mb": [
+          0.4
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 80,
+          "max": 80,
+          "mean": 80,
+          "median": 80,
+          "trimmedMean": 80,
+          "p50": 80,
+          "p90": 80,
+          "p95": 80,
+          "p99": 80,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "heap_used_mb": {
+          "min": 0.4,
+          "max": 0.4,
+          "mean": 0.4,
+          "median": 0.4,
+          "trimmedMean": 0.4,
+          "p50": 0.4,
+          "p90": 0.4,
+          "p95": 0.4,
+          "p99": 0.4,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "react",
+      "scenario": "comp-mount-instances",
+      "timestamp": 1796888666980,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          170.9
+        ],
+        "heap_used_mb": [
+          2.94
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 170.9,
+          "max": 170.9,
+          "mean": 170.9,
+          "median": 170.9,
+          "trimmedMean": 170.9,
+          "p50": 170.9,
+          "p90": 170.9,
+          "p95": 170.9,
+          "p99": 170.9,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "heap_used_mb": {
+          "min": 2.94,
+          "max": 2.94,
+          "mean": 2.94,
+          "median": 2.94,
+          "trimmedMean": 2.94,
+          "p50": 2.94,
+          "p90": 2.94,
+          "p95": 2.94,
+          "p99": 2.94,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "solid",
+      "scenario": "comp-mount-instances",
+      "timestamp": 1796888667382,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          165.3
+        ],
+        "heap_used_mb": [
+          1.11
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 165.3,
+          "max": 165.3,
+          "mean": 165.3,
+          "median": 165.3,
+          "trimmedMean": 165.3,
+          "p50": 165.3,
+          "p90": 165.3,
+          "p95": 165.3,
+          "p99": 165.3,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "heap_used_mb": {
+          "min": 1.11,
+          "max": 1.11,
+          "mean": 1.11,
+          "median": 1.11,
+          "trimmedMean": 1.11,
+          "p50": 1.11,
+          "p90": 1.11,
+          "p95": 1.11,
+          "p99": 1.11,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "svelte",
+      "scenario": "comp-mount-instances",
+      "timestamp": 1796888667739,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          115.3
+        ],
+        "heap_used_mb": [
+          1.6
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 115.3,
+          "max": 115.3,
+          "mean": 115.3,
+          "median": 115.3,
+          "trimmedMean": 115.3,
+          "p50": 115.3,
+          "p90": 115.3,
+          "p95": 115.3,
+          "p99": 115.3,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "heap_used_mb": {
+          "min": 1.6,
+          "max": 1.6,
+          "mean": 1.6,
+          "median": 1.6,
+          "trimmedMean": 1.6,
+          "p50": 1.6,
+          "p90": 1.6,
+          "p95": 1.6,
+          "p99": 1.6,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vue",
+      "scenario": "comp-mount-instances",
+      "timestamp": 1796888668134,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          158.8
+        ],
+        "heap_used_mb": [
+          2.66
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 158.8,
+          "max": 158.8,
+          "mean": 158.8,
+          "median": 158.8,
+          "trimmedMean": 158.8,
+          "p50": 158.8,
+          "p90": 158.8,
+          "p95": 158.8,
+          "p99": 158.8,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "heap_used_mb": {
+          "min": 2.66,
+          "max": 2.66,
+          "mean": 2.66,
+          "median": 2.66,
+          "trimmedMean": 2.66,
+          "p50": 2.66,
+          "p90": 2.66,
+          "p95": 2.66,
+          "p99": 2.66,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "drift",
+      "scenario": "flow-if-toggle",
+      "timestamp": 1796888668566,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          177.7
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 177.7,
+          "max": 177.7,
+          "mean": 177.7,
+          "median": 177.7,
+          "trimmedMean": 177.7,
+          "p50": 177.7,
+          "p90": 177.7,
+          "p95": 177.7,
+          "p99": 177.7,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vanilla",
+      "scenario": "flow-if-toggle",
+      "timestamp": 1796888668836,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          64.8
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 64.8,
+          "max": 64.8,
+          "mean": 64.8,
+          "median": 64.8,
+          "trimmedMean": 64.8,
+          "p50": 64.8,
+          "p90": 64.8,
+          "p95": 64.8,
+          "p99": 64.8,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "react",
+      "scenario": "flow-if-toggle",
+      "timestamp": 1796888669206,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          109.6
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 109.6,
+          "max": 109.6,
+          "mean": 109.6,
+          "median": 109.6,
+          "trimmedMean": 109.6,
+          "p50": 109.6,
+          "p90": 109.6,
+          "p95": 109.6,
+          "p99": 109.6,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "solid",
+      "scenario": "flow-if-toggle",
+      "timestamp": 1796888669540,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          111.1
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 111.1,
+          "max": 111.1,
+          "mean": 111.1,
+          "median": 111.1,
+          "trimmedMean": 111.1,
+          "p50": 111.1,
+          "p90": 111.1,
+          "p95": 111.1,
+          "p99": 111.1,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "svelte",
+      "scenario": "flow-if-toggle",
+      "timestamp": 1796888669924,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          125.8
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 125.8,
+          "max": 125.8,
+          "mean": 125.8,
+          "median": 125.8,
+          "trimmedMean": 125.8,
+          "p50": 125.8,
+          "p90": 125.8,
+          "p95": 125.8,
+          "p99": 125.8,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vue",
+      "scenario": "flow-if-toggle",
+      "timestamp": 1796888670278,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          92.3
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 92.3,
+          "max": 92.3,
+          "mean": 92.3,
+          "median": 92.3,
+          "trimmedMean": 92.3,
+          "p50": 92.3,
+          "p90": 92.3,
+          "p95": 92.3,
+          "p99": 92.3,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "drift",
+      "scenario": "flow-switch-branches",
+      "timestamp": 1796888670583,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          73.3
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 73.3,
+          "max": 73.3,
+          "mean": 73.3,
+          "median": 73.3,
+          "trimmedMean": 73.3,
+          "p50": 73.3,
+          "p90": 73.3,
+          "p95": 73.3,
+          "p99": 73.3,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vanilla",
+      "scenario": "flow-switch-branches",
+      "timestamp": 1796888670876,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          62
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 62,
+          "max": 62,
+          "mean": 62,
+          "median": 62,
+          "trimmedMean": 62,
+          "p50": 62,
+          "p90": 62,
+          "p95": 62,
+          "p99": 62,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "react",
+      "scenario": "flow-switch-branches",
+      "timestamp": 1796888671216,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          77
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 77,
+          "max": 77,
+          "mean": 77,
+          "median": 77,
+          "trimmedMean": 77,
+          "p50": 77,
+          "p90": 77,
+          "p95": 77,
+          "p99": 77,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "solid",
+      "scenario": "flow-switch-branches",
+      "timestamp": 1796888671500,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          64.3
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 64.3,
+          "max": 64.3,
+          "mean": 64.3,
+          "median": 64.3,
+          "trimmedMean": 64.3,
+          "p50": 64.3,
+          "p90": 64.3,
+          "p95": 64.3,
+          "p99": 64.3,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "svelte",
+      "scenario": "flow-switch-branches",
+      "timestamp": 1796888671792,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          55.6
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 55.6,
+          "max": 55.6,
+          "mean": 55.6,
+          "median": 55.6,
+          "trimmedMean": 55.6,
+          "p50": 55.6,
+          "p90": 55.6,
+          "p95": 55.6,
+          "p99": 55.6,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vue",
+      "scenario": "flow-switch-branches",
+      "timestamp": 1796888672094,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          56.3
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 56.3,
+          "max": 56.3,
+          "mean": 56.3,
+          "median": 56.3,
+          "trimmedMean": 56.3,
+          "p50": 56.3,
+          "p90": 56.3,
+          "p95": 56.3,
+          "p99": 56.3,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "drift",
+      "scenario": "flow-for-keyed-lis",
+      "timestamp": 1796888672727,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          264.4
+        ],
+        "created_nodes": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 264.4,
+          "max": 264.4,
+          "mean": 264.4,
+          "median": 264.4,
+          "trimmedMean": 264.4,
+          "p50": 264.4,
+          "p90": 264.4,
+          "p95": 264.4,
+          "p99": 264.4,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "created_nodes": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vanilla",
+      "scenario": "flow-for-keyed-lis",
+      "timestamp": 1796888673164,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          128.1
+        ],
+        "created_nodes": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 128.1,
+          "max": 128.1,
+          "mean": 128.1,
+          "median": 128.1,
+          "trimmedMean": 128.1,
+          "p50": 128.1,
+          "p90": 128.1,
+          "p95": 128.1,
+          "p99": 128.1,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "created_nodes": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "react",
+      "scenario": "flow-for-keyed-lis",
+      "timestamp": 1796888673898,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          329
+        ],
+        "created_nodes": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 329,
+          "max": 329,
+          "mean": 329,
+          "median": 329,
+          "trimmedMean": 329,
+          "p50": 329,
+          "p90": 329,
+          "p95": 329,
+          "p99": 329,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "created_nodes": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "solid",
+      "scenario": "flow-for-keyed-lis",
+      "timestamp": 1796888674588,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          296.4
+        ],
+        "created_nodes": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 296.4,
+          "max": 296.4,
+          "mean": 296.4,
+          "median": 296.4,
+          "trimmedMean": 296.4,
+          "p50": 296.4,
+          "p90": 296.4,
+          "p95": 296.4,
+          "p99": 296.4,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "created_nodes": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "svelte",
+      "scenario": "flow-for-keyed-lis",
+      "timestamp": 1796888675321,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          309
+        ],
+        "created_nodes": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 309,
+          "max": 309,
+          "mean": 309,
+          "median": 309,
+          "trimmedMean": 309,
+          "p50": 309,
+          "p90": 309,
+          "p95": 309,
+          "p99": 309,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "created_nodes": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vue",
+      "scenario": "flow-for-keyed-lis",
+      "timestamp": 1796888676011,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          328.8
+        ],
+        "created_nodes": [
+          0
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 328.8,
+          "max": 328.8,
+          "mean": 328.8,
+          "median": 328.8,
+          "trimmedMean": 328.8,
+          "p50": 328.8,
+          "p90": 328.8,
+          "p95": 328.8,
+          "p99": 328.8,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "created_nodes": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "drift",
+      "scenario": "flow-async-blocks",
+      "timestamp": 1796888676317,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          62.2
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 62.2,
+          "max": 62.2,
+          "mean": 62.2,
+          "median": 62.2,
+          "trimmedMean": 62.2,
+          "p50": 62.2,
+          "p90": 62.2,
+          "p95": 62.2,
+          "p99": 62.2,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vanilla",
+      "scenario": "flow-async-blocks",
+      "timestamp": 1796888676577,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          63.4
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 63.4,
+          "max": 63.4,
+          "mean": 63.4,
+          "median": 63.4,
+          "trimmedMean": 63.4,
+          "p50": 63.4,
+          "p90": 63.4,
+          "p95": 63.4,
+          "p99": 63.4,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "react",
+      "scenario": "flow-async-blocks",
+      "timestamp": 1796888676902,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          68.6
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 68.6,
+          "max": 68.6,
+          "mean": 68.6,
+          "median": 68.6,
+          "trimmedMean": 68.6,
+          "p50": 68.6,
+          "p90": 68.6,
+          "p95": 68.6,
+          "p99": 68.6,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "solid",
+      "scenario": "flow-async-blocks",
+      "timestamp": 1796888677179,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          64
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 64,
+          "max": 64,
+          "mean": 64,
+          "median": 64,
+          "trimmedMean": 64,
+          "p50": 64,
+          "p90": 64,
+          "p95": 64,
+          "p99": 64,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "svelte",
+      "scenario": "flow-async-blocks",
+      "timestamp": 1796888677626,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          117.5
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 117.5,
+          "max": 117.5,
+          "mean": 117.5,
+          "median": 117.5,
+          "trimmedMean": 117.5,
+          "p50": 117.5,
+          "p90": 117.5,
+          "p95": 117.5,
+          "p99": 117.5,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vue",
+      "scenario": "flow-async-blocks",
+      "timestamp": 1796888677936,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          70.1
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 70.1,
+          "max": 70.1,
+          "mean": 70.1,
+          "median": 70.1,
+          "trimmedMean": 70.1,
+          "p50": 70.1,
+          "p90": 70.1,
+          "p95": 70.1,
+          "p99": 70.1,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "drift",
+      "scenario": "inp-live-filter",
+      "timestamp": 1796888679690,
+      "passed": true,
+      "rawMetrics": {
+        "inp_ms": [
+          32
+        ],
+        "input_delay_ms": [
+          0.4
+        ],
+        "dropped_frames": [
+          4
+        ]
+      },
+      "stats": {
+        "inp_ms": {
+          "min": 32,
+          "max": 32,
+          "mean": 32,
+          "median": 32,
+          "trimmedMean": 32,
+          "p50": 32,
+          "p90": 32,
+          "p95": 32,
+          "p99": 32,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "input_delay_ms": {
+          "min": 0.4,
+          "max": 0.4,
+          "mean": 0.4,
+          "median": 0.4,
+          "trimmedMean": 0.4,
+          "p50": 0.4,
+          "p90": 0.4,
+          "p95": 0.4,
+          "p99": 0.4,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "dropped_frames": {
+          "min": 4,
+          "max": 4,
+          "mean": 4,
+          "median": 4,
+          "trimmedMean": 4,
+          "p50": 4,
+          "p90": 4,
+          "p95": 4,
+          "p99": 4,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vanilla",
+      "scenario": "inp-live-filter",
+      "timestamp": 1796888681423,
+      "passed": true,
+      "rawMetrics": {
+        "inp_ms": [
+          32
+        ],
+        "input_delay_ms": [
+          0.4
+        ],
+        "dropped_frames": [
+          23
+        ]
+      },
+      "stats": {
+        "inp_ms": {
+          "min": 32,
+          "max": 32,
+          "mean": 32,
+          "median": 32,
+          "trimmedMean": 32,
+          "p50": 32,
+          "p90": 32,
+          "p95": 32,
+          "p99": 32,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "input_delay_ms": {
+          "min": 0.4,
+          "max": 0.4,
+          "mean": 0.4,
+          "median": 0.4,
+          "trimmedMean": 0.4,
+          "p50": 0.4,
+          "p90": 0.4,
+          "p95": 0.4,
+          "p99": 0.4,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "dropped_frames": {
+          "min": 23,
+          "max": 23,
+          "mean": 23,
+          "median": 23,
+          "trimmedMean": 23,
+          "p50": 23,
+          "p90": 23,
+          "p95": 23,
+          "p99": 23,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "react",
+      "scenario": "inp-live-filter",
+      "timestamp": 1796888683205,
+      "passed": true,
+      "rawMetrics": {
+        "inp_ms": [
+          32
+        ],
+        "input_delay_ms": [
+          0.4
+        ],
+        "dropped_frames": [
+          16
+        ]
+      },
+      "stats": {
+        "inp_ms": {
+          "min": 32,
+          "max": 32,
+          "mean": 32,
+          "median": 32,
+          "trimmedMean": 32,
+          "p50": 32,
+          "p90": 32,
+          "p95": 32,
+          "p99": 32,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "input_delay_ms": {
+          "min": 0.4,
+          "max": 0.4,
+          "mean": 0.4,
+          "median": 0.4,
+          "trimmedMean": 0.4,
+          "p50": 0.4,
+          "p90": 0.4,
+          "p95": 0.4,
+          "p99": 0.4,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "dropped_frames": {
+          "min": 16,
+          "max": 16,
+          "mean": 16,
+          "median": 16,
+          "trimmedMean": 16,
+          "p50": 16,
+          "p90": 16,
+          "p95": 16,
+          "p99": 16,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "solid",
+      "scenario": "inp-live-filter",
+      "timestamp": 1796888684923,
+      "passed": true,
+      "rawMetrics": {
+        "inp_ms": [
+          32
+        ],
+        "input_delay_ms": [
+          0.4
+        ],
+        "dropped_frames": [
+          13
+        ]
+      },
+      "stats": {
+        "inp_ms": {
+          "min": 32,
+          "max": 32,
+          "mean": 32,
+          "median": 32,
+          "trimmedMean": 32,
+          "p50": 32,
+          "p90": 32,
+          "p95": 32,
+          "p99": 32,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "input_delay_ms": {
+          "min": 0.4,
+          "max": 0.4,
+          "mean": 0.4,
+          "median": 0.4,
+          "trimmedMean": 0.4,
+          "p50": 0.4,
+          "p90": 0.4,
+          "p95": 0.4,
+          "p99": 0.4,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "dropped_frames": {
+          "min": 13,
+          "max": 13,
+          "mean": 13,
+          "median": 13,
+          "trimmedMean": 13,
+          "p50": 13,
+          "p90": 13,
+          "p95": 13,
+          "p99": 13,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "svelte",
+      "scenario": "inp-live-filter",
+      "timestamp": 1796889299080,
+      "passed": true,
+      "rawMetrics": {
+        "inp_ms": [
+          24
+        ],
+        "input_delay_ms": [
+          0.4
+        ],
+        "dropped_frames": [
+          9
+        ]
+      },
+      "stats": {
+        "inp_ms": {
+          "min": 24,
+          "max": 24,
+          "mean": 24,
+          "median": 24,
+          "trimmedMean": 24,
+          "p50": 24,
+          "p90": 24,
+          "p95": 24,
+          "p99": 24,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "input_delay_ms": {
+          "min": 0.4,
+          "max": 0.4,
+          "mean": 0.4,
+          "median": 0.4,
+          "trimmedMean": 0.4,
+          "p50": 0.4,
+          "p90": 0.4,
+          "p95": 0.4,
+          "p99": 0.4,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "dropped_frames": {
+          "min": 9,
+          "max": 9,
+          "mean": 9,
+          "median": 9,
+          "trimmedMean": 9,
+          "p50": 9,
+          "p90": 9,
+          "p95": 9,
+          "p99": 9,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vue",
+      "scenario": "inp-live-filter",
+      "timestamp": 1796889300705,
+      "passed": true,
+      "rawMetrics": {
+        "inp_ms": [
+          16
+        ],
+        "input_delay_ms": [
+          0.3
+        ],
+        "dropped_frames": [
+          0
+        ]
+      },
+      "stats": {
+        "inp_ms": {
+          "min": 16,
+          "max": 16,
+          "mean": 16,
+          "median": 16,
+          "trimmedMean": 16,
+          "p50": 16,
+          "p90": 16,
+          "p95": 16,
+          "p99": 16,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "input_delay_ms": {
+          "min": 0.3,
+          "max": 0.3,
+          "mean": 0.3,
+          "median": 0.3,
+          "trimmedMean": 0.3,
+          "p50": 0.3,
+          "p90": 0.3,
+          "p95": 0.3,
+          "p99": 0.3,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "dropped_frames": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "drift",
+      "scenario": "hydr-full-page",
+      "timestamp": 1796889301416,
+      "passed": true,
+      "rawMetrics": {
+        "hydration_ms": [
+          130.4
+        ],
+        "recreated_dom_nodes": [
+          0
+        ],
+        "tbt_ms": [
+          111
+        ]
+      },
+      "stats": {
+        "hydration_ms": {
+          "min": 130.4,
+          "max": 130.4,
+          "mean": 130.4,
+          "median": 130.4,
+          "trimmedMean": 130.4,
+          "p50": 130.4,
+          "p90": 130.4,
+          "p95": 130.4,
+          "p99": 130.4,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "recreated_dom_nodes": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "tbt_ms": {
+          "min": 111,
+          "max": 111,
+          "mean": 111,
+          "median": 111,
+          "trimmedMean": 111,
+          "p50": 111,
+          "p90": 111,
+          "p95": 111,
+          "p99": 111,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vanilla",
+      "scenario": "hydr-full-page",
+      "timestamp": 1796889301672,
+      "passed": true,
+      "rawMetrics": {
+        "hydration_ms": [
+          0.6
+        ],
+        "recreated_dom_nodes": [
+          0
+        ],
+        "tbt_ms": [
+          0
+        ]
+      },
+      "stats": {
+        "hydration_ms": {
+          "min": 0.6,
+          "max": 0.6,
+          "mean": 0.6,
+          "median": 0.6,
+          "trimmedMean": 0.6,
+          "p50": 0.6,
+          "p90": 0.6,
+          "p95": 0.6,
+          "p99": 0.6,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "recreated_dom_nodes": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "tbt_ms": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "react",
+      "scenario": "hydr-full-page",
+      "timestamp": 1796889302172,
+      "passed": true,
+      "rawMetrics": {
+        "hydration_ms": [
+          34.1
+        ],
+        "recreated_dom_nodes": [
+          2
+        ],
+        "tbt_ms": [
+          34
+        ]
+      },
+      "stats": {
+        "hydration_ms": {
+          "min": 34.1,
+          "max": 34.1,
+          "mean": 34.1,
+          "median": 34.1,
+          "trimmedMean": 34.1,
+          "p50": 34.1,
+          "p90": 34.1,
+          "p95": 34.1,
+          "p99": 34.1,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "recreated_dom_nodes": {
+          "min": 2,
+          "max": 2,
+          "mean": 2,
+          "median": 2,
+          "trimmedMean": 2,
+          "p50": 2,
+          "p90": 2,
+          "p95": 2,
+          "p99": 2,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "tbt_ms": {
+          "min": 34,
+          "max": 34,
+          "mean": 34,
+          "median": 34,
+          "trimmedMean": 34,
+          "p50": 34,
+          "p90": 34,
+          "p95": 34,
+          "p99": 34,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "solid",
+      "scenario": "hydr-full-page",
+      "timestamp": 1796889302471,
+      "passed": true,
+      "rawMetrics": {
+        "hydration_ms": [
+          10.4
+        ],
+        "recreated_dom_nodes": [
+          0
+        ],
+        "tbt_ms": [
+          0
+        ]
+      },
+      "stats": {
+        "hydration_ms": {
+          "min": 10.4,
+          "max": 10.4,
+          "mean": 10.4,
+          "median": 10.4,
+          "trimmedMean": 10.4,
+          "p50": 10.4,
+          "p90": 10.4,
+          "p95": 10.4,
+          "p99": 10.4,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "recreated_dom_nodes": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "tbt_ms": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "svelte",
+      "scenario": "hydr-full-page",
+      "timestamp": 1796889302867,
+      "passed": true,
+      "rawMetrics": {
+        "hydration_ms": [
+          23.3
+        ],
+        "recreated_dom_nodes": [
+          0
+        ],
+        "tbt_ms": [
+          0
+        ]
+      },
+      "stats": {
+        "hydration_ms": {
+          "min": 23.3,
+          "max": 23.3,
+          "mean": 23.3,
+          "median": 23.3,
+          "trimmedMean": 23.3,
+          "p50": 23.3,
+          "p90": 23.3,
+          "p95": 23.3,
+          "p99": 23.3,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "recreated_dom_nodes": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "tbt_ms": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vue",
+      "scenario": "hydr-full-page",
+      "timestamp": 1796889303135,
+      "passed": true,
+      "rawMetrics": {
+        "hydration_ms": [
+          11.3
+        ],
+        "recreated_dom_nodes": [
+          0
+        ],
+        "tbt_ms": [
+          0
+        ]
+      },
+      "stats": {
+        "hydration_ms": {
+          "min": 11.3,
+          "max": 11.3,
+          "mean": 11.3,
+          "median": 11.3,
+          "trimmedMean": 11.3,
+          "p50": 11.3,
+          "p90": 11.3,
+          "p95": 11.3,
+          "p99": 11.3,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "recreated_dom_nodes": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "tbt_ms": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "drift",
+      "scenario": "hydr-selective-islands",
+      "timestamp": 1796889303408,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          3.5
+        ],
+        "initial_setup_ms": [
+          0.6
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 3.5,
+          "max": 3.5,
+          "mean": 3.5,
+          "median": 3.5,
+          "trimmedMean": 3.5,
+          "p50": 3.5,
+          "p90": 3.5,
+          "p95": 3.5,
+          "p99": 3.5,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "initial_setup_ms": {
+          "min": 0.6,
+          "max": 0.6,
+          "mean": 0.6,
+          "median": 0.6,
+          "trimmedMean": 0.6,
+          "p50": 0.6,
+          "p90": 0.6,
+          "p95": 0.6,
+          "p99": 0.6,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "drift",
+      "scenario": "router-navigation",
+      "timestamp": 1796889303701,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          30.2
+        ],
+        "detached_nodes_count": [
+          0
+        ],
+        "leaked_vms": [
+          0
+        ],
+        "heap_growth_mb": [
+          0.25
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 30.2,
+          "max": 30.2,
+          "mean": 30.2,
+          "median": 30.2,
+          "trimmedMean": 30.2,
+          "p50": 30.2,
+          "p90": 30.2,
+          "p95": 30.2,
+          "p99": 30.2,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "detached_nodes_count": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "leaked_vms": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "heap_growth_mb": {
+          "min": 0.25,
+          "max": 0.25,
+          "mean": 0.25,
+          "median": 0.25,
+          "trimmedMean": 0.25,
+          "p50": 0.25,
+          "p90": 0.25,
+          "p95": 0.25,
+          "p99": 0.25,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vanilla",
+      "scenario": "router-navigation",
+      "timestamp": 1796889303915,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          7.2
+        ],
+        "detached_nodes_count": [
+          0
+        ],
+        "leaked_vms": [
+          0
+        ],
+        "heap_growth_mb": [
+          0.05
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 7.2,
+          "max": 7.2,
+          "mean": 7.2,
+          "median": 7.2,
+          "trimmedMean": 7.2,
+          "p50": 7.2,
+          "p90": 7.2,
+          "p95": 7.2,
+          "p99": 7.2,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "detached_nodes_count": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "leaked_vms": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "heap_growth_mb": {
+          "min": 0.05,
+          "max": 0.05,
+          "mean": 0.05,
+          "median": 0.05,
+          "trimmedMean": 0.05,
+          "p50": 0.05,
+          "p90": 0.05,
+          "p95": 0.05,
+          "p99": 0.05,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "react",
+      "scenario": "router-navigation",
+      "timestamp": 1796889304173,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          18.3
+        ],
+        "detached_nodes_count": [
+          0
+        ],
+        "leaked_vms": [
+          0
+        ],
+        "heap_growth_mb": [
+          0.41
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 18.3,
+          "max": 18.3,
+          "mean": 18.3,
+          "median": 18.3,
+          "trimmedMean": 18.3,
+          "p50": 18.3,
+          "p90": 18.3,
+          "p95": 18.3,
+          "p99": 18.3,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "detached_nodes_count": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "leaked_vms": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "heap_growth_mb": {
+          "min": 0.41,
+          "max": 0.41,
+          "mean": 0.41,
+          "median": 0.41,
+          "trimmedMean": 0.41,
+          "p50": 0.41,
+          "p90": 0.41,
+          "p95": 0.41,
+          "p99": 0.41,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "solid",
+      "scenario": "router-navigation",
+      "timestamp": 1796889304369,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          2.1
+        ],
+        "detached_nodes_count": [
+          0
+        ],
+        "leaked_vms": [
+          0
+        ],
+        "heap_growth_mb": [
+          0.08
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 2.1,
+          "max": 2.1,
+          "mean": 2.1,
+          "median": 2.1,
+          "trimmedMean": 2.1,
+          "p50": 2.1,
+          "p90": 2.1,
+          "p95": 2.1,
+          "p99": 2.1,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "detached_nodes_count": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "leaked_vms": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "heap_growth_mb": {
+          "min": 0.08,
+          "max": 0.08,
+          "mean": 0.08,
+          "median": 0.08,
+          "trimmedMean": 0.08,
+          "p50": 0.08,
+          "p90": 0.08,
+          "p95": 0.08,
+          "p99": 0.08,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "svelte",
+      "scenario": "router-navigation",
+      "timestamp": 1796889304652,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          3.9
+        ],
+        "detached_nodes_count": [
+          0
+        ],
+        "leaked_vms": [
+          0
+        ],
+        "heap_growth_mb": [
+          0.12
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 3.9,
+          "max": 3.9,
+          "mean": 3.9,
+          "median": 3.9,
+          "trimmedMean": 3.9,
+          "p50": 3.9,
+          "p90": 3.9,
+          "p95": 3.9,
+          "p99": 3.9,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "detached_nodes_count": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "leaked_vms": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "heap_growth_mb": {
+          "min": 0.12,
+          "max": 0.12,
+          "mean": 0.12,
+          "median": 0.12,
+          "trimmedMean": 0.12,
+          "p50": 0.12,
+          "p90": 0.12,
+          "p95": 0.12,
+          "p99": 0.12,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vue",
+      "scenario": "router-navigation",
+      "timestamp": 1796889304892,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          6.9
+        ],
+        "detached_nodes_count": [
+          0
+        ],
+        "leaked_vms": [
+          0
+        ],
+        "heap_growth_mb": [
+          0.2
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 6.9,
+          "max": 6.9,
+          "mean": 6.9,
+          "median": 6.9,
+          "trimmedMean": 6.9,
+          "p50": 6.9,
+          "p90": 6.9,
+          "p95": 6.9,
+          "p99": 6.9,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "detached_nodes_count": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "leaked_vms": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "heap_growth_mb": {
+          "min": 0.2,
+          "max": 0.2,
+          "mean": 0.2,
+          "median": 0.2,
+          "trimmedMean": 0.2,
+          "p50": 0.2,
+          "p90": 0.2,
+          "p95": 0.2,
+          "p99": 0.2,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "drift",
+      "scenario": "mem-sustained-churn",
+      "timestamp": 1796889306750,
+      "passed": true,
+      "rawMetrics": {
+        "heap_growth_mb": [
+          0.62
+        ],
+        "total_gc_pause_ms": [
+          77.52
+        ],
+        "duration_ms": [
+          1601.6
+        ]
+      },
+      "stats": {
+        "heap_growth_mb": {
+          "min": 0.62,
+          "max": 0.62,
+          "mean": 0.62,
+          "median": 0.62,
+          "trimmedMean": 0.62,
+          "p50": 0.62,
+          "p90": 0.62,
+          "p95": 0.62,
+          "p99": 0.62,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "total_gc_pause_ms": {
+          "min": 77.52,
+          "max": 77.52,
+          "mean": 77.52,
+          "median": 77.52,
+          "trimmedMean": 77.52,
+          "p50": 77.52,
+          "p90": 77.52,
+          "p95": 77.52,
+          "p99": 77.52,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "duration_ms": {
+          "min": 1601.6,
+          "max": 1601.6,
+          "mean": 1601.6,
+          "median": 1601.6,
+          "trimmedMean": 1601.6,
+          "p50": 1601.6,
+          "p90": 1601.6,
+          "p95": 1601.6,
+          "p99": 1601.6,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vanilla",
+      "scenario": "mem-sustained-churn",
+      "timestamp": 1796889307385,
+      "passed": true,
+      "rawMetrics": {
+        "heap_growth_mb": [
+          0.05
+        ],
+        "total_gc_pause_ms": [
+          16.44
+        ],
+        "duration_ms": [
+          344.2
+        ]
+      },
+      "stats": {
+        "heap_growth_mb": {
+          "min": 0.05,
+          "max": 0.05,
+          "mean": 0.05,
+          "median": 0.05,
+          "trimmedMean": 0.05,
+          "p50": 0.05,
+          "p90": 0.05,
+          "p95": 0.05,
+          "p99": 0.05,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "total_gc_pause_ms": {
+          "min": 16.44,
+          "max": 16.44,
+          "mean": 16.44,
+          "median": 16.44,
+          "trimmedMean": 16.44,
+          "p50": 16.44,
+          "p90": 16.44,
+          "p95": 16.44,
+          "p99": 16.44,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "duration_ms": {
+          "min": 344.2,
+          "max": 344.2,
+          "mean": 344.2,
+          "median": 344.2,
+          "trimmedMean": 344.2,
+          "p50": 344.2,
+          "p90": 344.2,
+          "p95": 344.2,
+          "p99": 344.2,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "react",
+      "scenario": "mem-sustained-churn",
+      "timestamp": 1796889308147,
+      "passed": true,
+      "rawMetrics": {
+        "heap_growth_mb": [
+          0.58
+        ],
+        "total_gc_pause_ms": [
+          35.49
+        ],
+        "duration_ms": [
+          467.6
+        ]
+      },
+      "stats": {
+        "heap_growth_mb": {
+          "min": 0.58,
+          "max": 0.58,
+          "mean": 0.58,
+          "median": 0.58,
+          "trimmedMean": 0.58,
+          "p50": 0.58,
+          "p90": 0.58,
+          "p95": 0.58,
+          "p99": 0.58,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "total_gc_pause_ms": {
+          "min": 35.49,
+          "max": 35.49,
+          "mean": 35.49,
+          "median": 35.49,
+          "trimmedMean": 35.49,
+          "p50": 35.49,
+          "p90": 35.49,
+          "p95": 35.49,
+          "p99": 35.49,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "duration_ms": {
+          "min": 467.6,
+          "max": 467.6,
+          "mean": 467.6,
+          "median": 467.6,
+          "trimmedMean": 467.6,
+          "p50": 467.6,
+          "p90": 467.6,
+          "p95": 467.6,
+          "p99": 467.6,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "solid",
+      "scenario": "mem-sustained-churn",
+      "timestamp": 1796889308868,
+      "passed": true,
+      "rawMetrics": {
+        "heap_growth_mb": [
+          0.15
+        ],
+        "total_gc_pause_ms": [
+          20.37
+        ],
+        "duration_ms": [
+          455.8
+        ]
+      },
+      "stats": {
+        "heap_growth_mb": {
+          "min": 0.15,
+          "max": 0.15,
+          "mean": 0.15,
+          "median": 0.15,
+          "trimmedMean": 0.15,
+          "p50": 0.15,
+          "p90": 0.15,
+          "p95": 0.15,
+          "p99": 0.15,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "total_gc_pause_ms": {
+          "min": 20.37,
+          "max": 20.37,
+          "mean": 20.37,
+          "median": 20.37,
+          "trimmedMean": 20.37,
+          "p50": 20.37,
+          "p90": 20.37,
+          "p95": 20.37,
+          "p99": 20.37,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "duration_ms": {
+          "min": 455.8,
+          "max": 455.8,
+          "mean": 455.8,
+          "median": 455.8,
+          "trimmedMean": 455.8,
+          "p50": 455.8,
+          "p90": 455.8,
+          "p95": 455.8,
+          "p99": 455.8,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "svelte",
+      "scenario": "mem-sustained-churn",
+      "timestamp": 1796889309477,
+      "passed": true,
+      "rawMetrics": {
+        "heap_growth_mb": [
+          0.29
+        ],
+        "total_gc_pause_ms": [
+          24.47
+        ],
+        "duration_ms": [
+          369.1
+        ]
+      },
+      "stats": {
+        "heap_growth_mb": {
+          "min": 0.29,
+          "max": 0.29,
+          "mean": 0.29,
+          "median": 0.29,
+          "trimmedMean": 0.29,
+          "p50": 0.29,
+          "p90": 0.29,
+          "p95": 0.29,
+          "p99": 0.29,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "total_gc_pause_ms": {
+          "min": 24.47,
+          "max": 24.47,
+          "mean": 24.47,
+          "median": 24.47,
+          "trimmedMean": 24.47,
+          "p50": 24.47,
+          "p90": 24.47,
+          "p95": 24.47,
+          "p99": 24.47,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "duration_ms": {
+          "min": 369.1,
+          "max": 369.1,
+          "mean": 369.1,
+          "median": 369.1,
+          "trimmedMean": 369.1,
+          "p50": 369.1,
+          "p90": 369.1,
+          "p95": 369.1,
+          "p99": 369.1,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vue",
+      "scenario": "mem-sustained-churn",
+      "timestamp": 1796889310741,
+      "passed": true,
+      "rawMetrics": {
+        "heap_growth_mb": [
+          1.04
+        ],
+        "total_gc_pause_ms": [
+          123.02
+        ],
+        "duration_ms": [
+          937.6
+        ]
+      },
+      "stats": {
+        "heap_growth_mb": {
+          "min": 1.04,
+          "max": 1.04,
+          "mean": 1.04,
+          "median": 1.04,
+          "trimmedMean": 1.04,
+          "p50": 1.04,
+          "p90": 1.04,
+          "p95": 1.04,
+          "p99": 1.04,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "total_gc_pause_ms": {
+          "min": 123.02,
+          "max": 123.02,
+          "mean": 123.02,
+          "median": 123.02,
+          "trimmedMean": 123.02,
+          "p50": 123.02,
+          "p90": 123.02,
+          "p95": 123.02,
+          "p99": 123.02,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "duration_ms": {
+          "min": 937.6,
+          "max": 937.6,
+          "mean": 937.6,
+          "median": 937.6,
+          "trimmedMean": 937.6,
+          "p50": 937.6,
+          "p90": 937.6,
+          "p95": 937.6,
+          "p99": 937.6,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "drift",
+      "scenario": "ssr-render-string",
+      "timestamp": 1796889311073,
+      "passed": true,
+      "rawMetrics": {
+        "req_per_sec": [
+          115.9
+        ],
+        "duration_ms": [
+          8.623
+        ],
+        "p99_latency_ms": [
+          36.3282
+        ],
+        "payload_bytes": [
+          15440
+        ],
+        "memory_rss_mb": [
+          1.25
+        ]
+      },
+      "stats": {
+        "req_per_sec": {
+          "min": 115.9,
+          "max": 115.9,
+          "mean": 115.9,
+          "median": 115.9,
+          "trimmedMean": 115.9,
+          "p50": 115.9,
+          "p90": 115.9,
+          "p95": 115.9,
+          "p99": 115.9,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "duration_ms": {
+          "min": 8.623,
+          "max": 8.623,
+          "mean": 8.623,
+          "median": 8.623,
+          "trimmedMean": 8.623,
+          "p50": 8.623,
+          "p90": 8.623,
+          "p95": 8.623,
+          "p99": 8.623,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "p99_latency_ms": {
+          "min": 36.3282,
+          "max": 36.3282,
+          "mean": 36.3282,
+          "median": 36.3282,
+          "trimmedMean": 36.3282,
+          "p50": 36.3282,
+          "p90": 36.3282,
+          "p95": 36.3282,
+          "p99": 36.3282,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "payload_bytes": {
+          "min": 15440,
+          "max": 15440,
+          "mean": 15440,
+          "median": 15440,
+          "trimmedMean": 15440,
+          "p50": 15440,
+          "p90": 15440,
+          "p95": 15440,
+          "p99": 15440,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "memory_rss_mb": {
+          "min": 1.25,
+          "max": 1.25,
+          "mean": 1.25,
+          "median": 1.25,
+          "trimmedMean": 1.25,
+          "p50": 1.25,
+          "p90": 1.25,
+          "p95": 1.25,
+          "p99": 1.25,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vanilla",
+      "scenario": "ssr-render-string",
+      "timestamp": 1796889311096,
+      "passed": true,
+      "rawMetrics": {
+        "req_per_sec": [
+          2883.3
+        ],
+        "duration_ms": [
+          0.3344
+        ],
+        "p99_latency_ms": [
+          0.8328
+        ],
+        "payload_bytes": [
+          14467
+        ],
+        "memory_rss_mb": [
+          0
+        ]
+      },
+      "stats": {
+        "req_per_sec": {
+          "min": 2883.3,
+          "max": 2883.3,
+          "mean": 2883.3,
+          "median": 2883.3,
+          "trimmedMean": 2883.3,
+          "p50": 2883.3,
+          "p90": 2883.3,
+          "p95": 2883.3,
+          "p99": 2883.3,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "duration_ms": {
+          "min": 0.3344,
+          "max": 0.3344,
+          "mean": 0.3344,
+          "median": 0.3344,
+          "trimmedMean": 0.3344,
+          "p50": 0.3344,
+          "p90": 0.3344,
+          "p95": 0.3344,
+          "p99": 0.3344,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "p99_latency_ms": {
+          "min": 0.8328,
+          "max": 0.8328,
+          "mean": 0.8328,
+          "median": 0.8328,
+          "trimmedMean": 0.8328,
+          "p50": 0.8328,
+          "p90": 0.8328,
+          "p95": 0.8328,
+          "p99": 0.8328,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "payload_bytes": {
+          "min": 14467,
+          "max": 14467,
+          "mean": 14467,
+          "median": 14467,
+          "trimmedMean": 14467,
+          "p50": 14467,
+          "p90": 14467,
+          "p95": 14467,
+          "p99": 14467,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "memory_rss_mb": {
+          "min": 0,
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "trimmedMean": 0,
+          "p50": 0,
+          "p90": 0,
+          "p95": 0,
+          "p99": 0,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "react",
+      "scenario": "ssr-render-string",
+      "timestamp": 1796889311507,
+      "passed": true,
+      "rawMetrics": {
+        "req_per_sec": [
+          103
+        ],
+        "duration_ms": [
+          9.7045
+        ],
+        "p99_latency_ms": [
+          24.1339
+        ],
+        "payload_bytes": [
+          14876
+        ],
+        "memory_rss_mb": [
+          3.13
+        ]
+      },
+      "stats": {
+        "req_per_sec": {
+          "min": 103,
+          "max": 103,
+          "mean": 103,
+          "median": 103,
+          "trimmedMean": 103,
+          "p50": 103,
+          "p90": 103,
+          "p95": 103,
+          "p99": 103,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "duration_ms": {
+          "min": 9.7045,
+          "max": 9.7045,
+          "mean": 9.7045,
+          "median": 9.7045,
+          "trimmedMean": 9.7045,
+          "p50": 9.7045,
+          "p90": 9.7045,
+          "p95": 9.7045,
+          "p99": 9.7045,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "p99_latency_ms": {
+          "min": 24.1339,
+          "max": 24.1339,
+          "mean": 24.1339,
+          "median": 24.1339,
+          "trimmedMean": 24.1339,
+          "p50": 24.1339,
+          "p90": 24.1339,
+          "p95": 24.1339,
+          "p99": 24.1339,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "payload_bytes": {
+          "min": 14876,
+          "max": 14876,
+          "mean": 14876,
+          "median": 14876,
+          "trimmedMean": 14876,
+          "p50": 14876,
+          "p90": 14876,
+          "p95": 14876,
+          "p99": 14876,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "memory_rss_mb": {
+          "min": 3.13,
+          "max": 3.13,
+          "mean": 3.13,
+          "median": 3.13,
+          "trimmedMean": 3.13,
+          "p50": 3.13,
+          "p90": 3.13,
+          "p95": 3.13,
+          "p99": 3.13,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "solid",
+      "scenario": "ssr-render-string",
+      "timestamp": 1796889311595,
+      "passed": true,
+      "rawMetrics": {
+        "req_per_sec": [
+          2321
+        ],
+        "duration_ms": [
+          0.4279
+        ],
+        "p99_latency_ms": [
+          3.4183
+        ],
+        "payload_bytes": [
+          14452
+        ],
+        "memory_rss_mb": [
+          1
+        ]
+      },
+      "stats": {
+        "req_per_sec": {
+          "min": 2321,
+          "max": 2321,
+          "mean": 2321,
+          "median": 2321,
+          "trimmedMean": 2321,
+          "p50": 2321,
+          "p90": 2321,
+          "p95": 2321,
+          "p99": 2321,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "duration_ms": {
+          "min": 0.4279,
+          "max": 0.4279,
+          "mean": 0.4279,
+          "median": 0.4279,
+          "trimmedMean": 0.4279,
+          "p50": 0.4279,
+          "p90": 0.4279,
+          "p95": 0.4279,
+          "p99": 0.4279,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "p99_latency_ms": {
+          "min": 3.4183,
+          "max": 3.4183,
+          "mean": 3.4183,
+          "median": 3.4183,
+          "trimmedMean": 3.4183,
+          "p50": 3.4183,
+          "p90": 3.4183,
+          "p95": 3.4183,
+          "p99": 3.4183,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "payload_bytes": {
+          "min": 14452,
+          "max": 14452,
+          "mean": 14452,
+          "median": 14452,
+          "trimmedMean": 14452,
+          "p50": 14452,
+          "p90": 14452,
+          "p95": 14452,
+          "p99": 14452,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "memory_rss_mb": {
+          "min": 1,
+          "max": 1,
+          "mean": 1,
+          "median": 1,
+          "trimmedMean": 1,
+          "p50": 1,
+          "p90": 1,
+          "p95": 1,
+          "p99": 1,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "svelte",
+      "scenario": "ssr-render-string",
+      "timestamp": 1796889312246,
+      "passed": true,
+      "rawMetrics": {
+        "req_per_sec": [
+          514.1
+        ],
+        "duration_ms": [
+          1.9425
+        ],
+        "p99_latency_ms": [
+          33.6345
+        ],
+        "payload_bytes": [
+          15545
+        ],
+        "memory_rss_mb": [
+          4
+        ]
+      },
+      "stats": {
+        "req_per_sec": {
+          "min": 514.1,
+          "max": 514.1,
+          "mean": 514.1,
+          "median": 514.1,
+          "trimmedMean": 514.1,
+          "p50": 514.1,
+          "p90": 514.1,
+          "p95": 514.1,
+          "p99": 514.1,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "duration_ms": {
+          "min": 1.9425,
+          "max": 1.9425,
+          "mean": 1.9425,
+          "median": 1.9425,
+          "trimmedMean": 1.9425,
+          "p50": 1.9425,
+          "p90": 1.9425,
+          "p95": 1.9425,
+          "p99": 1.9425,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "p99_latency_ms": {
+          "min": 33.6345,
+          "max": 33.6345,
+          "mean": 33.6345,
+          "median": 33.6345,
+          "trimmedMean": 33.6345,
+          "p50": 33.6345,
+          "p90": 33.6345,
+          "p95": 33.6345,
+          "p99": 33.6345,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "payload_bytes": {
+          "min": 15545,
+          "max": 15545,
+          "mean": 15545,
+          "median": 15545,
+          "trimmedMean": 15545,
+          "p50": 15545,
+          "p90": 15545,
+          "p95": 15545,
+          "p99": 15545,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "memory_rss_mb": {
+          "min": 4,
+          "max": 4,
+          "mean": 4,
+          "median": 4,
+          "trimmedMean": 4,
+          "p50": 4,
+          "p90": 4,
+          "p95": 4,
+          "p99": 4,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vue",
+      "scenario": "ssr-render-string",
+      "timestamp": 1796889312513,
+      "passed": true,
+      "rawMetrics": {
+        "req_per_sec": [
+          489.8
+        ],
+        "duration_ms": [
+          2.0374
+        ],
+        "p99_latency_ms": [
+          11.9165
+        ],
+        "payload_bytes": [
+          14452
+        ],
+        "memory_rss_mb": [
+          0.01
+        ]
+      },
+      "stats": {
+        "req_per_sec": {
+          "min": 489.8,
+          "max": 489.8,
+          "mean": 489.8,
+          "median": 489.8,
+          "trimmedMean": 489.8,
+          "p50": 489.8,
+          "p90": 489.8,
+          "p95": 489.8,
+          "p99": 489.8,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "duration_ms": {
+          "min": 2.0374,
+          "max": 2.0374,
+          "mean": 2.0374,
+          "median": 2.0374,
+          "trimmedMean": 2.0374,
+          "p50": 2.0374,
+          "p90": 2.0374,
+          "p95": 2.0374,
+          "p99": 2.0374,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "p99_latency_ms": {
+          "min": 11.9165,
+          "max": 11.9165,
+          "mean": 11.9165,
+          "median": 11.9165,
+          "trimmedMean": 11.9165,
+          "p50": 11.9165,
+          "p90": 11.9165,
+          "p95": 11.9165,
+          "p99": 11.9165,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "payload_bytes": {
+          "min": 14452,
+          "max": 14452,
+          "mean": 14452,
+          "median": 14452,
+          "trimmedMean": 14452,
+          "p50": 14452,
+          "p90": 14452,
+          "p95": 14452,
+          "p99": 14452,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "memory_rss_mb": {
+          "min": 0.01,
+          "max": 0.01,
+          "mean": 0.01,
+          "median": 0.01,
+          "trimmedMean": 0.01,
+          "p50": 0.01,
+          "p90": 0.01,
+          "p95": 0.01,
+          "p99": 0.01,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "drift",
+      "scenario": "ssr-render-stream",
+      "timestamp": 1796889312591,
+      "passed": true,
+      "rawMetrics": {
+        "ttfb_ms": [
+          0.2313
+        ],
+        "stream_completion_ms": [
+          0.2897
+        ],
+        "payload_bytes": [
+          11686
+        ]
+      },
+      "stats": {
+        "ttfb_ms": {
+          "min": 0.2313,
+          "max": 0.2313,
+          "mean": 0.2313,
+          "median": 0.2313,
+          "trimmedMean": 0.2313,
+          "p50": 0.2313,
+          "p90": 0.2313,
+          "p95": 0.2313,
+          "p99": 0.2313,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "stream_completion_ms": {
+          "min": 0.2897,
+          "max": 0.2897,
+          "mean": 0.2897,
+          "median": 0.2897,
+          "trimmedMean": 0.2897,
+          "p50": 0.2897,
+          "p90": 0.2897,
+          "p95": 0.2897,
+          "p99": 0.2897,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "payload_bytes": {
+          "min": 11686,
+          "max": 11686,
+          "mean": 11686,
+          "median": 11686,
+          "trimmedMean": 11686,
+          "p50": 11686,
+          "p90": 11686,
+          "p95": 11686,
+          "p99": 11686,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vanilla",
+      "scenario": "ssr-render-stream",
+      "timestamp": 1796889312597,
+      "passed": true,
+      "rawMetrics": {
+        "ttfb_ms": [
+          0.1368
+        ],
+        "stream_completion_ms": [
+          0.1478
+        ],
+        "payload_bytes": [
+          10909
+        ]
+      },
+      "stats": {
+        "ttfb_ms": {
+          "min": 0.1368,
+          "max": 0.1368,
+          "mean": 0.1368,
+          "median": 0.1368,
+          "trimmedMean": 0.1368,
+          "p50": 0.1368,
+          "p90": 0.1368,
+          "p95": 0.1368,
+          "p99": 0.1368,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "stream_completion_ms": {
+          "min": 0.1478,
+          "max": 0.1478,
+          "mean": 0.1478,
+          "median": 0.1478,
+          "trimmedMean": 0.1478,
+          "p50": 0.1478,
+          "p90": 0.1478,
+          "p95": 0.1478,
+          "p99": 0.1478,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "payload_bytes": {
+          "min": 10909,
+          "max": 10909,
+          "mean": 10909,
+          "median": 10909,
+          "trimmedMean": 10909,
+          "p50": 10909,
+          "p90": 10909,
+          "p95": 10909,
+          "p99": 10909,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "react",
+      "scenario": "ssr-render-stream",
+      "timestamp": 1796889312840,
+      "passed": true,
+      "rawMetrics": {
+        "ttfb_ms": [
+          11.8168
+        ],
+        "stream_completion_ms": [
+          11.8537
+        ],
+        "payload_bytes": [
+          14876
+        ]
+      },
+      "stats": {
+        "ttfb_ms": {
+          "min": 11.8168,
+          "max": 11.8168,
+          "mean": 11.8168,
+          "median": 11.8168,
+          "trimmedMean": 11.8168,
+          "p50": 11.8168,
+          "p90": 11.8168,
+          "p95": 11.8168,
+          "p99": 11.8168,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "stream_completion_ms": {
+          "min": 11.8537,
+          "max": 11.8537,
+          "mean": 11.8537,
+          "median": 11.8537,
+          "trimmedMean": 11.8537,
+          "p50": 11.8537,
+          "p90": 11.8537,
+          "p95": 11.8537,
+          "p99": 11.8537,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "payload_bytes": {
+          "min": 14876,
+          "max": 14876,
+          "mean": 14876,
+          "median": 14876,
+          "trimmedMean": 14876,
+          "p50": 14876,
+          "p90": 14876,
+          "p95": 14876,
+          "p99": 14876,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "solid",
+      "scenario": "ssr-render-stream",
+      "timestamp": 1796889312886,
+      "passed": true,
+      "rawMetrics": {
+        "ttfb_ms": [
+          1.6564
+        ],
+        "stream_completion_ms": [
+          1.911
+        ],
+        "payload_bytes": [
+          14452
+        ]
+      },
+      "stats": {
+        "ttfb_ms": {
+          "min": 1.6564,
+          "max": 1.6564,
+          "mean": 1.6564,
+          "median": 1.6564,
+          "trimmedMean": 1.6564,
+          "p50": 1.6564,
+          "p90": 1.6564,
+          "p95": 1.6564,
+          "p99": 1.6564,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "stream_completion_ms": {
+          "min": 1.911,
+          "max": 1.911,
+          "mean": 1.911,
+          "median": 1.911,
+          "trimmedMean": 1.911,
+          "p50": 1.911,
+          "p90": 1.911,
+          "p95": 1.911,
+          "p99": 1.911,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "payload_bytes": {
+          "min": 14452,
+          "max": 14452,
+          "mean": 14452,
+          "median": 14452,
+          "trimmedMean": 14452,
+          "p50": 14452,
+          "p90": 14452,
+          "p95": 14452,
+          "p99": 14452,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "svelte",
+      "scenario": "ssr-render-stream",
+      "timestamp": 1796889312894,
+      "passed": true,
+      "rawMetrics": {
+        "ttfb_ms": [
+          0.041
+        ],
+        "stream_completion_ms": [
+          0.053
+        ],
+        "payload_bytes": [
+          15545
+        ]
+      },
+      "stats": {
+        "ttfb_ms": {
+          "min": 0.041,
+          "max": 0.041,
+          "mean": 0.041,
+          "median": 0.041,
+          "trimmedMean": 0.041,
+          "p50": 0.041,
+          "p90": 0.041,
+          "p95": 0.041,
+          "p99": 0.041,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "stream_completion_ms": {
+          "min": 0.053,
+          "max": 0.053,
+          "mean": 0.053,
+          "median": 0.053,
+          "trimmedMean": 0.053,
+          "p50": 0.053,
+          "p90": 0.053,
+          "p95": 0.053,
+          "p99": 0.053,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "payload_bytes": {
+          "min": 15545,
+          "max": 15545,
+          "mean": 15545,
+          "median": 15545,
+          "trimmedMean": 15545,
+          "p50": 15545,
+          "p90": 15545,
+          "p95": 15545,
+          "p99": 15545,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vue",
+      "scenario": "ssr-render-stream",
+      "timestamp": 1796889312911,
+      "passed": true,
+      "rawMetrics": {
+        "ttfb_ms": [
+          0.1082
+        ],
+        "stream_completion_ms": [
+          0.1318
+        ],
+        "payload_bytes": [
+          14452
+        ]
+      },
+      "stats": {
+        "ttfb_ms": {
+          "min": 0.1082,
+          "max": 0.1082,
+          "mean": 0.1082,
+          "median": 0.1082,
+          "trimmedMean": 0.1082,
+          "p50": 0.1082,
+          "p90": 0.1082,
+          "p95": 0.1082,
+          "p99": 0.1082,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "stream_completion_ms": {
+          "min": 0.1318,
+          "max": 0.1318,
+          "mean": 0.1318,
+          "median": 0.1318,
+          "trimmedMean": 0.1318,
+          "p50": 0.1318,
+          "p90": 0.1318,
+          "p95": 0.1318,
+          "p99": 0.1318,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "payload_bytes": {
+          "min": 14452,
+          "max": 14452,
+          "mean": 14452,
+          "median": 14452,
+          "trimmedMean": 14452,
+          "p50": 14452,
+          "p90": 14452,
+          "p95": 14452,
+          "p99": 14452,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "drift",
+      "scenario": "compiler-aot-throughput",
+      "timestamp": 1796889312976,
+      "passed": true,
+      "rawMetrics": {
+        "duration_ms": [
+          4.2934
+        ],
+        "ops_per_sec": [
+          232.9
+        ],
+        "bytecode_bytes": [
+          3572
+        ]
+      },
+      "stats": {
+        "duration_ms": {
+          "min": 4.2934,
+          "max": 4.2934,
+          "mean": 4.2934,
+          "median": 4.2934,
+          "trimmedMean": 4.2934,
+          "p50": 4.2934,
+          "p90": 4.2934,
+          "p95": 4.2934,
+          "p99": 4.2934,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "ops_per_sec": {
+          "min": 232.9,
+          "max": 232.9,
+          "mean": 232.9,
+          "median": 232.9,
+          "trimmedMean": 232.9,
+          "p50": 232.9,
+          "p90": 232.9,
+          "p95": 232.9,
+          "p99": 232.9,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "bytecode_bytes": {
+          "min": 3572,
+          "max": 3572,
+          "mean": 3572,
+          "median": 3572,
+          "trimmedMean": 3572,
+          "p50": 3572,
+          "p90": 3572,
+          "p95": 3572,
+          "p99": 3572,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "drift",
+      "scenario": "compiler-bundle-scaling",
+      "timestamp": 1796889313229,
+      "passed": true,
+      "rawMetrics": {
+        "slope_kb_per_comp": [
+          0.74
+        ],
+        "base_runtime_kb": [
+          32.67
+        ],
+        "compressed_25_kb": [
+          10.69
+        ]
+      },
+      "stats": {
+        "slope_kb_per_comp": {
+          "min": 0.74,
+          "max": 0.74,
+          "mean": 0.74,
+          "median": 0.74,
+          "trimmedMean": 0.74,
+          "p50": 0.74,
+          "p90": 0.74,
+          "p95": 0.74,
+          "p99": 0.74,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "base_runtime_kb": {
+          "min": 32.67,
+          "max": 32.67,
+          "mean": 32.67,
+          "median": 32.67,
+          "trimmedMean": 32.67,
+          "p50": 32.67,
+          "p90": 32.67,
+          "p95": 32.67,
+          "p99": 32.67,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "compressed_25_kb": {
+          "min": 10.69,
+          "max": 10.69,
+          "mean": 10.69,
+          "median": 10.69,
+          "trimmedMean": 10.69,
+          "p50": 10.69,
+          "p90": 10.69,
+          "p95": 10.69,
+          "p99": 10.69,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vanilla",
+      "scenario": "compiler-bundle-scaling",
+      "timestamp": 1796889313321,
+      "passed": true,
+      "rawMetrics": {
+        "slope_kb_per_comp": [
+          0.283
+        ],
+        "base_runtime_kb": [
+          0.68
+        ],
+        "compressed_25_kb": [
+          0.79
+        ]
+      },
+      "stats": {
+        "slope_kb_per_comp": {
+          "min": 0.283,
+          "max": 0.283,
+          "mean": 0.283,
+          "median": 0.283,
+          "trimmedMean": 0.283,
+          "p50": 0.283,
+          "p90": 0.283,
+          "p95": 0.283,
+          "p99": 0.283,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "base_runtime_kb": {
+          "min": 0.68,
+          "max": 0.68,
+          "mean": 0.68,
+          "median": 0.68,
+          "trimmedMean": 0.68,
+          "p50": 0.68,
+          "p90": 0.68,
+          "p95": 0.68,
+          "p99": 0.68,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "compressed_25_kb": {
+          "min": 0.79,
+          "max": 0.79,
+          "mean": 0.79,
+          "median": 0.79,
+          "trimmedMean": 0.79,
+          "p50": 0.79,
+          "p90": 0.79,
+          "p95": 0.79,
+          "p99": 0.79,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "react",
+      "scenario": "compiler-bundle-scaling",
+      "timestamp": 1796889313814,
+      "passed": true,
+      "rawMetrics": {
+        "slope_kb_per_comp": [
+          0.195
+        ],
+        "base_runtime_kb": [
+          214.41
+        ],
+        "compressed_25_kb": [
+          66.66
+        ]
+      },
+      "stats": {
+        "slope_kb_per_comp": {
+          "min": 0.195,
+          "max": 0.195,
+          "mean": 0.195,
+          "median": 0.195,
+          "trimmedMean": 0.195,
+          "p50": 0.195,
+          "p90": 0.195,
+          "p95": 0.195,
+          "p99": 0.195,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "base_runtime_kb": {
+          "min": 214.41,
+          "max": 214.41,
+          "mean": 214.41,
+          "median": 214.41,
+          "trimmedMean": 214.41,
+          "p50": 214.41,
+          "p90": 214.41,
+          "p95": 214.41,
+          "p99": 214.41,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "compressed_25_kb": {
+          "min": 66.66,
+          "max": 66.66,
+          "mean": 66.66,
+          "median": 66.66,
+          "trimmedMean": 66.66,
+          "p50": 66.66,
+          "p90": 66.66,
+          "p95": 66.66,
+          "p99": 66.66,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "solid",
+      "scenario": "compiler-bundle-scaling",
+      "timestamp": 1796889316014,
+      "passed": true,
+      "rawMetrics": {
+        "slope_kb_per_comp": [
+          0.204
+        ],
+        "base_runtime_kb": [
+          10.5
+        ],
+        "compressed_25_kb": [
+          4.74
+        ]
+      },
+      "stats": {
+        "slope_kb_per_comp": {
+          "min": 0.204,
+          "max": 0.204,
+          "mean": 0.204,
+          "median": 0.204,
+          "trimmedMean": 0.204,
+          "p50": 0.204,
+          "p90": 0.204,
+          "p95": 0.204,
+          "p99": 0.204,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "base_runtime_kb": {
+          "min": 10.5,
+          "max": 10.5,
+          "mean": 10.5,
+          "median": 10.5,
+          "trimmedMean": 10.5,
+          "p50": 10.5,
+          "p90": 10.5,
+          "p95": 10.5,
+          "p99": 10.5,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "compressed_25_kb": {
+          "min": 4.74,
+          "max": 4.74,
+          "mean": 4.74,
+          "median": 4.74,
+          "trimmedMean": 4.74,
+          "p50": 4.74,
+          "p90": 4.74,
+          "p95": 4.74,
+          "p99": 4.74,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "svelte",
+      "scenario": "compiler-bundle-scaling",
+      "timestamp": 1796889316372,
+      "passed": true,
+      "rawMetrics": {
+        "slope_kb_per_comp": [
+          0.21
+        ],
+        "base_runtime_kb": [
+          24.66
+        ],
+        "compressed_25_kb": [
+          10.56
+        ]
+      },
+      "stats": {
+        "slope_kb_per_comp": {
+          "min": 0.21,
+          "max": 0.21,
+          "mean": 0.21,
+          "median": 0.21,
+          "trimmedMean": 0.21,
+          "p50": 0.21,
+          "p90": 0.21,
+          "p95": 0.21,
+          "p99": 0.21,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "base_runtime_kb": {
+          "min": 24.66,
+          "max": 24.66,
+          "mean": 24.66,
+          "median": 24.66,
+          "trimmedMean": 24.66,
+          "p50": 24.66,
+          "p90": 24.66,
+          "p95": 24.66,
+          "p99": 24.66,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "compressed_25_kb": {
+          "min": 10.56,
+          "max": 10.56,
+          "mean": 10.56,
+          "median": 10.56,
+          "trimmedMean": 10.56,
+          "p50": 10.56,
+          "p90": 10.56,
+          "p95": 10.56,
+          "p99": 10.56,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vue",
+      "scenario": "compiler-bundle-scaling",
+      "timestamp": 1796889316771,
+      "passed": true,
+      "rawMetrics": {
+        "slope_kb_per_comp": [
+          0.17
+        ],
+        "base_runtime_kb": [
+          59.76
+        ],
+        "compressed_25_kb": [
+          23.86
+        ]
+      },
+      "stats": {
+        "slope_kb_per_comp": {
+          "min": 0.17,
+          "max": 0.17,
+          "mean": 0.17,
+          "median": 0.17,
+          "trimmedMean": 0.17,
+          "p50": 0.17,
+          "p90": 0.17,
+          "p95": 0.17,
+          "p99": 0.17,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "base_runtime_kb": {
+          "min": 59.76,
+          "max": 59.76,
+          "mean": 59.76,
+          "median": 59.76,
+          "trimmedMean": 59.76,
+          "p50": 59.76,
+          "p90": 59.76,
+          "p95": 59.76,
+          "p99": 59.76,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "compressed_25_kb": {
+          "min": 23.86,
+          "max": 23.86,
+          "mean": 23.86,
+          "median": 23.86,
+          "trimmedMean": 23.86,
+          "p50": 23.86,
+          "p90": 23.86,
+          "p95": 23.86,
+          "p99": 23.86,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "drift",
+      "scenario": "compiler-cold-build",
+      "timestamp": 1796889317009,
+      "passed": true,
+      "rawMetrics": {
+        "cold_build_sec": [
+          0.236
+        ],
+        "dist_js_kb": [
+          297.13
+        ]
+      },
+      "stats": {
+        "cold_build_sec": {
+          "min": 0.236,
+          "max": 0.236,
+          "mean": 0.236,
+          "median": 0.236,
+          "trimmedMean": 0.236,
+          "p50": 0.236,
+          "p90": 0.236,
+          "p95": 0.236,
+          "p99": 0.236,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "dist_js_kb": {
+          "min": 297.13,
+          "max": 297.13,
+          "mean": 297.13,
+          "median": 297.13,
+          "trimmedMean": 297.13,
+          "p50": 297.13,
+          "p90": 297.13,
+          "p95": 297.13,
+          "p99": 297.13,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vanilla",
+      "scenario": "compiler-cold-build",
+      "timestamp": 1796889317056,
+      "passed": true,
+      "rawMetrics": {
+        "cold_build_sec": [
+          0.047
+        ],
+        "dist_js_kb": [
+          33.45
+        ]
+      },
+      "stats": {
+        "cold_build_sec": {
+          "min": 0.047,
+          "max": 0.047,
+          "mean": 0.047,
+          "median": 0.047,
+          "trimmedMean": 0.047,
+          "p50": 0.047,
+          "p90": 0.047,
+          "p95": 0.047,
+          "p99": 0.047,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "dist_js_kb": {
+          "min": 33.45,
+          "max": 33.45,
+          "mean": 33.45,
+          "median": 33.45,
+          "trimmedMean": 33.45,
+          "p50": 33.45,
+          "p90": 33.45,
+          "p95": 33.45,
+          "p99": 33.45,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "react",
+      "scenario": "compiler-cold-build",
+      "timestamp": 1796889317238,
+      "passed": true,
+      "rawMetrics": {
+        "cold_build_sec": [
+          0.181
+        ],
+        "dist_js_kb": [
+          253.8
+        ]
+      },
+      "stats": {
+        "cold_build_sec": {
+          "min": 0.181,
+          "max": 0.181,
+          "mean": 0.181,
+          "median": 0.181,
+          "trimmedMean": 0.181,
+          "p50": 0.181,
+          "p90": 0.181,
+          "p95": 0.181,
+          "p99": 0.181,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "dist_js_kb": {
+          "min": 253.8,
+          "max": 253.8,
+          "mean": 253.8,
+          "median": 253.8,
+          "trimmedMean": 253.8,
+          "p50": 253.8,
+          "p90": 253.8,
+          "p95": 253.8,
+          "p99": 253.8,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "solid",
+      "scenario": "compiler-cold-build",
+      "timestamp": 1796889317638,
+      "passed": true,
+      "rawMetrics": {
+        "cold_build_sec": [
+          0.399
+        ],
+        "dist_js_kb": [
+          64.3
+        ]
+      },
+      "stats": {
+        "cold_build_sec": {
+          "min": 0.399,
+          "max": 0.399,
+          "mean": 0.399,
+          "median": 0.399,
+          "trimmedMean": 0.399,
+          "p50": 0.399,
+          "p90": 0.399,
+          "p95": 0.399,
+          "p99": 0.399,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "dist_js_kb": {
+          "min": 64.3,
+          "max": 64.3,
+          "mean": 64.3,
+          "median": 64.3,
+          "trimmedMean": 64.3,
+          "p50": 64.3,
+          "p90": 64.3,
+          "p95": 64.3,
+          "p99": 64.3,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "svelte",
+      "scenario": "compiler-cold-build",
+      "timestamp": 1796889317921,
+      "passed": true,
+      "rawMetrics": {
+        "cold_build_sec": [
+          0.282
+        ],
+        "dist_js_kb": [
+          75.79
+        ]
+      },
+      "stats": {
+        "cold_build_sec": {
+          "min": 0.282,
+          "max": 0.282,
+          "mean": 0.282,
+          "median": 0.282,
+          "trimmedMean": 0.282,
+          "p50": 0.282,
+          "p90": 0.282,
+          "p95": 0.282,
+          "p99": 0.282,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "dist_js_kb": {
+          "min": 75.79,
+          "max": 75.79,
+          "mean": 75.79,
+          "median": 75.79,
+          "trimmedMean": 75.79,
+          "p50": 75.79,
+          "p90": 75.79,
+          "p95": 75.79,
+          "p99": 75.79,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    },
+    {
+      "framework": "vue",
+      "scenario": "compiler-cold-build",
+      "timestamp": 1796889318136,
+      "passed": true,
+      "rawMetrics": {
+        "cold_build_sec": [
+          0.214
+        ],
+        "dist_js_kb": [
+          106.31
+        ]
+      },
+      "stats": {
+        "cold_build_sec": {
+          "min": 0.214,
+          "max": 0.214,
+          "mean": 0.214,
+          "median": 0.214,
+          "trimmedMean": 0.214,
+          "p50": 0.214,
+          "p90": 0.214,
+          "p95": 0.214,
+          "p99": 0.214,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        },
+        "dist_js_kb": {
+          "min": 106.31,
+          "max": 106.31,
+          "mean": 106.31,
+          "median": 106.31,
+          "trimmedMean": 106.31,
+          "p50": 106.31,
+          "p90": 106.31,
+          "p95": 106.31,
+          "p99": 106.31,
+          "stdDev": 0,
+          "variance": 0,
+          "samples": 1
+        }
+      }
+    }
+  ],
+  "scorecards": {
+    "drift": {
+      "framework": "drift",
+      "scores": {
+        "basic_reactivity": 45,
+        "computed_reactivity": 10,
+        "effects_lifecycle": 10,
+        "context_props": 30,
+        "control_flow": 37,
+        "ssr_hydration": 55,
+        "router_memory": 29,
+        "compiler_build": 54
+      },
+      "compositeScore": 34
+    },
+    "vanilla": {
+      "framework": "vanilla",
+      "scores": {
+        "basic_reactivity": 99,
+        "computed_reactivity": 100,
+        "effects_lifecycle": 100,
+        "context_props": 91,
+        "control_flow": 76,
+        "ssr_hydration": 100,
+        "router_memory": 92,
+        "compiler_build": 91
+      },
+      "compositeScore": 94
+    },
+    "react": {
+      "framework": "react",
+      "scores": {
+        "basic_reactivity": 26,
+        "computed_reactivity": 75,
+        "effects_lifecycle": 80,
+        "context_props": 44,
+        "control_flow": 37,
+        "ssr_hydration": 32,
+        "router_memory": 50,
+        "compiler_build": 81
+      },
+      "compositeScore": 53
+    },
+    "solid": {
+      "framework": "solid",
+      "scores": {
+        "basic_reactivity": 88,
+        "computed_reactivity": 88,
+        "effects_lifecycle": 82,
+        "context_props": 80,
+        "control_flow": 52,
+        "ssr_hydration": 88,
+        "router_memory": 96,
+        "compiler_build": 53
+      },
+      "compositeScore": 78
+    },
+    "svelte": {
+      "framework": "svelte",
+      "scores": {
+        "basic_reactivity": 76,
+        "computed_reactivity": 93,
+        "effects_lifecycle": 80,
+        "context_props": 65,
+        "control_flow": 47,
+        "ssr_hydration": 69,
+        "router_memory": 86,
+        "compiler_build": 67
+      },
+      "compositeScore": 73
+    },
+    "vue": {
+      "framework": "vue",
+      "scores": {
+        "basic_reactivity": 45,
+        "computed_reactivity": 86,
+        "effects_lifecycle": 79,
+        "context_props": 58,
+        "control_flow": 74,
+        "ssr_hydration": 72,
+        "router_memory": 48,
+        "compiler_build": 79
+      },
+      "compositeScore": 68
+    }
+  }
+}

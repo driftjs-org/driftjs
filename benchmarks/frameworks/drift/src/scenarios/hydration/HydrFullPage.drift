@@ -1,0 +1,86 @@
+<script>
+  import { generateProductCatalogue } from 'driftjs-benchmark-core';
+  import { hydrate } from 'driftjs-dom';
+  import { onMount, onUnmount } from 'driftjs-shared';
+  import { renderToString } from 'driftjs-ssr';
+  import HydrCataloguePage from './HydrCataloguePage.drift';
+
+  let status = state('initializing');
+  let outputText = state('Pre-rendered SSR HTML ready');
+  const catalogue = generateProductCatalogue(500, 42);
+  let hydratedVm = null;
+
+  onMount(() => {
+    queueMicrotask(() => {
+      const mountRoot = document.getElementById('hydr-ssr-root');
+      if (mountRoot && !mountRoot.hasChildNodes()) {
+        mountRoot.innerHTML = renderToString(HydrCataloguePage, {
+          props: { items: catalogue, title: 'Store Catalogue' },
+          scope: { props: { items: catalogue, title: 'Store Catalogue' }, items: catalogue, title: 'Store Catalogue' },
+        });
+      }
+      status = 'ready';
+    });
+  });
+
+  onUnmount(() => {
+    if (hydratedVm) {
+      hydratedVm.unmount();
+      hydratedVm = null;
+    }
+  });
+
+  async function run() {
+    status = 'running';
+    await Promise.resolve();
+
+    const mountRoot = document.getElementById('hydr-ssr-root');
+    let recreated = 0;
+    let observer = null;
+
+    if (mountRoot && typeof MutationObserver !== 'undefined') {
+      observer = new MutationObserver((mutations) => {
+        for (const m of mutations) {
+          recreated += m.addedNodes.length + m.removedNodes.length;
+        }
+      });
+      observer.observe(mountRoot, { childList: true, subtree: true });
+    }
+
+    const t0 = performance.now();
+    if (mountRoot) {
+      hydratedVm = hydrate(HydrCataloguePage, mountRoot, {
+        scope: { props: { items: catalogue, title: 'Store Catalogue' }, items: catalogue, title: 'Store Catalogue' },
+      });
+    }
+    const t1 = performance.now();
+
+    if (observer) {
+      observer.disconnect();
+    }
+
+    // Verify post-hydration event binding works on first card
+    const firstCard = mountRoot ? mountRoot.querySelector('.product-card') : null;
+    if (firstCard) {
+      firstCard.click();
+    }
+    await Promise.resolve();
+
+    outputText = 'Hydrated 500 SSR nodes';
+    if (typeof window !== 'undefined') {
+      window.__BENCH_METRICS__ = {
+        hydration_ms: Math.round((t1 - t0) * 100) / 100,
+        recreated_dom_nodes: recreated,
+      };
+    }
+
+    status = 'done';
+  }
+</script>
+
+<div data-bench-status={status}>
+  <h2>DriftJS: Full Page Hydration &amp; DOM Claiming</h2>
+  <button data-bench-action="trigger" onclick={run}>Hydrate 500 Nodes</button>
+  <div data-bench-role="output">{outputText}</div>
+  <div id="hydr-ssr-root" data-bench-role="container"></div>
+</div>

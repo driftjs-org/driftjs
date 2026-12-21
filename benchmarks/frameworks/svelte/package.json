@@ -1,0 +1,20 @@
+{
+  "name": "benchmark-framework-svelte",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5177",
+    "build": "vite build",
+    "preview": "vite preview --port 5177"
+  },
+  "dependencies": {
+    "driftjs-benchmark-core": "workspace:*",
+    "svelte": "5.57.1"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "7.3.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.1"
+  }
+}

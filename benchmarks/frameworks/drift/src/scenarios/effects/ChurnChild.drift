@@ -1,0 +1,30 @@
+<script>
+  import { onMount, onUnmount } from 'driftjs-shared';
+
+  const p = props({ id: 0 });
+  let localCount = state(0);
+  let active = true;
+
+  onMount(() => {
+    active = true;
+  });
+
+  effect(() => {
+    void localCount;
+    return () => {
+      active = false;
+    };
+  });
+
+  onUnmount(() => {
+    active = false;
+  });
+
+  function bump() {
+    localCount++;
+  }
+</script>
+
+<div class="churn-child" onclick={bump}>
+  <span>Child #{p.id} ({localCount})</span>
+</div>

@@ -1,0 +1,50 @@
+<script>
+  let status = state('ready');
+  let branch = state(0);
+
+  async function run() {
+    status = 'running';
+    await Promise.resolve();
+
+    for (let i = 0; i < 80; i++) {
+      branch = (branch + 1) % 8;
+      await Promise.resolve();
+    }
+
+    status = 'done';
+  }
+</script>
+
+<div data-bench-status={status}>
+  <h2>DriftJS: Multi-Branch Switch Transitions</h2>
+  <button data-bench-action="trigger" onclick={run}>Cycle Switch</button>
+  <div data-bench-role="output">Branch: {branch}</div>
+  <div data-bench-role="container">
+    @switch branch {
+      @case 0 {
+        <div class="switch-card"><h3>Dashboard</h3><p>Overview metrics</p></div>
+      }
+      @case 1 {
+        <div class="switch-card"><h3>Analytics</h3><p>Traffic funnel</p></div>
+      }
+      @case 2 {
+        <div class="switch-card"><h3>Settings</h3><p>Workspace preferences</p></div>
+      }
+      @case 3 {
+        <div class="switch-card"><h3>Users</h3><p>Directory permissions</p></div>
+      }
+      @case 4 {
+        <div class="switch-card"><h3>Billing</h3><p>Usage &amp; invoices</p></div>
+      }
+      @case 5 {
+        <div class="switch-card"><h3>Reports</h3><p>Scheduled exports</p></div>
+      }
+      @case 6 {
+        <div class="switch-card"><h3>Logs</h3><p>Audit stream</p></div>
+      }
+      @default {
+        <div class="switch-card"><h3>Profile</h3><p>Account security</p></div>
+      }
+    }
+  </div>
+</div>

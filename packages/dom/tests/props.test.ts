@@ -57,7 +57,7 @@ describe('props() Component Props Contract (Milestone 2)', () => {
     const sfc = `
       <script>
         const p = props({ count: 5 });
-        let threwError = false;
+        let threwError = state(false);
         try {
           p.count = 10;
         } catch {

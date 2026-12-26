@@ -219,7 +219,7 @@ describe('Router Core & Lifecycle Engine (driftjs-router)', () => {
       <script>
         import { RouterContext } from '../src/router.js';
         let r = RouterContext.inject();
-        let path = r ? r.currentRoute.path : '';
+        let path = state(r ? r.currentRoute.path : '');
       </script>
       <span>{path}</span>
     `;

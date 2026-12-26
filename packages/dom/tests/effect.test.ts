@@ -12,7 +12,7 @@ describe('effect() Reactive Side-Effects & Lifecycle in DriftClientVM', () => {
 
     const sfc = `
       <script>
-        let count = 42;
+        let count = state(42);
 
         effect(() => {
           globalThis.__test_hook__(count);
@@ -44,7 +44,7 @@ describe('effect() Reactive Side-Effects & Lifecycle in DriftClientVM', () => {
 
     const sfc = `
       <script>
-        let count = 1;
+        let count = state(1);
 
         effect(() => {
           globalThis.__test_tracker__(count);
@@ -96,7 +96,7 @@ describe('effect() Reactive Side-Effects & Lifecycle in DriftClientVM', () => {
 
     const sfc = `
       <script>
-        let count = 10;
+        let count = state(10);
 
         effect(() => {
           let current = count;
@@ -148,7 +148,7 @@ describe('effect() Reactive Side-Effects & Lifecycle in DriftClientVM', () => {
 
     const sfc = `
       <script>
-        let count = 2;
+        let count = state(2);
         let double = derive(count * 2);
 
         effect(() => {
@@ -189,7 +189,7 @@ describe('effect() Reactive Side-Effects & Lifecycle in DriftClientVM', () => {
   it('handles async effect functions and state mutation inside async effect', async () => {
     const sfc = `
       <script>
-        let status = 'idle';
+        let status = state('idle');
 
         effect(async () => {
           await new Promise((r) => setTimeout(r, 10));
@@ -224,7 +224,7 @@ describe('effect() Reactive Side-Effects & Lifecycle in DriftClientVM', () => {
 
     const sfc = `
       <script>
-        let count = 0;
+        let count = state(0);
 
         effect(() => {
           globalThis.__inc_mount__();
@@ -317,7 +317,7 @@ describe('effect() Reactive Side-Effects & Lifecycle in DriftClientVM', () => {
     const parentSfc = `
       <script>
         import Child from './Child.drift';
-        let show = true;
+        let show = state(true);
 
         function toggle() {
           show = !show;
@@ -377,8 +377,8 @@ describe('effect() Reactive Side-Effects & Lifecycle in DriftClientVM', () => {
 
     const sfc = `
       <script>
-        let count = 0;
-        let name = "Alpha";
+        let count = state(0);
+        let name = state("Alpha");
 
         effect(() => {
           globalThis.__log_a__(count);

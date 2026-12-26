@@ -167,7 +167,7 @@ describe('DriftClientVM – Zero-Proxy Async Reactivity & Microtask Batching', (
   it('handles async functions and await inside compiled .drift SFC scripts', async () => {
     const src = `
       <script>
-        let data = "initial";
+        let data = state("initial");
         async function fetchAsyncData() {
           const res = await Promise.resolve("loaded async");
           data = res;
@@ -197,7 +197,7 @@ describe('DriftClientVM – Zero-Proxy Async Reactivity & Microtask Batching', (
 
     const src = `
       <script>
-        let p = myPromise;
+        let p = state(myPromise);
       </script>
       <div class="container">
         @async (p as msg) {
@@ -242,7 +242,7 @@ describe('DriftClientVM – Zero-Proxy Async Reactivity & Microtask Batching', (
 
     const src = `
       <script>
-        let p = myPromise;
+        let p = state(myPromise);
       </script>
       <div class="container">
         @async (p as msg) {

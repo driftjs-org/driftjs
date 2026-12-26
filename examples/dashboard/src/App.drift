@@ -3,25 +3,25 @@
   import { onMount, onUnmount } from 'driftjs-dom';
 
   // Live Metrics
-  let cpuLoad = 48;
-  let memoryUsed = 4.2;
-  let requestsPerSec = 1450;
-  let avgLatency = 14;
-  let systemHealth = 98;
+  let cpuLoad = state(48);
+  let memoryUsed = state(4.2);
+  let requestsPerSec = state(1450);
+  let avgLatency = state(14);
+  let systemHealth = state(98);
 
-  let isRunning = true;
-  let tickIntervalMs = 1000;
-  let intervalTimer = null;
-  let nextLogId = 5;
+  let isRunning = state(true);
+  let tickIntervalMs = state(1000);
+  let intervalTimer = state(null);
+  let nextLogId = state(5);
 
-  let cpuHistory = [35, 42, 38, 45, 52, 48, 44, 49, 55, 51, 46, 48];
+  let cpuHistory = state([35, 42, 38, 45, 52, 48, 44, 49, 55, 51, 46, 48]);
 
-  let eventLogs = [
+  let eventLogs = state([
     { id: 1, time: '10:45:01', message: 'Register VM cluster re-indexed 256 execution slots', tag: 'ok' },
     { id: 2, time: '10:45:03', message: 'LIS list reconciler executed sub-millisecond patch', tag: 'info' },
     { id: 3, time: '10:45:06', message: 'Hydration cursor claimed 142 DOM element nodes', tag: 'info' },
     { id: 4, time: '10:45:09', message: 'Microtask batch flushed 8 reactive regions in-place', tag: 'ok' }
-  ];
+  ]);
 
   // Derived SVG Chart Coordinates
   let cpuPoints = derive(() => {

@@ -23,6 +23,11 @@ import {
   Opcode,
 } from '../types/index.js';
 import * as walk from 'acorn-walk';
+import {
+  DERIVED_FN,
+  DERIVE_FN_LEGACY,
+  EFFECT_FN,
+} from 'driftjs-shared';
 
 /**
  * Generator for Drift template compiler.
@@ -166,7 +171,7 @@ export class DriftGenerator {
       stmt.type === 'ExpressionStatement' &&
       stmt.expression?.type === 'CallExpression' &&
       stmt.expression.callee?.type === 'Identifier' &&
-      stmt.expression.callee.name === 'effect'
+      stmt.expression.callee.name === EFFECT_FN
     ) {
       return null;
     }
@@ -175,7 +180,7 @@ export class DriftGenerator {
         return !(
           decl.init?.type === 'CallExpression' &&
           decl.init.callee?.type === 'Identifier' &&
-          (decl.init.callee.name === 'derived' || decl.init.callee.name === 'derive')
+          (decl.init.callee.name === DERIVED_FN || decl.init.callee.name === DERIVE_FN_LEGACY)
         );
       });
       if (nonDerivedDecls.length === 0) return null;
@@ -701,7 +706,7 @@ export class DriftGenerator {
           decl.id?.type === 'Identifier' &&
           decl.init?.type === 'CallExpression' &&
           decl.init.callee?.type === 'Identifier' &&
-          (decl.init.callee.name === 'derived' || decl.init.callee.name === 'derive') &&
+          (decl.init.callee.name === DERIVED_FN || decl.init.callee.name === DERIVE_FN_LEGACY) &&
           decl.init.arguments &&
           decl.init.arguments.length > 0
         ) {
@@ -712,7 +717,7 @@ export class DriftGenerator {
       node.type === 'ExpressionStatement' &&
       node.expression?.type === 'CallExpression' &&
       node.expression.callee?.type === 'Identifier' &&
-      node.expression.callee.name === 'effect' &&
+      node.expression.callee.name === EFFECT_FN &&
       Array.isArray(node.expression.arguments) &&
       node.expression.arguments.length > 0
     ) {

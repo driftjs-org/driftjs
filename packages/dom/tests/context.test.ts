@@ -270,8 +270,8 @@ describe('DriftJS Global Context Mechanism (Client VM)', () => {
       <script>
         const theme = ThemeCtx.inject();
         const user = UserCtx.inject();
-        let mode = theme.mode;
-        let name = user.name;
+        let mode = state(theme.mode);
+        let name = state(user.name);
       </script>
       <div class="child-box">
         <span class="user-name">{name}</span>

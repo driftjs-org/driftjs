@@ -72,9 +72,9 @@ describe('PioneerDetailView Integration', () => {
     return (router && router.currentRoute && router.currentRoute.query && router.currentRoute.query.tab) || 'bio';
   }
 
-  let pioneer = getPioneer();
-  let pid = getPioneerId();
-  let tab = getActiveTab();
+  let pioneer = state(getPioneer());
+  let pid = state(getPioneerId());
+  let tab = state(getActiveTab());
 
   if (router && typeof router.subscribe === 'function') {
     router.subscribe(() => {
@@ -222,8 +222,8 @@ describe('PioneerDetailView Integration', () => {
     return (router && router.currentRoute && router.currentRoute.query && router.currentRoute.query.tab) || 'bio';
   }
 
-  let pioneer = getPioneer();
-  let tab = getActiveTab();
+  let pioneer = state(getPioneer());
+  let tab = state(getActiveTab());
 
   if (router && typeof router.subscribe === 'function') {
     router.subscribe(() => {

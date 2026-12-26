@@ -242,5 +242,41 @@ describe('DriftTransformer', () => {
       expect(dirtyCalls).toContain('user');
       expect(dirtyCalls).not.toContain('temp');
     });
+
+    it('never registers plain let/var declarations as reactive state', () => {
+      const input = `
+        <script>
+          let count = 0;
+          var total = 1;
+          const MAX = 10;
+
+          function inc() {
+            count++;
+            total += 2;
+          }
+        </script>
+        <div>{count} {total}</div>
+      `;
+      const lexer = new DriftLexer(input);
+      const parser = new DriftParser(lexer);
+      const rawAst = parser.parse();
+      const transformer = new DriftTransformer(rawAst);
+      const transformedAst = transformer.transform();
+
+      expect(transformer.reactiveSymbolTable.size).toBe(0);
+      expect(transformer.derivedSymbolTable.size).toBe(0);
+      expect(transformer.staticSymbolTable.has('count')).toBe(true);
+      expect(transformer.staticSymbolTable.has('total')).toBe(true);
+
+      const script = transformedAst.body.find((n: any) => (n as any).tagName === 'script') as ElementNode;
+      const scriptAst = (script.children[0] as TextNode).content as any[];
+      const fnDecl = scriptAst.find((s: any) => s.type === 'FunctionDeclaration' && s.id.name === 'inc');
+      const dirtyCalls = fnDecl.body.body
+        .filter((s: any) => s.type === 'ExpressionStatement' && s.expression?.callee?.name === '__drift_mark_dirty__');
+      expect(dirtyCalls).toHaveLength(0);
+
+      const mod = compile(input);
+      expect(mod.reactiveBindings ?? []).toHaveLength(0);
+    });
   });
 });

@@ -3,13 +3,13 @@
   import { onUnmount } from 'driftjs-shared';
 
   const router = RouterContext.inject();
-  let to = props.to || '/';
+  let to = state(props.to || '/');
   let replace = props.replace || false;
-  let target = props.target || '_self';
-  let rel = props.rel || '';
-  let customClass = props.class || '';
-  let label = props.label || props.title || '';
-  let currentPath = router && router.currentRoute ? router.currentRoute.path : '';
+  let target = state(props.target || '_self');
+  let rel = state(props.rel || '');
+  let customClass = state(props.class || '');
+  let label = state(props.label || props.title || '');
+  let currentPath = state(router && router.currentRoute ? router.currentRoute.path : '');
 
   function getHref(targetTo, r) {
     const val = targetTo || '/';

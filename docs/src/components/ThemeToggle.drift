@@ -1,5 +1,5 @@
 <script>
-  let theme = 'dark';
+  let theme = state('dark');
 
   if (typeof window !== 'undefined') {
     try {

@@ -9,7 +9,7 @@ This document outlines the strategic technical roadmap for DriftJS, covering upc
 | Milestone             | Focus Area                                                                            | Status     |
 | :-------------------- | :------------------------------------------------------------------------------------ | :--------- |
 | **Milestone 1** | DevTools Cross-Browser Packaging & Release Automation                                 | ✅ Done    |
-| **Milestone 2** | Fine-Grained Reactive State Primitives (Signals, Computed Nodes, Effects, Props)      | 📋 Planned |
+| **Milestone 2** | Fine-Grained Reactive State Primitives (Signals, Computed Nodes, Effects, Props)      | ✅ Done    |
 | **Milestone 3** | Compiler & Register VM Architecture Refactoring                                       | 📋 Planned |
 | **Milestone 4** | Two-Way Form Data Binding, Component Content Projection (Slots) & Metadata Management | 📋 Planned |
 | **Milestone 5** | Tooling & TypeScript SFC Integration (`<script lang="ts">`, VSCode, ESLint)         | 📋 Planned |
@@ -61,19 +61,19 @@ This document outlines the strategic technical roadmap for DriftJS, covering upc
 
 ### 2.2 Technical Primitive Specifications
 
-- [ ] **Reactive State Cells (Signals)**:
-  - Explicit reactive state primitive holding atomic values or reactive references.
+- [X] **Reactive State Cells (Signals)**:
+  - Explicit `state(...)` primitive is the sole mechanism for registering reactive state.
   - Eliminates broad `let` tracking in favor of precise state cells.
   - Notifies subscribers on mutation via strict equality checks (`Object.is`).
-- [ ] **Computed / Derived State Nodes**:
-  - Pure, memoized reactive derivation nodes.
+- [X] **Computed / Derived State Nodes**:
+  - Pure, memoized `derived(...)` derivation nodes.
   - Automatically track dependencies and re-evaluate only when upstream source state cells mutate.
   - Cache results across multiple reads within the same render pass.
-- [ ] **Side-Effect Subscriptions**:
-  - Declarative side-effect runner with automatic teardown and cleanup callbacks.
+- [X] **Side-Effect Subscriptions**:
+  - Declarative `effect(...)` runner with automatic teardown and cleanup callbacks.
   - Executes post-microtask flush when tracked dependencies change.
-- [ ] **Component Input Specifications (Props)**:
-  - Explicit component input contract definition with compile-time type validation, immutability, and default fallback values.
+- [X] **Component Input Specifications (Props)**:
+  - Explicit `props(...)` contract definition with immutability and default fallback values.
 
 ---
 

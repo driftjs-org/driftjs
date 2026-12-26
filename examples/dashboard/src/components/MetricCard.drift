@@ -1,9 +1,9 @@
 <script>
-  let label = props.label || '';
-  let value = props.value !== undefined ? props.value : '0';
-  let unit = props.unit || '';
-  let trend = props.trend || '+0.0%';
-  let status = props.status || 'good';
+  let label = state(props.label || '');
+  let value = state(props.value !== undefined ? props.value : '0');
+  let unit = state(props.unit || '');
+  let trend = state(props.trend || '+0.0%');
+  let status = state(props.status || 'good');
 </script>
 
 <div class={'metric-card status-' + status}>

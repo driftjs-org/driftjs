@@ -4,7 +4,7 @@
 
   const router = RouterContext.inject();
   const depth = RouterDepthContext.inject(0);
-  let CurrentComponent = null;
+  let CurrentComponent = state(null);
 
   RouterDepthContext.provide(depth + 1);
 

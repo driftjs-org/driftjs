@@ -15,8 +15,8 @@ DriftJS takes a radically different approach: **Compile-Time Variable Tracking +
 
 When the compiler processes your `.drift` SFC, it executes three static passes:
 
-1. **Declared Variable Detection (`declaredVars`):**
-   The compiler inspects AST statements in the `<script>` block and identifies all mutable identifiers (e.g. `let count = 0; let items = [];`).
+1. **Explicit State Detection (`reactiveSymbolTable`):**
+   The compiler inspects `<script>` AST statements and registers only identifiers initialized with `state(...)` (e.g. `let count = state(0); let items = state([]);`). Plain `let` / `const` declarations are static locals and never produce reactive bindings.
 2. **Expression Dependency Extraction:**
    Every interpolation `{ count + 1 }`, directive condition `@if count > 0`, and attribute binding `class={theme}` is parsed with Acorn. The compiler inspects the AST identifiers and records which declared variables each expression depends on.
 3. **Reactive Binding Table (`ReactiveBinding[]`):**
@@ -38,7 +38,7 @@ In your component, state is updated via plain JavaScript assignment:
 
 ```html
 <script>
-  let count = 0;
+  let count = state(0);
 
   function inc() {
     count++; // or count = count + 1;
@@ -50,7 +50,7 @@ Try it live — every increment marks `count` dirty, batches a microtask flush, 
 
 ```drift exe
 <script>
-  let count = 0;
+  let count = state(0);
 
   function inc() { count++; }
   function dec() { count--; }

@@ -7,7 +7,7 @@ describe('DriftJS @switch Directive Integration Suite', () => {
   it('renders matching @case branch on initial render', () => {
     const src = `
       <script>
-        let role = "admin";
+        let role = state("admin");
       </script>
       <div>
         @switch role {
@@ -39,7 +39,7 @@ describe('DriftJS @switch Directive Integration Suite', () => {
   it('reactively transitions between different @case branches and @default on button clicks', () => {
     const src = `
       <script>
-        let tab = 'home';
+        let tab = state('home');
         function setHome() { tab = 'home'; }
         function setProfile() { tab = 'profile'; }
         function setSettings() { tab = 'settings'; }
@@ -102,7 +102,7 @@ describe('DriftJS @switch Directive Integration Suite', () => {
   it('renders and preserves multiple sibling elements in @case and @default blocks', () => {
     const src = `
       <script>
-        let status = 'loading';
+        let status = state('loading');
         function setSuccess() { status = 'success'; }
         function setError() { status = 'error'; }
       </script>

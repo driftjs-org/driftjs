@@ -7,7 +7,7 @@ describe('SSR & Hydration End-to-End Integration', () => {
   it('hydrates pre-rendered SSR HTML without destroying existing DOM nodes and binds event listeners', () => {
     const src = `
       <script>
-        let count = 0;
+        let count = state(0);
         function increment() {
           count++;
         }
@@ -62,8 +62,8 @@ describe('SSR & Hydration End-to-End Integration', () => {
   it('hydrates conditional @if and loop @for blocks without creating duplicate DOM nodes', () => {
     const src = `
       <script>
-        let count = 0;
-        let items = ['A', 'B'];
+        let count = state(0);
+        let items = state(['A', 'B']);
       </script>
       <div>
         <p class="status">
@@ -125,7 +125,7 @@ describe('SSR & Hydration End-to-End Integration', () => {
   it('correctly reconciles, moves, and removes SSR-hydrated @for list items upon post-hydration mutations', () => {
     const src = `
       <script>
-        let items = ['alpha', 'beta', 'gamma'];
+        let items = state(['alpha', 'beta', 'gamma']);
       </script>
       <ul class="items-list">
         @for item in items {
@@ -182,7 +182,7 @@ describe('SSR & Hydration End-to-End Integration', () => {
   it('hydrates @if blocks within anchor comments without appending nodes outside delimiters', () => {
     const src = `
       <script>
-        let show = true;
+        let show = state(true);
         function toggle() {
           show = !show;
         }

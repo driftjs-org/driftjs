@@ -1,8 +1,8 @@
 <script>
-  let username = "Drifter";
-  let themeColor = "#4f46e5";
-  let fontSize = 18;
-  let role = "Compiler Engineer";
+  let username = state("Drifter");
+  let themeColor = state("#4f46e5");
+  let fontSize = state(18);
+  let role = state("Compiler Engineer");
 </script>
 
 <style>

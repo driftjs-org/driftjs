@@ -112,7 +112,7 @@ describe('DriftServerVM Reactivity & State Primitives (Milestone 2)', () => {
 
     const parentSfc = `
       <script>
-        let UserBadge = ChildComponent;
+        let UserBadge = state(ChildComponent);
       </script>
       <main>
         <UserBadge name="Alice" />

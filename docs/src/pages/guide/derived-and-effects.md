@@ -1,46 +1,46 @@
 ---
 title: "Derived Values and Effects"
-description: "Computed values with derive(...) and reactive side effects with effect(...)."
+description: "Computed values with derived(...) and reactive side effects with effect(...)."
 ---
 
 # Derived Values and Effects
 
-In addition to direct mutable variables, DriftJS provides two foundational primitives for managing computed state and side-effects: **`derive(...)`** and **`effect(...)`**.
+State must be registered explicitly with `state(...)`. DriftJS additionally provides two primitives for computed state and side-effects: **`derived(...)`** and **`effect(...)`**.
 
 ---
 
-## 1. Computed State with Derive
+## 1. Computed State with Derived
 
 A derived value is a reactive value computed synchronously from other reactive state.
 
 ```html
 <script>
-  let firstName = 'Ada';
-  let lastName = 'Lovelace';
+  let firstName = state('Ada');
+  let lastName = state('Lovelace');
 
   // Automatically recomputed whenever firstName or lastName changes
-  const fullName = derive(() => `${firstName} ${lastName}`);
+  const fullName = derived(() => `${firstName} ${lastName}`);
 
-  let price = 100;
-  let taxRate = 0.08;
-  const total = derive(() => price * (1 + taxRate));
+  let price = state(100);
+  let taxRate = state(0.08);
+  const total = derived(() => price * (1 + taxRate));
 </script>
 
 <h1>Welcome, {fullName}!</h1>
 <p>Total due: ${total}</p>
 ```
 
-Try it live — type in the fields and watch `derive(...)` recompute automatically:
+Try it live — type in the fields and watch `derived(...)` recompute automatically:
 
 ```drift exe
 <script>
-  let firstName = 'Ada';
-  let lastName = 'Lovelace';
-  const fullName = derive(() => `${firstName} ${lastName}`);
+  let firstName = state('Ada');
+  let lastName = state('Lovelace');
+  const fullName = derived(() => `${firstName} ${lastName}`);
 
-  let price = 100;
-  let taxRate = 0.08;
-  const total = derive(() => price * (1 + taxRate));
+  let price = state(100);
+  let taxRate = state(0.08);
+  const total = derived(() => price * (1 + taxRate));
 </script>
 
 <div style="padding: 1.25rem; font-family: system-ui, sans-serif; max-width: 320px;">
@@ -63,8 +63,8 @@ Try it live — type in the fields and watch `derive(...)` recompute automatical
 
 _✦ Both derived values update instantly — no manual wiring required._
 
-### How Derive Operates Under the Hood
-1. At compile time, the AOT compiler inspects the AST inside `derive(() => ...)` and extracts all referenced declared variables (e.g. `['firstName', 'lastName']`).
+### How Derived Operates Under the Hood
+1. At compile time, the AOT compiler inspects the AST inside `derived(() => ...)` and extracts all referenced declared variables (e.g. `['firstName', 'lastName']`).
 2. It registers a `DerivedBinding` on the `CompiledModule`:
    ```ts
    {
@@ -84,7 +84,7 @@ Use `effect(...)` to run side effects in response to state changes (such as logg
 
 ```html
 <script>
-  let count = 0;
+  let count = state(0);
 
   // Runs whenever 'count' changes
   effect(() => {
@@ -107,7 +107,7 @@ If an effect sets up a subscription or timer, return a cleanup function from the
 
 ```html
 <script>
-  let isRunning = false;
+  let isRunning = state(false);
 
   effect(() => {
     if (!isRunning) return;

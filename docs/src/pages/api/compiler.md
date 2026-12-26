@@ -19,7 +19,7 @@ import { compile, type CompiledModule } from 'driftjs-compiler';
 
 const sfcSource = `
   <script>
-    let count = 0;
+    let count = state(0);
   </script>
   <button onclick={() => count++}>Count: {count}</button>
 `;

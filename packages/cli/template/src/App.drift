@@ -1,7 +1,7 @@
 <script>
-  let count = 0;
-  let history = [];
-  let autoRunning = false;
+  let count = state(0);
+  let history = state([]);
+  let autoRunning = state(false);
   let _intervalId = null;
 
   function increment() {

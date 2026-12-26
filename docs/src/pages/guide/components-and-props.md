@@ -19,7 +19,7 @@ Components are imported using ESM `import` statements inside `<script>`:
   import Card from './Card.drift';
   import Button from './Button.drift';
 
-  let user = { name: 'Grace Hopper', rank: 'Rear Admiral' };
+  let user = state({ name: 'Grace Hopper', rank: 'Rear Admiral' });
 </script>
 
 <main class="page">
@@ -54,9 +54,9 @@ Try a live component that receives and reacts to props-style values:
 
 ```drift exe
 <script>
-  let name = 'Grace Hopper';
-  let rank = 'Rear Admiral';
-  let variant = 'primary';
+  let name = state('Grace Hopper');
+  let rank = state('Rear Admiral');
+  let variant = state('primary');
   const variants = ['primary', 'success', 'warning'];
 
   function cycleVariant() {

@@ -31,7 +31,7 @@
   ];
 
   // Cart State
-  let cart = [
+  let cart = state([
     {
       id: 'prod-1',
       name: 'Drift Mechanical Keyboard',
@@ -46,13 +46,13 @@
       quantity: 2,
       icon: '🔌'
     }
-  ];
+  ]);
 
   // Coupon State
-  let couponInput = '';
-  let appliedCoupon = 'DRIFT10';
-  let couponMessage = 'Coupon DRIFT10 applied (10% off)!';
-  let couponStatus = 'success'; // 'idle' | 'success' | 'error'
+  let couponInput = state('');
+  let appliedCoupon = state('DRIFT10');
+  let couponMessage = state('Coupon DRIFT10 applied (10% off)!');
+  let couponStatus = state('success'); // 'idle' | 'success' | 'error'
 
   // Derived Calculations
   let subtotal = derive(() => {

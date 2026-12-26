@@ -41,7 +41,7 @@ In an ancestor component, use `provide()` to associate a value with the context 
   import { ThemeContext } from './context/theme';
   import MainView from './MainView.drift';
 
-  let currentTheme = 'dark';
+  let currentTheme = state('dark');
 
   function toggleTheme() {
     currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
@@ -99,7 +99,7 @@ The sandbox below demonstrates the *result* of what Context achieves — shared 
 <script>
   // In a real app: createContext + provide() in root, inject() in children.
   // Here we simulate the shared state directly.
-  let theme = 'dark';
+  let theme = state('dark');
   const isDark = derive(() => theme === 'dark');
 
   function toggle() {

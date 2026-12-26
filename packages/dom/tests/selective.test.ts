@@ -22,7 +22,7 @@ function compileSFC(src: string) {
 describe('Selective Hydration Suite', () => {
   const counterSrc = `
     <script>
-      let count = 0;
+      let count = state(0);
       function inc() {
         count++;
       }
@@ -381,7 +381,7 @@ describe('Selective Hydration Suite', () => {
     it('discovers and selective-hydrates multiple islands across container', async () => {
       const headerSrc = `
         <script>
-          let title = (typeof props !== 'undefined' && props && props.title) || 'Default Title';
+          let title = state((typeof props !== 'undefined' && props && props.title) || 'Default Title');
         </script>
         <header class="header"><h1>{title}</h1></header>
       `;
@@ -421,7 +421,7 @@ describe('Selective Hydration Suite', () => {
     it('mounts islands whose container ships no server-rendered markup', async () => {
       const counterComp = compileSFC(`
         <script>
-          let count = (typeof props !== 'undefined' && props && props.count) || 0;
+          let count = state((typeof props !== 'undefined' && props && props.count) || 0);
           function inc() {
             count++;
           }
@@ -483,8 +483,8 @@ describe('Selective Hydration Suite', () => {
     it('hydrates parent and nested child component with zero duplicate DOM nodes', () => {
       const childSrc = `
         <script>
-          let subtitle = props.subtitle || 'Sub';
-          let childCount = 0;
+          let subtitle = state(props.subtitle || 'Sub');
+          let childCount = state(0);
           function incChild() {
             childCount++;
           }
@@ -499,8 +499,8 @@ describe('Selective Hydration Suite', () => {
       const parentSrc = `
         <script>
           import ChildComponent from './Child.drift';
-          let parentTitle = 'Parent Title';
-          let parentCount = 0;
+          let parentTitle = state('Parent Title');
+          let parentCount = state(0);
           function incParent() {
             parentCount++;
           }

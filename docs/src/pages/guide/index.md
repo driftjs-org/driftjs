@@ -34,7 +34,7 @@ Explore the documentation through the following topics:
 | [Quick Start](/guide/quick-start/) | Install `create-drift`, scaffold your first app, and run dev server. |
 | [SFC Syntax](/guide/sfc-syntax/) | Anatomy of `.drift` files: `<script>`, markup, directives, and styles. |
 | [Reactivity Engine](/guide/reactivity/) | How variable mutation tracking and microtask scheduling work. |
-| [Derived & Effects](/guide/derived-and-effects/) | Computed state with `derive(...)` and reactive side effects with `effect(...)`. |
+| [Derived & Effects](/guide/derived-and-effects/) | Computed state with `derived(...)` and reactive side effects with `effect(...)`. |
 | [Control Flow Directives](/guide/control-flow/) | Deep dive into `@if`, `@for`, `@switch`, and `@async` directives. |
 | [Components & Props](/guide/components-and-props/) | Component composition, passing static & dynamic props, and slots. |
 | [Context API](/guide/context-api/) | Hierarchical dependency injection using `createContext`, `provide`, and `inject`. |

@@ -5,12 +5,12 @@
   import { setEditorTheme } from './editor/monaco.js';
 
   // State
-  let selectedExampleId = 'counter';
-  let isDarkMode = true;
-  let toastText = '';
-  let toastTimer = null;
+  let selectedExampleId = state('counter');
+  let isDarkMode = state(true);
+  let toastText = state('');
+  let toastTimer = state(null);
 
-  let currentCode = decodeCodeFromHash() || PRESET_EXAMPLES[0].code;
+  let currentCode = state(decodeCodeFromHash() || PRESET_EXAMPLES[0].code);
 
   function showToast(msg) {
     toastText = msg;

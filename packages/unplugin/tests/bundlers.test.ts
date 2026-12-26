@@ -15,7 +15,7 @@ describe('driftjs-unplugin – Real Bundler Integration Tests', () => {
 
     const driftComponent = `
       <script>
-        let count = 42;
+        let count = state(42);
         function increment() { count++; }
       </script>
       <button onclick={increment}>Count: {count}</button>
@@ -188,7 +188,7 @@ describe('driftjs-unplugin – Real Bundler Integration Tests', () => {
     const parentComponent = `
       <script>
         import Child from "./Child.drift";
-        let title = "Parent Container";
+        let title = state("Parent Container");
       </script>
       <div>
         <h1>{title}</h1>

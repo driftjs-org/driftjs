@@ -17,7 +17,7 @@ describe('App.drift @else if ladder – onclick dec() regression', () => {
    */
   const src = `
     <script>
-      let count = 0;
+      let count = state(0);
       function inc() { count++; }
       function dec() { count--; }
       function reset() { count = 0; }

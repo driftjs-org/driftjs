@@ -12,9 +12,16 @@ import type {
 } from 'driftjs-compiler';
 import * as acorn from 'acorn';
 import * as walk from 'acorn-walk';
+import {
+  STATE_FN,
+  DERIVED_FN,
+  DERIVE_FN_LEGACY,
+  EFFECT_FN,
+  PROPS_FN,
+} from 'driftjs-shared';
 
 const KNOWN_GLOBALS = new Set([
-  'props',
+  PROPS_FN,
   '__drift_mark_dirty__',
   'window',
   'document',
@@ -58,8 +65,10 @@ const KNOWN_GLOBALS = new Set([
   'decodeURIComponent',
   'setTimeout',
   'children',
-  'derive',
-  'effect',
+  STATE_FN,
+  DERIVED_FN,
+  DERIVE_FN_LEGACY,
+  EFFECT_FN,
   'onMount',
   'onUnmount',
   'clearTimeout',

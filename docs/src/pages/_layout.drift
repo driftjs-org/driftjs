@@ -4,7 +4,7 @@
   import Analytics from '../components/Analytics.drift';
   import '../styles/docs.css';
 
-  let isRoot = url === '/' || url === '';
+  let isRoot = state(url === '/' || url === '');
 </script>
 
 <div class={isRoot ? 'site-wrapper is-root-page' : 'site-wrapper'}>

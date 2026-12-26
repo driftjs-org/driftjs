@@ -164,17 +164,19 @@ describe('BUG-07: Version Bump and Template Synchronization', () => {
     const cliPkg = JSON.parse(fs.readFileSync(cliPkgPath, 'utf8'));
     const templatePkg = JSON.parse(fs.readFileSync(templatePkgPath, 'utf8'));
 
-    const expectedVersion = `^${cliPkg.version}`;
+    // Canonical template uses workspace protocol; sanitizeDependencies() rewrites
+    // these to ^<cli version> when scaffolding a standalone project.
+    expect(cliPkg.version).toBeTruthy();
 
     for (const [dep, version] of Object.entries(templatePkg.dependencies || {})) {
       if (dep.startsWith('driftjs-')) {
-        expect(version).toBe(expectedVersion);
+        expect(version).toBe('workspace:*');
       }
     }
 
     for (const [dep, version] of Object.entries(templatePkg.devDependencies || {})) {
       if (dep.startsWith('driftjs-')) {
-        expect(version).toBe(expectedVersion);
+        expect(version).toBe('workspace:*');
       }
     }
   });

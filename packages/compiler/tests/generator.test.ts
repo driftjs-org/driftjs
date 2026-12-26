@@ -1,6 +1,14 @@
 import { describe, it, expect } from 'vitest';
 import { compile, astToJS, analyzeExpression, extractIdentifiersFromAST, isPropertyAccess, DriftGenerator } from '../src/index.js';
 import { Opcode } from '../types/index.js';
+import {
+  state,
+  setScopeValue,
+  inScopeChain,
+  resolveIterable,
+  getScopeValue,
+  setScopeProp,
+} from 'driftjs-shared';
 
 describe('DriftGenerator', () => {
   it('generates fragment for empty templates', () => {
@@ -171,7 +179,7 @@ describe('DriftGenerator', () => {
   });
 
   it('generates propsSpec for component elements with static and dynamic attributes', () => {
-    const src = `<script>import Header from "./Header.drift"; let count = 5;</script><div><Header title="Drift" count={count} /></div>`;
+    const src = `<script>import Header from "./Header.drift"; let count = state(5);</script><div><Header title="Drift" count={count} /></div>`;
     const module = compile(src);
 
     expect(module.declaredVars).toContain('Header');
@@ -348,12 +356,12 @@ describe('DriftGenerator', () => {
   it('BUG-021: exhaustively extracts reactive dependencies from complex and modern ESTree expressions', () => {
     const src = `
       <script>
-        let a = 1;
-        let b = 2;
-        let c = 3;
-        let d = 4;
-        let user = { profile: { name: 'Alice' } };
-        let customTag = (s) => s;
+        let a = state(1);
+        let b = state(2);
+        let c = state(3);
+        let d = state(4);
+        let user = state({ profile: { name: 'Alice' } });
+        let customTag = state((s) => s);
       </script>
       <div>
         { customTag\`prefix \${a} middle \${b} suffix\` }
@@ -413,8 +421,8 @@ describe('DriftGenerator', () => {
   it('BUG-027: unified destructuring assignments support nested objects, arrays, and defaults in expressions and statements', () => {
     const src = `
       <script>
-        let x = 0;
-        let y = 0;
+        let x = state(0);
+        let y = state(0);
         function update(source) {
           ({ a: x, b: { c: y = 42 } } = source);
         }
@@ -430,7 +438,7 @@ describe('DriftGenerator', () => {
   it('correctly compiles CatchClause with destructured parameters and defaults (BUG-009)', () => {
     const src = `
       <script>
-        let result = '';
+        let result = state('');
         try {
           throw { message: 'failed', code: 500 };
         } catch ({ message = 'unknown', code = 0 }) {
@@ -452,7 +460,7 @@ describe('DriftGenerator', () => {
     it('extracts derive(expr) bindings, dependencies, and creates constants', () => {
       const src = `
         <script>
-          let count = 0;
+          let count = state(0);
           let double = derive(count * 2);
           let quad = derive(double * 2);
         </script>
@@ -478,7 +486,7 @@ describe('DriftGenerator', () => {
     it('extracts derive(() => { ... }) function block bindings', () => {
       const src = `
         <script>
-          let count = 5;
+          let count = state(5);
           let status = derive(() => {
             if (count > 0) return 'Positive';
             return 'ZeroOrNegative';
@@ -498,7 +506,7 @@ describe('DriftGenerator', () => {
       const src = `
         <script>
           import Card from './Card.drift';
-          let count = 10;
+          let count = state(10);
         </script>
         <Card title="Analytics">
           <p>Count is {count}</p>
@@ -526,8 +534,8 @@ describe('DriftGenerator', () => {
     it('extracts effect(() => { ... }) bindings, dependencies, and creates constants', () => {
       const src = `
         <script>
-          let count = 0;
-          let user = "Alice";
+          let count = state(0);
+          let user = state("Alice");
 
           effect(() => {
             console.log(count, user);
@@ -556,7 +564,7 @@ describe('DriftGenerator', () => {
     it('extracts effect(() => { ... }) with derived dependencies', () => {
       const src = `
         <script>
-          let count = 1;
+          let count = state(1);
           let double = derive(count * 2);
 
           effect(() => {
@@ -589,8 +597,8 @@ describe('DriftGenerator', () => {
     it('compiles async effect(async () => { ... }) correctly', () => {
       const src = `
         <script>
-          let userId = 42;
-          let data = null;
+          let userId = state(42);
+          let data = state(null);
 
           effect(async () => {
             const res = await fetch('/api/' + userId);
@@ -612,7 +620,7 @@ describe('DriftGenerator', () => {
     it('filters effect statements from EXEC_SCRIPT constants', () => {
       const src = `
         <script>
-          let title = "Hello";
+          let title = state("Hello");
           effect(() => {
             console.log(title);
           });
@@ -632,7 +640,7 @@ describe('DriftGenerator', () => {
     it('emits clean CallExpression without synthetic array mutator IIFEs', () => {
       const src = `
         <script>
-          let list = [];
+          let list = state([]);
           function addItem(x) {
             list.push(x);
           }
@@ -674,8 +682,8 @@ describe('DriftGenerator', () => {
     it('BUG-117: records loop alias variables in body sub-module reactiveBindings and expression deps', () => {
       const src = `
         <script>
-          let list = [];
-          let prefix = "Item: ";
+          let list = state([]);
+          let prefix = state("Item: ");
         </script>
         @for (item, index) in list {
           <li class="{item.active}">{prefix} {item.name} #{index}</li>
@@ -710,7 +718,7 @@ describe('DriftGenerator', () => {
     it('BUG-117: records destructured pattern identifiers in body sub-module reactiveBindings', () => {
       const src = `
         <script>
-          let users = [];
+          let users = state([]);
         </script>
         @for (({ id, name }, i) in users) {
           <div data-id={id}>{name} - {i}</div>
@@ -750,8 +758,8 @@ describe('DriftGenerator', () => {
     it('BUG-2: compileAsyncNode excludes async alias and catch error variable from outer reactive deps', () => {
       const src = `
         <script>
-          let user = null;
-          let err = null;
+          let user = state(null);
+          let err = state(null);
         </script>
         @async fetchUser() as user {
           <div>{user.name}</div>
@@ -775,10 +783,10 @@ describe('DriftGenerator', () => {
     it('BUG-3: astToJS generates short-circuiting logical assignments for ||=, &&=, and ??=', () => {
       const src = `
         <script>
-          let a = 'initial';
-          let b = '';
-          let c = null;
-          let called = false;
+          let a = state('initial');
+          let b = state('');
+          let c = state(null);
+          let called = state(false);
           function sideEffect() {
             called = true;
             return 'side-effect';
@@ -803,6 +811,7 @@ describe('DriftGenerator', () => {
 
       // Test execution: evaluating with a truthy 'a' should NOT invoke sideEffect
       const scope: any = {
+        state,
         a: 'truthy',
         b: '',
         c: null,
@@ -810,7 +819,7 @@ describe('DriftGenerator', () => {
         sideEffect: () => { scope.called = true; return 'from-effect'; },
       };
       const fn = new Function('return ' + fnStr)();
-      fn(scope, ['a', 'b', 'c', 'called', 'sideEffect', 'run'], (s: any, k: string, v: any) => { s[k] = v; }, () => true, null, (s: any, k: string) => s[k]);
+      fn(scope, ['a', 'b', 'c', 'called', 'sideEffect', 'run'], setScopeValue, inScopeChain, resolveIterable, getScopeValue, setScopeProp);
 
       // Call run()
       scope.run();
@@ -893,8 +902,8 @@ describe('DriftGenerator', () => {
     it('caches analysis in DriftGenerator to prevent repeated AST walks for reactive bindings', () => {
       const sfc = `
         <script>
-          let count = 0;
-          let title = 'Test';
+          let count = state(0);
+          let title = state('Test');
         </script>
         <div class={title} data-count={count}>
           {count}
@@ -912,7 +921,7 @@ describe('DriftGenerator', () => {
     it('classifies direct state variables as type: "variable"', () => {
       const sfc = `
         <script>
-          let count = 0;
+          let count = state(0);
         </script>
         <div>{count}</div>
       `;
@@ -928,7 +937,7 @@ describe('DriftGenerator', () => {
     it('classifies member access as type: "property"', () => {
       const sfc = `
         <script>
-          let user = { name: 'Alice' };
+          let user = state({ name: 'Alice' });
         </script>
         <div>{user.name}</div>
       `;
@@ -944,7 +953,7 @@ describe('DriftGenerator', () => {
     it('classifies optional chaining member access as type: "property"', () => {
       const sfc = `
         <script>
-          let user = { profile: { name: 'Alice' } };
+          let user = state({ profile: { name: 'Alice' } });
         </script>
         <div>{user?.profile?.name}</div>
       `;
@@ -958,7 +967,7 @@ describe('DriftGenerator', () => {
     it('classifies derive() computed state as type: "derived"', () => {
       const sfc = `
         <script>
-          let count = 0;
+          let count = state(0);
           let double = derive(count * 2);
         </script>
         <div>{double}</div>
@@ -977,7 +986,7 @@ describe('DriftGenerator', () => {
     it('segregates positions when a variable is used both as a property and as a variable', () => {
       const sfc = `
         <script>
-          let user = { name: 'Alice' };
+          let user = state({ name: 'Alice' });
         </script>
         <div>
           <span>{user.name}</span>

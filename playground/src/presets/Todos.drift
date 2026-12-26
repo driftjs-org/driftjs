@@ -1,11 +1,11 @@
 <script>
-  let newTodoText = "";
-  let todos = [
+  let newTodoText = state("");
+  let todos = state([
     { id: 1, text: "Explore DriftJS Virtual Machine", done: true },
     { id: 2, text: "Inspect reactive in-place DOM updates", done: true },
     { id: 3, text: "Ship fast AOT compiled web apps", done: false }
-  ];
-  let nextId = 4;
+  ]);
+  let nextId = state(4);
 
   function addTodo() {
     if (!newTodoText.trim()) return;

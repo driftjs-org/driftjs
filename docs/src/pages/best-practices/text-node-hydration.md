@@ -50,8 +50,8 @@ Compute the label as a single reactive derived variable:
 
 ```html
 <script>
-  let count = 0;
-  let step = 1;
+  let count = state(0);
+  let step = state(1);
   const decLabel = derive(() => '- ' + step);
   const incLabel = derive(() => '+ ' + step);
 

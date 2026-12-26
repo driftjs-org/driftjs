@@ -71,7 +71,7 @@ describe('driftjs-compiler – ESM Code Generation & Serialization', () => {
     it('compiles a simple component into valid executable ESM code with v3 source map', () => {
       const source = `
         <script>
-          let count = 0;
+          let count = state(0);
           function increment() { count++; }
         </script>
         <button onclick={increment}>Count: {count}</button>
@@ -108,7 +108,7 @@ describe('driftjs-compiler – ESM Code Generation & Serialization', () => {
           import * as Icons from './icons.js';
           import './global.css';
 
-          let title = "Hello World";
+          let title = state("Hello World");
         </script>
         <Header title={title} />
       `;

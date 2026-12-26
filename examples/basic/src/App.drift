@@ -1,7 +1,7 @@
 <script>
   // 1. Counter State (@if / @else if / @else)
-  let count = 0;
-  let step = 1;
+  let count = state(0);
+  let step = state(1);
 
   function inc() {
     count = count + step;
@@ -20,15 +20,15 @@
   }
 
   // 2. Keyed List State (@for)
-  let nextId = 5;
-  let newItemTitle = '';
-  let newItemTag = 'core';
-  let features = [
+  let nextId = state(5);
+  let newItemTitle = state('');
+  let newItemTag = state('core');
+  let features = state([
     { id: 1, title: 'Register VM Execution (256 Registers)', tag: 'core' },
     { id: 2, title: 'LIS Keyed Reconciliation', tag: 'fast' },
     { id: 3, title: 'AOT Bytecode Compiler', tag: 'aot' },
     { id: 4, title: 'Fine-Grained In-Place Updates', tag: 'core' }
-  ];
+  ]);
 
   function addItem() {
     if (!newItemTitle.trim()) return;
@@ -48,16 +48,16 @@
   }
 
   // 3. Control Flow Switch State (@switch)
-  let activeTab = 'vm';
+  let activeTab = state('vm');
 
   function selectTab(tab) {
     activeTab = tab;
   }
 
   // 4. Live Binding State
-  let liveText = 'DriftJS is blazingly fast!';
-  let fontSize = 20;
-  let textColor = '#06b6d4';
+  let liveText = state('DriftJS is blazingly fast!');
+  let fontSize = state(20);
+  let textColor = state('#06b6d4');
 </script>
 
 <div class="container">

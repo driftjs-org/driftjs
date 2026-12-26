@@ -178,17 +178,17 @@ A `.drift` component blends standard HTML markup with JavaScript state logic ins
 
 ### 1. Script Logic & State Scope (`<script>`)
 
-Declare component reactive state and functions inside a top-level `<script>` block. Any top-level variable declarations automatically become part of the component's reactive scope:
+Declare component reactive state explicitly with `state(...)` inside a top-level `<script>` block, computed values with `derived(...)`, and side effects with `effect(...)`. Plain `let` / `const` declarations are static locals and never register reactive bindings:
 
 ```html
 <script>
-  let user = "Alex";
-  let items = [
+  let user = state("Alex");
+  let items = state([
     { id: 1, text: "Build DriftJS Compiler", done: true },
     { id: 2, text: "Write Keyed LIS Reconciler", done: true },
     { id: 3, text: "Deploy Web App", done: false }
-  ];
-  let filter = "all";
+  ]);
+  let filter = state("all");
 
   function toggleItem(id) {
     items = items.map(item => item.id === id ? { ...item, done: !item.done } : item);
@@ -314,7 +314,7 @@ Stream asynchronous data with declarative suspense boundaries and fallback state
 
 ```html
 <script>
-  let userPromise = fetchUserProfile(userId);
+  let userPromise = state(fetchUserProfile(userId));
 </script>
 
 @async userPromise as user {
@@ -343,8 +343,8 @@ Import and compose child components seamlessly with props passing:
   import HeaderBar from './HeaderBar.drift';
   import TaskCard from './TaskCard.drift';
 
-  let appTitle = "Team Dashboard";
-  let activeTasks = [/* ... */];
+  let appTitle = state("Team Dashboard");
+  let activeTasks = state([/* ... */]);
 </script>
 
 <HeaderBar title={appTitle} />
@@ -364,13 +364,13 @@ Here is a complete `.drift` component combining script scope, state reactivity, 
 
 ```html
 <script>
-  let newTaskTitle = "";
-  let priority = "medium";
-  let tasks = [
+  let newTaskTitle = state("");
+  let priority = state("medium");
+  let tasks = state([
     { id: 101, title: "Configure Vite Plugin", priority: "high", done: true },
     { id: 102, title: "Optimize VM Registers", priority: "high", done: false },
     { id: 103, title: "Write Benchmarks", priority: "medium", done: false }
-  ];
+  ]);
 
   function toggleTask(id) {
     tasks = tasks.map(t => t.id === id ? { ...t, done: !t.done } : t);

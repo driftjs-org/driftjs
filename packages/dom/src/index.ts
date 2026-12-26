@@ -21,7 +21,6 @@ import {
   normalizeStyle,
   pushActiveVM,
   popActiveVM,
-  getActiveVM,
   createContext,
   provide,
   inject,
@@ -30,6 +29,11 @@ import {
   effect,
   onMount,
   onUnmount,
+  state,
+  derived,
+  props,
+  createPropsFn,
+  assignPropsToFn,
   type Context,
 } from "driftjs-shared";
 
@@ -65,74 +69,6 @@ function clearBetweenAnchors(startAnchor: Node, endAnchor: Node, vm?: DriftClien
     }
     curr = next;
   }
-}
-
-/**
- * Creates/registers a fine-grained reactive state cell value.
- */
-function state<T>(initialValue: T): T {
-  return initialValue;
-}
-
-/**
- * Creates a memoized derivation node.
- */
-function derived<T>(computeFn: () => T | any): T {
-  return typeof computeFn === 'function' ? computeFn() : computeFn;
-}
-
-/**
- * Safely copies props properties onto the props() accessor function, guarding
- * against read-only function properties like 'name' and 'length'.
- */
-function assignPropsToFn(targetFn: any, source: any): void {
-  if (!source || (typeof source !== 'object' && typeof source !== 'function')) return;
-  for (const key of Object.keys(source)) {
-    try {
-      Object.defineProperty(targetFn, key, {
-        value: source[key],
-        writable: true,
-        configurable: true,
-        enumerable: true,
-      });
-    } catch {
-      targetFn[key] = source[key];
-    }
-  }
-}
-
-/**
- * Initializes validated component props contract with fallback defaults and immutability.
- */
-function props<T = Record<string, any>>(specOrDefaults?: T): T {
-  const vm = getActiveVM();
-  const currentProps = (vm && vm.scope && vm.scope.props) || {};
-  const result: Record<string, any> = {};
-
-  const getProp = (key: string) => {
-    if (typeof currentProps === 'function') {
-      return Object.prototype.propertyIsEnumerable.call(currentProps, key) ? currentProps[key] : undefined;
-    }
-    return currentProps[key];
-  };
-
-  if (specOrDefaults && typeof specOrDefaults === 'object') {
-    for (const key of Object.keys(specOrDefaults as any)) {
-      const val = (specOrDefaults as any)[key];
-      const supplied = getProp(key);
-      if (typeof val !== 'function') {
-        result[key] = supplied !== undefined ? supplied : val;
-      } else {
-        result[key] = supplied;
-      }
-    }
-  }
-  for (const key of Object.keys(currentProps)) {
-    if (result[key] === undefined) {
-      result[key] = currentProps[key];
-    }
-  }
-  return Object.freeze(result) as T;
 }
 
 /**
@@ -1636,11 +1572,7 @@ export class DriftClientVM {
 
     // Initialize props function / container on scope
     const rawProps = (parentOptionsScope && parentOptionsScope.props) || {};
-    const propsFn = function(specOrDefaults?: any) {
-      return props(specOrDefaults);
-    };
-    assignPropsToFn(propsFn, rawProps);
-    scope.props = propsFn;
+    scope.props = createPropsFn(rawProps);
 
     this.scope = scope;
     this.module = module;

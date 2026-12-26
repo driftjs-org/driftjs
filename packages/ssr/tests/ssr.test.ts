@@ -189,8 +189,8 @@ describe('DriftServerVM (SSR Engine)', () => {
   it('renders end-to-end compiled .drift templates on the server', () => {
     const src = `
       <script>
-        let title = "Server Rendered Drift";
-        let items = ["Fast", "Zero-VDOM", "Bytecode"];
+        let title = state("Server Rendered Drift");
+        let items = state(["Fast", "Zero-VDOM", "Bytecode"]);
       </script>
       <div class="container">
         <h1>{title}</h1>
@@ -259,8 +259,8 @@ describe('DriftServerVM (SSR Engine)', () => {
   it('renders React-like style objects properly during server-side rendering', () => {
     const src = `
       <script>
-        let accentColor = '#3b82f6';
-        let radius = 12;
+        let accentColor = state('#3b82f6');
+        let radius = state(12);
       </script>
       <div 
         class="banner"
@@ -286,7 +286,7 @@ describe('DriftServerVM (SSR Engine)', () => {
   it('renders derive() computed values to string correctly in SSR', () => {
     const src = `
       <script>
-        let count = 4;
+        let count = state(4);
         let double = derive(count * 2);
         let status = derive(() => count > 0 ? 'Positive' : 'ZeroOrNegative');
       </script>
@@ -342,7 +342,7 @@ describe('DriftServerVM (SSR Engine)', () => {
 
     const sfc = `
       <script>
-        let message = "SSR Safe";
+        let message = state("SSR Safe");
 
         effect(() => {
           globalThis.__server_side_effect__();
@@ -613,7 +613,7 @@ describe('DriftServerVM (SSR Engine)', () => {
     it('serializes component inside an island container with data-drift-island and trigger attributes', () => {
       const sfc = `
         <script>
-          let initial = props.initial || 0;
+          let initial = state(props.initial || 0);
         </script>
         <div class="counter">
           <button>-</button>

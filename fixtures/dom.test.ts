@@ -211,7 +211,7 @@ describe('DriftClientVM (DOM Engine) - Reproduction Test Cases', () => {
 
     const template = `
       <script>
-        let items = [{ id: 'a', name: 'Item A' }, { id: 'b', name: 'Item B' }];
+        let items = state([{ id: 'a', name: 'Item A' }, { id: 'b', name: 'Item B' }]);
       </script>
       <ul>
         @for (item, idx) in items key item.id {
@@ -314,8 +314,8 @@ describe('DriftClientVM (DOM Engine) - Reproduction Test Cases', () => {
 
     const template = `
       <script>
-        let items = [{ id: 1, text: 'Old Text' }];
-        let clickedItem = null;
+        let items = state([{ id: 1, text: 'Old Text' }]);
+        let clickedItem = state(null);
         function handleItemClick(it) {
           clickedItem = it.text;
         }
@@ -624,7 +624,7 @@ describe('DriftClientVM (DOM Engine) - Reproduction Test Cases', () => {
 
     const template = `
       <script>
-        let show = true;
+        let show = state(true);
       </script>
       <div id="sub-wrapper">
         @if (show) {

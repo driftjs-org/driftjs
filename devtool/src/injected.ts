@@ -10,6 +10,33 @@ import type { VMSnapshot, VMRegisterSnapshot, ReactivityEvent } from '../types/b
   let vmCounter = 0;
 
   /**
+   * Serializes reactive bindings using the canonical { name, type, positions } schema.
+   * Falls back to positional PC maps for hand-crafted/legacy VM modules.
+   */
+  function serializeReactiveBindings(vm: any): VMSnapshot['reactiveBindings'] {
+    const typedBindings = vm.typedBindingsMap as Map<string, Array<{ name: string; type: string; positions: readonly number[] }>> | undefined;
+    if (typedBindings && typedBindings.size > 0) {
+      const result: VMSnapshot['reactiveBindings'] = [];
+      for (const bindings of typedBindings.values()) {
+        for (const b of bindings) {
+          result.push({
+            name: b.name,
+            type: b.type,
+            positions: Array.from(b.positions || []),
+          });
+        }
+      }
+      return result;
+    }
+    const positional = vm.reactiveBindingsMap as Map<string, number[]> | undefined;
+    return Array.from(positional?.entries() || []).map(([name, pcs]) => ({
+      name,
+      type: 'variable',
+      positions: Array.from(pcs),
+    }));
+  }
+
+  /**
    * Cycle-safe, depth-limited value sanitizer.
    * Completely immune to circular references, DOM node recursion, and deep proxy traps.
    */
@@ -204,12 +231,7 @@ import type { VMSnapshot, VMRegisterSnapshot, ReactivityEvent } from '../types/b
       name: tagName,
       scope: safeCloneScope(vm.scope),
       declaredVars: Array.from(vm.declaredVars || []),
-      reactiveBindings: Array.from((vm.reactiveBindingsMap as Map<string, number[]>)?.entries() || []).map(
-        ([v, p]) => ({
-          varName: v,
-          pcs: Array.from(p),
-        })
-      ),
+      reactiveBindings: serializeReactiveBindings(vm),
       registers: regSnapshots,
       constants: constants.slice(0, 50).map((c: any) => {
         try {

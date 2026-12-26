@@ -13,12 +13,12 @@
     ];
   }
 
-  let todos = loadTodos();
-  let newTodoText = '';
-  let filter = 'all'; // 'all' | 'active' | 'completed'
-  let editingId = null;
-  let editingText = '';
-  let nextId = todos.reduce((max, t) => Math.max(max, t.id), 0) + 1;
+  let todos = state(loadTodos());
+  let newTodoText = state('');
+  let filter = state('all'); // 'all' | 'active' | 'completed'
+  let editingId = state(null);
+  let editingText = state('');
+  let nextId = state(todos.reduce((max, t) => Math.max(max, t.id), 0) + 1);
 
   function saveTodos() {
     try {

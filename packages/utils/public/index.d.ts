@@ -19,6 +19,25 @@ declare module 'driftjs-shared' {
   /** Standard WHATWG HTML void element tag names */
   export const VOID_ELEMENTS: ReadonlySet<string>;
 
+  /** Symbol-keyed tokens for reactive primitive identification */
+  export const STATE_TOKEN: symbol;
+  export const DERIVED_TOKEN: symbol;
+  export const EFFECT_TOKEN: symbol;
+  export const PROPS_TOKEN: symbol;
+
+  /** Classification kind for a reactive binding */
+  export type ReactiveBindingKind = 'variable' | 'property' | 'derived' | 'custom';
+
+  /** Classification kind for a reactive primitive */
+  export type ReactivePrimitiveKind = 'state' | 'derived' | 'effect' | 'props';
+
+  /** Canonical function names for reactive primitives */
+  export const STATE_FN: 'state';
+  export const DERIVED_FN: 'derived';
+  export const DERIVE_FN_LEGACY: 'derive';
+  export const EFFECT_FN: 'effect';
+  export const PROPS_FN: 'props';
+
   /** Scope resolution and reactive dirty marking */
   export function setScopeValue<T = any>(targetScope: Record<string, any>, name: string, val: T): T;
   export function inScopeChain(scope: any, name: string): boolean;
@@ -55,6 +74,13 @@ declare module 'driftjs-shared' {
   export function effect(callback: () => void | (() => void) | Promise<any>): void;
   export function onMount(callback: () => void | (() => void) | Promise<any>): void;
   export function onUnmount(callback: () => void): void;
+
+  /** Shared reactive primitive factories and props contract helpers */
+  export function state<T>(initialValue: T): T;
+  export function derived<T>(computeFn: () => T | any): T;
+  export function props<T = Record<string, any>>(specOrDefaults?: T): T;
+  export function assignPropsToFn(targetFn: any, source: any): void;
+  export function createPropsFn(rawProps: any): (specOrDefaults?: any) => any;
 
   /** CSS Style normalizers */
   export function camelToKebab(str: string): string;

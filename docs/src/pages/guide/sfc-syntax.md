@@ -21,8 +21,8 @@ A typical `.drift` file consists of three parts:
   // 1. Script Block: Logic & Reactive State
   import Badge from './Badge.drift';
 
-  let title = 'Drift Component';
-  let counter = 0;
+  let title = state('Drift Component');
+  let counter = state(0);
   const isPositive = derive(() => counter > 0);
 
   function increment() {
@@ -67,12 +67,12 @@ A typical `.drift` file consists of three parts:
 The `<script>` block is executed during component scope initialization before any DOM construction.
 
 ### Variable Declarations and Reactivity
-Any `let` variable declared in `<script>` is automatically tracked for reactivity:
+State is tracked explicitly: wrap values with `state(...)` to register reactive bindings (plain `let` / `const` declarations are static):
 
 ```html
 <script>
-  let message = 'Hello World';
-  let count = 0;
+  let message = state('Hello World');
+  let count = state(0);
 
   function update() {
     // Direct assignment automatically marks 'count' as dirty

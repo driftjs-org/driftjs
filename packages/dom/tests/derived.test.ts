@@ -6,7 +6,7 @@ describe('derive() Computed / Derived State VM Reactivity', () => {
   it('renders and reactively updates derived state from direct expressions', async () => {
     const sfc = `
       <script>
-        let count = 2;
+        let count = state(2);
         let double = derive(count * 2);
         let quad = derive(double * 2);
 
@@ -51,7 +51,7 @@ describe('derive() Computed / Derived State VM Reactivity', () => {
   it('supports function block derive(() => { ... }) with multi-step logic', async () => {
     const sfc = `
       <script>
-        let score = 75;
+        let score = state(75);
         let grade = derive(() => {
           if (score >= 90) return 'A';
           if (score >= 80) return 'B';
@@ -95,7 +95,7 @@ describe('derive() Computed / Derived State VM Reactivity', () => {
   it('allows reading derived variables directly inside script functions', () => {
     const sfc = `
       <script>
-        let count = 10;
+        let count = state(10);
         let double = derive(count * 2);
 
         function getSummary() {
@@ -117,8 +117,8 @@ describe('derive() Computed / Derived State VM Reactivity', () => {
     (globalThis as any).evalCount = 0;
     const sfc = `
       <script>
-        let count = 1;
-        let other = 100;
+        let count = state(1);
+        let other = state(100);
         let expensive = derive(() => {
           globalThis.evalCount = (globalThis.evalCount || 0) + 1;
           return count * 10;

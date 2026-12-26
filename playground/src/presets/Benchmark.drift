@@ -1,7 +1,7 @@
 <script>
-  let rows = [];
-  let nextRowId = 1;
-  let lastTimeMs = 0;
+  let rows = state([]);
+  let nextRowId = state(1);
+  let lastTimeMs = state(0);
 
   function generateRows(count) {
     const start = performance.now();

@@ -211,7 +211,7 @@ describe('DriftJS Compiler - Reproduction Test Cases', () => {
   it('extractIdentifiers captures variables in optional chaining expressions', () => {
     const template = `
       <script>
-        let user = { profile: { name: 'Alice' } };
+        let user = state({ profile: { name: 'Alice' } });
       </script>
       <div>{user?.profile?.name}</div>
     `;

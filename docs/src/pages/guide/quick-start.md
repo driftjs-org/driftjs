@@ -81,7 +81,7 @@ Open `src/App.drift` in your editor:
 
 ```html
 <script>
-  let count = 0;
+  let count = state(0);
   const double = derive(() => count * 2);
 
   function increment() {

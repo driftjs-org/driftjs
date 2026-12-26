@@ -17,6 +17,11 @@ import {
   ASTNodeType,
   DriftParserError,
 } from '../types/index.js';
+import {
+  STATE_FN,
+  DERIVED_FN,
+  DERIVE_FN_LEGACY,
+} from 'driftjs-shared';
 import { extractBindingNames } from './generator.js';
 
 function getRootIdentifier(node: any): string | null {
@@ -398,8 +403,6 @@ export class DriftTransformer {
   }
 
   private triageSymbols(stmts: any[]): void {
-    let hasExplicitState = false;
-
     for (const stmt of stmts) {
       if (!stmt || typeof stmt !== 'object') continue;
 
@@ -409,16 +412,15 @@ export class DriftTransformer {
           if (
             decl.init?.type === 'CallExpression' &&
             decl.init.callee?.type === 'Identifier' &&
-            decl.init.callee.name === 'state'
+            decl.init.callee.name === STATE_FN
           ) {
-            hasExplicitState = true;
             for (const name of names) {
               this.reactiveSymbolTable.add(name);
             }
           } else if (
             decl.init?.type === 'CallExpression' &&
             decl.init.callee?.type === 'Identifier' &&
-            (decl.init.callee.name === 'derived' || decl.init.callee.name === 'derive')
+            (decl.init.callee.name === DERIVED_FN || decl.init.callee.name === DERIVE_FN_LEGACY)
           ) {
             for (const name of names) {
               this.derivedSymbolTable.add(name);
@@ -437,29 +439,6 @@ export class DriftTransformer {
         for (const spec of stmt.specifiers) {
           if (spec.local?.name) {
             this.staticSymbolTable.add(spec.local.name);
-          }
-        }
-      }
-    }
-
-    // Backward compatibility: If no explicit state() declarations were used at all,
-    // treat mutable let/var declarations as reactive (Milestone 1 behavior)
-    if (!hasExplicitState) {
-      for (const stmt of stmts) {
-        if (!stmt || typeof stmt !== 'object') continue;
-        if (stmt.type === 'VariableDeclaration' && (stmt.kind === 'let' || stmt.kind === 'var')) {
-          for (const decl of stmt.declarations || []) {
-            if (
-              decl.init?.type === 'CallExpression' &&
-              decl.init.callee?.type === 'Identifier' &&
-              (decl.init.callee.name === 'derived' || decl.init.callee.name === 'derive')
-            ) {
-              continue;
-            }
-            for (const name of extractBindingNames(decl.id)) {
-              this.reactiveSymbolTable.add(name);
-              this.staticSymbolTable.delete(name);
-            }
           }
         }
       }

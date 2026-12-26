@@ -250,8 +250,8 @@ describe('DriftJS Runtime Edge Cases & Scope Fixes', () => {
         }
         const calcSum = ([x, y = 10], ...more) => x + y + more.reduce((a, b) => a + b, 0);
 
-        let userString = formatUser({ name: 'Alice' }, 'staff', 'core');
-        let sumResult = calcSum([5], 20, 30);
+        let userString = state(formatUser({ name: 'Alice' }, 'staff', 'core'));
+        let sumResult = state(calcSum([5], 20, 30));
       </script>
       <div>{userString} - {sumResult}</div>
     `);
@@ -289,8 +289,8 @@ describe('DriftJS Runtime Edge Cases & Scope Fixes', () => {
         }
 
         const ev = new Evaluator(4);
-        let res1 = ev.calc('double', 5);
-        let res2 = ev.calc('unknown', 0);
+        let res1 = state(ev.calc('double', 5));
+        let res2 = state(ev.calc('unknown', 0));
       </script>
       <div>{res1} - {res2}</div>
     `);
@@ -306,7 +306,7 @@ describe('DriftJS Runtime Edge Cases & Scope Fixes', () => {
     const vm = new DriftClientVM();
     const mod = compile(`
       <script>
-        let role = "guest";
+        let role = state("guest");
       </script>
       <div>
         @switch role {
@@ -332,11 +332,11 @@ describe('DriftJS Runtime Edge Cases & Scope Fixes', () => {
     const vm = new DriftClientVM();
     const mod = compile(`
       <script>
-        let items = [
+        let items = state([
           { id: 1, visible: true, text: 'Item 1' },
           { id: 2, visible: false, text: 'Item 2' },
           { id: 3, visible: true, text: 'Item 3' },
-        ];
+        ]);
       </script>
       <ul>
         @for item in items key item.id {

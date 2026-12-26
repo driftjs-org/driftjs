@@ -2,7 +2,7 @@
   import ThemeToggle from '../components/ThemeToggle.drift';
 
   let { isRoot = false } = props;
-  let hideHamburger = isRoot || url === '/' || url === '';
+  let hideHamburger = state(isRoot || url === '/' || url === '');
 </script>
 
 <header class="site-header">

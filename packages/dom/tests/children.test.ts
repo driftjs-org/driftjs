@@ -102,7 +102,7 @@ describe('Custom Component Children Slot Reactivity ({children})', () => {
     const appSfc = `
       <script>
         import Layout from './Layout.drift';
-        let count = 5;
+        let count = state(5);
         function inc() {
           count++;
         }
@@ -151,7 +151,7 @@ describe('Custom Component Children Slot Reactivity ({children})', () => {
     const appSfc = `
       <script>
         import Card from './Card.drift';
-        let show = true;
+        let show = state(true);
       </script>
       <div>
         @if show {

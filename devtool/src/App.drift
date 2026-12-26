@@ -1,27 +1,27 @@
 <script>
-  let activeTab = 'scope';
-  let connected = false;
-  let driftVersion = '';
-  let vms = [];
-  let filteredVms = [];
-  let selectedVmId = '';
-  let selectedVm = null;
-  let events = [];
-  let searchQuery = '';
+  let activeTab = state('scope');
+  let connected = state(false);
+  let driftVersion = state('');
+  let vms = state([]);
+  let filteredVms = state([]);
+  let selectedVmId = state('');
+  let selectedVm = state(null);
+  let events = state([]);
+  let searchQuery = state('');
 
   // State Time-Travel / History
-  let snapshots = [];
-  let selectedSnapshotIndex = -1;
+  let snapshots = state([]);
+  let selectedSnapshotIndex = state(-1);
 
   // Interactive VM Stepper
-  let stepperPc = -1;
-  let stepperIndex = 0;
+  let stepperPc = state(-1);
+  let stepperIndex = state(0);
 
   // Performance Profiling
-  let totalFlushes = 0;
-  let avgFlushDuration = '0.00';
-  let totalPatches = 0;
-  let totalReconciles = 0;
+  let totalFlushes = state(0);
+  let avgFlushDuration = state('0.00');
+  let totalPatches = state(0);
+  let totalReconciles = state(0);
 
   export function setBridge(bridge) {
     window.__drift_bridge__ = bridge;
@@ -191,6 +191,14 @@
   function clearSearch() {
     searchQuery = '';
     updateFilteredVms();
+  }
+
+  function getScopeVarBadge(varName) {
+    const vm = selectedVm;
+    if (!vm || !vm.reactiveBindings) return '[static]';
+    const binding = vm.reactiveBindings.find(b => b.name === varName);
+    if (!binding) return '[static]';
+    return binding.type === 'derived' ? '[derived]' : '[state]';
   }
 
   function handleScopeEdit(varName, e) {
@@ -390,7 +398,10 @@
                   <tbody>
                     @for (varName, vIdx) in Object.keys(selectedVm.scope) {
                       <tr>
-                        <td style="color: var(--dt-accent); font-weight: 600;">{varName}</td>
+                        <td style="color: var(--dt-accent); font-weight: 600;">
+                          {varName}
+                          <span class="dt-tag-badge" style="margin-left: 6px; color: var(--dt-yellow);">{getScopeVarBadge(varName)}</span>
+                        </td>
                         <td style="color: var(--dt-text); word-break: break-all;">
                           {typeof selectedVm.scope[varName] === 'object' ? JSON.stringify(selectedVm.scope[varName]) : String(selectedVm.scope[varName])}
                         </td>
@@ -423,14 +434,16 @@
                   <thead>
                     <tr>
                       <th style="width: 160px;">Variable</th>
+                      <th style="width: 120px;">Reactive Type</th>
                       <th>Bytecode PC Positions</th>
                     </tr>
                   </thead>
                   <tbody>
                     @for (b, bIdx) in selectedVm.reactiveBindings {
                       <tr>
-                        <td style="color: var(--dt-yellow); font-weight: 600;">{b.varName}</td>
-                        <td style="color: var(--dt-purple);">[ {b.pcs.join(', ')} ]</td>
+                        <td style="color: var(--dt-yellow); font-weight: 600;">{b.name}</td>
+                        <td><span class="dt-tag-badge" style="color: var(--dt-yellow);">[{b.type}]</span></td>
+                        <td style="color: var(--dt-purple);">[ {b.positions.join(', ')} ]</td>
                       </tr>
                     }
                   </tbody>

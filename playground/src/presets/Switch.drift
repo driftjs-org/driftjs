@@ -1,5 +1,5 @@
 <script>
-  let activeTab = "architecture";
+  let activeTab = state("architecture");
 
   function setTab(tab) {
     activeTab = tab;

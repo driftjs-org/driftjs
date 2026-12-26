@@ -176,20 +176,20 @@ driftjs/
 │       ├── package.json
 │       └── tsconfig.json
 │
+├── devtool/               # Chrome & Firefox DevTools browser extension
 ├── playground/            # Local interactive playground for manual testing
-├── docs/
-│   ├── ISA.md             # Virtual Machine Instruction Set Architecture reference
-│   ├── BUGS.md            # Bug audit report & known defect tracking
-│   ├── TESTS.md           # Full test suite matrix
-│   ├── RESULTS.md         # Benchmark & performance test results
-│   └── TODO.md            # Feature implementation roadmap ($derived, $effect, @bind, slots)
-│
+├── benchmarks/            # Cross-framework benchmark harness & .drift scenarios
+├── examples/              # Example DriftJS applications
+├── fixtures/              # Cross-package reproduction & integration test suites
+├── docs/                  # Drift-SSG documentation site (docs/src, docs/tests)
+├── README.md              # Architecture overview, ISA table, syntax guide
+├── PLAN.md                # Milestone 2 implementation plan
+├── TODO.md                # Milestone roadmap & checklist
 ├── scripts/               # Workspace helper scripts (versioning, asset management)
 ├── package.json           # Root monorepo config (pnpm workspaces)
 ├── pnpm-workspace.yaml    # Workspace package configuration
 ├── tsconfig.json          # Root strict TypeScript config
-├── vitest.config.ts       # Root Vitest test runner config
-└── README.md
+└── vitest.config.ts       # Root Vitest test runner config
 ```
 
 ---
@@ -200,10 +200,9 @@ driftjs/
 | :----------------------- | :----------- | :------------------------------------------------------------------ |
 | **pnpm**           | `>=10.0.0` | Package manager and workspace orchestrator                          |
 | **TypeScript**     | `^7.0.2`   | Type-checking and compilation (`tsc`)                             |
-| **Vitest**         | `^4.1.10`  | Unit and integration test runner                                    |
-| **jsdom**          | `^29.1.1`  | DOM environment for headless VM browser testing                     |
-| **acorn**          | `^8.17.0`  | JavaScript parser used by compiler & transformer for AST inspection |
-| **Vite**           | `^8.1.5`   | Bundler & dev server (peer dependency of `driftjs-unplugin`)      |
+| **Vitest**         | `^5.0.2`   | Unit, integration, and Playwright browser-matrix test runner         |
+| **acorn**          | `^8.18.0`  | JavaScript parser used by compiler & transformer for AST inspection |
+| **Vite**           | `^8.3.1`   | Bundler & dev server (peer dependency of `driftjs-unplugin`)      |
 | **@clack/prompts** | `^0.9.1`   | Interactive CLI UI for`create-drift`                              |
 
 ### Key Commands
@@ -211,7 +210,7 @@ driftjs/
 ```bash
 pnpm install          # Install all workspace dependencies
 pnpm build            # Build all packages (runs `vite build` in each package)
-pnpm test             # Run full Vitest test suite (160+ unit & integration tests)
+pnpm test             # Run full Vitest test suite (1100+ unit, integration & browser tests)
 pnpm typecheck        # Type-check workspace across all packages (tsc --noEmit)
 ```
 
@@ -282,6 +281,8 @@ Enriches the raw AST prior to bytecode emission:
 
 - Parses expression strings in interpolations and directive tests into Acorn AST nodes.
 - Parses `<script>` content into Acorn statement ASTs.
+- **Symbol triage (`triageSymbols`):** only identifiers initialized with `state(...)` enter `reactiveSymbolTable`, `derived(...)`/`derive(...)` enter `derivedSymbolTable`, and all other declarations (including plain `let` / `var`) remain in `staticSymbolTable`. Plain `let` / `var` variables are **never** reactive.
+- **Mutation auto-desugaring (`desugarStatements`):** appends `__drift_mark_dirty__(name)` after assignments/updates to identifiers in `reactiveSymbolTable` only.
 - Transforms `@switch` / `@case` / `@default` trees into equivalent `@if` / `@else if` / `@else` chains.
 - Strips redundant formatting whitespace between element boundaries.
 
@@ -291,7 +292,7 @@ Converts enriched AST into a `CompiledModule`:
 
 - **Main module vs Sub-modules:** `@if` consequent/alternate branches and `@for` loop bodies are recursively compiled into isolated sub-modules placed in the constant pool.
 - **AST to JavaScript CodeGen (`astToJS`):** Transforms Acorn AST nodes into CSP-safe executable function strings stored in the constant pool under `{ __drift_fn__: ... }`.
-- **Reactive Dependency Tracking:** Inspects identifiers in expressions against `declaredVars` and records `ReactiveBinding` entries mapping variable names to bytecode PC positions.
+- **Reactive Dependency Tracking:** Inspects identifiers in expressions against the transformer symbol tables and records `ReactiveBinding` entries (`{ name, type, positions }`) mapping reactive names to bytecode PC positions.
 
 ---
 
@@ -311,7 +312,12 @@ DriftJS VM instructions are variable-length byte streams operating on 256 intern
 |   7   | `0x07` | `INTERPOLATE_TEXT` | `dstReg, exprIdx`                                                                | Dynamic Binding | Evaluates expression and creates dynamic TextNode into `dstReg`                 |
 |   12  | `0x0C` | `EXEC_SCRIPT`      | `scriptIdx`                                                                      | Scope Setup     | Executes `<script>` AST statements to initialize component scope                |
 |   13  | `0x0D` | `REACTIVE_IF`      | `parentReg, condIdx, consIdx, altIdx, depsIdx`                                   | Reactive Region | Anchors `@if` block between comment delimiters (`<!--if-->` / `<!--/if-->`)     |
-|   14  | `0x0E` | `REACTIVE_FOR`     | `parentReg, iterIdx, itemIdx, idxIdx, keyIdx, bodyIdx, depsIdx`                  | Reactive Region | Keyed `@for` loop with LIS reconciliation (`<!--for-->` / `<!--/for-->`)        |
+|   14  | `0x0E` | `REACTIVE_FOR`     | `parentReg, iterIdx, itemIdx, idxIdx, keyIdx, bodyIdx, depsIdx, ...`             | Reactive Region | Keyed `@for` loop with LIS reconciliation (`<!--for-->` / `<!--/for-->`)        |
+|   15  | `0x0F` | `MOUNT_COMPONENT`  | `dstReg, tagIdx, propsSpecIdx`                                                   | Components      | Instantiates and mounts a child SFC sub-module into `dstReg`                    |
+|   16  | `0x10` | `REACTIVE_ASYNC`   | `parentReg, promIdx, bodyIdx, fbIdx, catchIdx`                                   | Async           | Suspends and streams subtree on Promise resolution (`<!--async-->`)             |
+|   17  | `0x11` | `REACTIVE_SWITCH`  | `parentReg, discIdx, casesIdx, defaultIdx, depsIdx`                              | Reactive Region | Pattern matches discriminant expression to case branches                        |
+
+Canonical opcode definitions live in `packages/compiler/types/opcodes.ts`.
 
 ---
 
@@ -388,9 +394,10 @@ DriftJS VM instructions are variable-length byte streams operating on 256 intern
 3. **ESM Imports:** Always use explicit `.js` extensions in import paths across all TypeScript modules (`import { ... } from './lexer.js'`).
 4. **No `with` Statements:** Transpiled JavaScript strings emitted by `astToJS` must never use `with (scope)`. Identifier lookups must explicitly query the scope chain.
 5. **No Direct DOM Manipulation in Core VM Loop:** Keep DOM construction logic abstracted to ensure SSR / Client VM architectural symmetry.
-6. **Report Bugs in `docs/BUGS.md`:** Any newly discovered defects, type errors, or spec mismatches should be documented with severity and reproduction in [`docs/BUGS.md`](file:///home/hrutav-modha/Documents/driftjs/docs/BUGS.md).
+6. **Report Bugs:** Any newly discovered defects, type errors, or spec mismatches should be documented with severity and reproduction in `TODO.md` or a regression test in `fixtures/`. (There is no `docs/BUGS.md` in this repository.)
 7. **Author Components as `.drift` SFC Files:** Whenever the context calls for creating, providing, or testing DriftJS components (for libraries, plugins, UI features, or templates), author them as declarative `.drift` Single File Components combining `<script>` logic and template markup, processed through the `driftjs-compiler` pipeline (`compile()` / `driftjs-unplugin`). Do not hand-craft raw VM bytecode arrays or manually construct `CompiledModule` objects in TypeScript or JavaScript files.
 8. **No Code Duplication (DRY & Single Source of Truth):** Never duplicate logic, algorithms, constants, or helper routines across packages or within the same module. Whenever a utility, constant, or algorithmic pattern is needed in multiple locations, abstract it into a shared module and reuse it. Always maintain a single source of truth across the monorepo instead of creating parallel, divergent, or copy-pasted implementations.
 9. **No Redundant Re-implementations (Leverage Native Runtime & Ecosystem Capabilities):** Never author custom implementations for functionality, algorithms, data structures, or file/string operations that are already natively provided by modern JavaScript/TypeScript runtimes, standard platform APIs, or existing workspace packages. Always leverage established runtime built-ins and dependencies instead of reinventing them.
+10. **Explicit State Registration:** `state(...)` is the only mechanism for registering reactive state. Never rely on `let` / `var` declarations being treated as reactive; shared reactive primitive helpers live in `driftjs-shared` (`packages/utils/src/reactivity.ts`) and must be reused by all runtimes.
 
 

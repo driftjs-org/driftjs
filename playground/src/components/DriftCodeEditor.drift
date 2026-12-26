@@ -6,26 +6,26 @@
   import './DriftCodeEditor.css';
 
   // Props
-  let width = props.width || '100%';
-  let height = props.height || '500px';
-  let code = props.code || '';
-  let theme = props.theme || 'dark';
+  let width = state(props.width || '100%');
+  let height = state(props.height || '500px');
+  let code = state(props.code || '');
+  let theme = state(props.theme || 'dark');
 
   // State
-  let activeTab = 'preview'; // 'preview' | 'console'
-  let compileStatus = 'compiling'; // 'idle' | 'compiling' | 'success' | 'error'
-  let compileDuration = 0;
-  let errorMessage = '';
-  let errorLocation = '';
+  let activeTab = state('preview'); // 'preview' | 'console'
+  let compileStatus = state('compiling'); // 'idle' | 'compiling' | 'success' | 'error'
+  let compileDuration = state(0);
+  let errorMessage = state('');
+  let errorLocation = state('');
 
-  let consoleLogs = [];
-  let nextLogId = 1;
+  let consoleLogs = state([]);
+  let nextLogId = state(1);
 
-  let editorInstance = null;
-  let editorInitStarted = false;
-  let compileDebounceTimer = null;
-  let editorContainerId = 'drift-editor-' + Math.random().toString(36).substring(2, 9);
-  let previewContainerId = 'drift-preview-' + Math.random().toString(36).substring(2, 9);
+  let editorInstance = state(null);
+  let editorInitStarted = state(false);
+  let compileDebounceTimer = state(null);
+  let editorContainerId = state('drift-editor-' + Math.random().toString(36).substring(2, 9));
+  let previewContainerId = state('drift-preview-' + Math.random().toString(36).substring(2, 9));
 
   function pushLog(type, args) {
     const text = args

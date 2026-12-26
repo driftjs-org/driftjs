@@ -1,6 +1,6 @@
 <script>
-  let count = 0;
-  let step = 1;
+  let count = state(0);
+  let step = state(1);
   const double = derive(() => count * 2);
   const isNegative = derive(() => count < 0);
   const isPositive = derive(() => count > 0);

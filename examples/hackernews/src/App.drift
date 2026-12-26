@@ -1,10 +1,10 @@
 <script>
   // Initial state passed from SSR scope or default fallbacks
-  let currentTab = typeof scope !== 'undefined' && scope.currentTab ? scope.currentTab : 'top';
-  let activeStoryId = typeof scope !== 'undefined' && scope.activeStoryId ? scope.activeStoryId : null;
-  let newCommentText = '';
+  let currentTab = state(typeof scope !== 'undefined' && scope.currentTab ? scope.currentTab : 'top');
+  let activeStoryId = state(typeof scope !== 'undefined' && scope.activeStoryId ? scope.activeStoryId : null);
+  let newCommentText = state('');
 
-  let stories = typeof scope !== 'undefined' && scope.stories ? scope.stories : [
+  let stories = state(typeof scope !== 'undefined' && scope.stories ? scope.stories : [
     {
       id: 101,
       title: 'DriftJS: Register-VM Reactivity and AOT Compilation',
@@ -85,9 +85,9 @@
       upvoted: false,
       comments: []
     }
-  ];
+  ]);
 
-  let nextCommentId = 2000;
+  let nextCommentId = state(2000);
 
   function upvote(id) {
     stories = stories.map(s => {

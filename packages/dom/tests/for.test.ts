@@ -7,10 +7,10 @@ describe('DriftJS @for Directive Integration Suite', () => {
   it('renders initial list and reactively adds items on button click', () => {
     const src = `
       <script>
-        let items = [
+        let items = state([
           { id: 1, text: 'Item 1' },
           { id: 2, text: 'Item 2' }
-        ];
+        ]);
         function addItem() {
           items = items.concat({ id: 3, text: 'Item 3' });
         }
@@ -48,11 +48,11 @@ describe('DriftJS @for Directive Integration Suite', () => {
   it('reactively removes items and cleans up DOM nodes', () => {
     const src = `
       <script>
-        let items = [
+        let items = state([
           { id: 10, name: 'Alice' },
           { id: 20, name: 'Bob' },
           { id: 30, name: 'Charlie' }
-        ];
+        ]);
         function removeBob() {
           items = items.filter(i => i.id !== 20);
         }
@@ -92,11 +92,11 @@ describe('DriftJS @for Directive Integration Suite', () => {
   it('preserves DOM node identity across keyed row swaps (LIS reconciler)', () => {
     const src = `
       <script>
-        let rows = [
+        let rows = state([
           { id: 1, label: 'First' },
           { id: 2, label: 'Second' },
           { id: 3, label: 'Third' }
-        ];
+        ]);
         function swap() {
           const next = rows.slice();
           const tmp = next[0];
@@ -143,7 +143,7 @@ describe('DriftJS @for Directive Integration Suite', () => {
   it('supports unkeyed loops with strict index fallback', () => {
     const src = `
       <script>
-        let fruits = ['Apple', 'Banana', 'Cherry'];
+        let fruits = state(['Apple', 'Banana', 'Cherry']);
         function updateBanana() {
           const next = fruits.slice();
           next[1] = 'Blueberry';
@@ -180,7 +180,7 @@ describe('DriftJS @for Directive Integration Suite', () => {
   it('binds item and index variables in @for loop header', () => {
     const src = `
       <script>
-        let tasks = ['Design', 'Develop', 'Deploy'];
+        let tasks = state(['Design', 'Develop', 'Deploy']);
       </script>
       <div>
         <ul>
@@ -210,7 +210,7 @@ describe('DriftJS @for Directive Integration Suite', () => {
   it('handles transitions between populated list and empty list', () => {
     const src = `
       <script>
-        let items = [1, 2, 3];
+        let items = state([1, 2, 3]);
         function clear() { items = []; }
         function populate() { items = [4, 5]; }
       </script>
@@ -247,11 +247,11 @@ describe('DriftJS @for Directive Integration Suite', () => {
   it('correctly moves items to the tail of a keyed list when refNode is null (BUG-008)', () => {
     const src = `
       <script>
-        let items = [
+        let items = state([
           { id: 'a', text: 'A' },
           { id: 'b', text: 'B' },
           { id: 'c', text: 'C' }
-        ];
+        ]);
         function moveHeadToTail() {
           items = [
             { id: 'b', text: 'B' },
@@ -297,10 +297,10 @@ describe('DriftJS @for Directive Integration Suite', () => {
   it('preserves row DOM element and TextNode identity during in-place item updates via persistent register frames', () => {
     const src = `
       <script>
-        let items = [
+        let items = state([
           { id: 1, text: 'Item 1' },
           { id: 2, text: 'Item 2' }
-        ];
+        ]);
         function updateFirstItem() {
           items = [
             { id: 1, text: 'Item 1 - Modified' },
@@ -349,12 +349,12 @@ describe('DriftJS @for Directive Integration Suite', () => {
   it('fast-patches row dynamic attributes and classes in O(1) via pinned row registers', () => {
     const src = `
       <script>
-        let items = [
+        let items = state([
           { id: 1, name: 'User 1' },
           { id: 2, name: 'User 2' },
           { id: 3, name: 'User 3' }
-        ];
-        let selectedId = 1;
+        ]);
+        let selectedId = state(1);
         function selectUser3() {
           selectedId = 3;
         }
@@ -400,12 +400,12 @@ describe('DriftJS @for Directive Integration Suite', () => {
 
     const src = `
       <script>
-        let items = [
+        let items = state([
           { id: 1, name: 'Alpha' },
           { id: 2, name: 'Beta' },
           { id: 3, name: 'Gamma' }
-        ];
-        let selectedId = 1;
+        ]);
+        let selectedId = state(1);
         function selectTwo() {
           selectedId = 2;
         }
@@ -465,11 +465,11 @@ describe('DriftJS @for Directive Integration Suite', () => {
 
     const src = `
       <script>
-        let items = [
+        let items = state([
           { id: 1, text: 'First 1' },
           { id: 1, text: 'Duplicate 1' },
           { id: 2, text: 'Second' }
-        ];
+        ]);
       </script>
       <ul>
         @for item in items key item.id {
@@ -502,10 +502,10 @@ describe('DriftJS @for Directive Integration Suite', () => {
   it('preserves child DOM node identity and child element state during keyed row patch (no wipe)', () => {
     const src = `
       <script>
-        let items = [
+        let items = state([
           { id: 1, text: 'Item 1' },
           { id: 2, text: 'Item 2' }
-        ];
+        ]);
         function updateItemOne() {
           items = [
             { id: 1, text: 'Item 1 Updated' },
@@ -564,8 +564,8 @@ describe('DriftJS @for Directive Integration Suite', () => {
     it('does NOT overwrite parent scope variable with plain identifier loop item', () => {
       const src = `
         <script>
-          let item = 'outer-item';
-          let items = ['a', 'b', 'c'];
+          let item = state('outer-item');
+          let items = state(['a', 'b', 'c']);
         </script>
         <div>
           <div id="parent-before">{item}</div>
@@ -601,11 +601,11 @@ describe('DriftJS @for Directive Integration Suite', () => {
     it('does NOT overwrite parent scope variable with destructured loop item', () => {
       const src = `
         <script>
-          let name = 'parent-name';
-          let users = [
+          let name = state('parent-name');
+          let users = state([
             { id: 1, name: 'Alice' },
             { id: 2, name: 'Bob' }
-          ];
+          ]);
         </script>
         <div>
           <span id="parent-name">{name}</span>
@@ -640,8 +640,8 @@ describe('DriftJS @for Directive Integration Suite', () => {
     it('does NOT overwrite parent scope variable with loop index variable', () => {
       const src = `
         <script>
-          let idx = 999;
-          let list = ['x', 'y'];
+          let idx = state(999);
+          let list = state(['x', 'y']);
         </script>
         <div>
           <span id="outer-idx">{idx}</span>

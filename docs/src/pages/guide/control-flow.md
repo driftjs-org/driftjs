@@ -17,7 +17,7 @@ Conditionals are declared using `@if`, `@else if`, and `@else`. Each branch bloc
 
 ```html
 <script>
-  let role = 'admin';
+  let role = state('admin');
 </script>
 
 <div class="user-panel">
@@ -37,7 +37,7 @@ Try switching branches live:
 
 ```drift exe
 <script>
-  let role = 'admin';
+  let role = state('admin');
   const roles = ['admin', 'editor', 'user'];
 
   function cycle() {
@@ -74,10 +74,10 @@ The `@for` directive renders iterables with automatic Longest Increasing Subsequ
 ### Basic Syntax
 ```html
 <script>
-  let todos = [
+  let todos = state([
     { id: 1, title: 'Learn Register VM', done: true },
     { id: 2, title: 'Build Docs Site', done: false },
-  ];
+  ]);
 </script>
 
 <ul>
@@ -115,11 +115,11 @@ Try the keyed `@for` list live — add tasks and toggle completion:
 
 ```drift exe
 <script>
-  let todos = [
+  let todos = state([
     { id: 1, title: 'Learn Register VM', done: true },
     { id: 2, title: 'Build Docs Site', done: false },
     { id: 3, title: 'Ship to Production', done: false },
-  ];
+  ]);
 
   function toggle(id) {
     todos = todos.map(t => t.id === id ? { ...t, done: !t.done } : t);
@@ -154,7 +154,7 @@ Pattern match against a discriminant expression with `@switch`, `@case`, and `@d
 
 ```html
 <script>
-  let status = 'loading';
+  let status = state('loading');
 </script>
 
 <div class="status-container">
@@ -181,7 +181,7 @@ Try it live:
 
 ```drift exe
 <script>
-  let status = 'loading';
+  let status = state('loading');
   const states = ['loading', 'success', 'error', 'idle'];
 
   function next() {
@@ -219,7 +219,7 @@ Handle asynchronous Promises natively in your template with `@async`, `@fallback
 
 ```html
 <script>
-  let fetchUserPromise = fetch('/api/user').then((res) => res.json());
+  let fetchUserPromise = state(fetch('/api/user').then((res) => res.json()));
 </script>
 
 <div class="profile-card">

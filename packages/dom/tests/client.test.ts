@@ -148,7 +148,7 @@ describe('DriftClientVM', () => {
   it('correctly updates @if / @else if / @else chain when resetting count to 0', () => {
     const src = `
       <script>
-        let count = 0;
+        let count = state(0);
       </script>
       <div>
         <p class="status">
@@ -349,10 +349,10 @@ describe('DriftClientVM', () => {
   it('renders nested @for loops correctly', () => {
     const src = `
       <script>
-        let categories = [
+        let categories = state([
           { name: 'Fruits', items: ['Apple', 'Banana'] },
           { name: 'Veggies', items: ['Carrot'] }
-        ];
+        ]);
       </script>
       <div>
         @for cat in categories {
@@ -394,7 +394,7 @@ describe('DriftClientVM', () => {
   it('uses a single delegated event listener on document for thousands of items', () => {
     const src = `
       <script>
-        let count = 0;
+        let count = state(0);
         function inc() { count++; }
       </script>
       <div>
@@ -465,8 +465,8 @@ describe('DriftClientVM', () => {
   it('updates list history on click event in template component', () => {
     const src = `
       <script>
-        let count = 0;
-        let history = [];
+        let count = state(0);
+        let history = state([]);
 
         function increment() {
           count++; 
@@ -508,11 +508,11 @@ describe('DriftClientVM', () => {
   it('updates modified list item in-place without touching unchanged DOM nodes', () => {
     const src = `
       <script>
-        let items = [
+        let items = state([
           { id: 1, text: 'Item 1' },
           { id: 2, text: 'Item 2' },
           { id: 3, text: 'Item 3' }
-        ];
+        ]);
       </script>
       <div>
         <ul>
@@ -560,7 +560,7 @@ describe('DriftClientVM', () => {
   it('re-renders @switch directive reactively when discriminant state variable changes', () => {
     const src = `
       <script>
-        let mode = 'all';
+        let mode = state('all');
       </script>
       <div>
         @switch mode {
@@ -606,8 +606,8 @@ describe('DriftClientVM', () => {
     it('renders @for nested inside @if and switches cleanly when outer condition toggles', () => {
       const src = `
         <script>
-          let showList = true;
-          let items = ['Alpha', 'Beta', 'Gamma'];
+          let showList = state(true);
+          let items = state(['Alpha', 'Beta', 'Gamma']);
         </script>
         <div id="root">
           @if showList {
@@ -653,7 +653,7 @@ describe('DriftClientVM', () => {
     it('handles @if nested inside @for loop and re-evaluates conditionals per row on item/condition updates', () => {
       const src = `
         <script>
-          let numbers = [1, 2, 3, 4, 5];
+          let numbers = state([1, 2, 3, 4, 5]);
           let filterMode = 'even';
         </script>
         <div id="root">
@@ -690,12 +690,12 @@ describe('DriftClientVM', () => {
     it('handles 4-level ultra-nested control flow (@if -> @for -> @if -> @switch) and maintains reactivity', () => {
       const src = `
         <script>
-          let activeSection = 'users';
-          let users = [
+          let activeSection = state('users');
+          let users = state([
             { id: 1, name: 'Alice', role: 'admin', active: true },
             { id: 2, name: 'Bob', role: 'user', active: false },
             { id: 3, name: 'Charlie', role: 'guest', active: true }
-          ];
+          ]);
         </script>
         <div id="app">
           @if activeSection === 'users' {
@@ -771,9 +771,9 @@ describe('DriftClientVM', () => {
     it('handles 3-level deep self-nested @if inside @if inside @if', () => {
       const src = `
         <script>
-          let outer = true;
-          let mid = true;
-          let inner = true;
+          let outer = state(true);
+          let mid = state(true);
+          let inner = state(true);
         </script>
         <div>
           @if outer {
@@ -817,10 +817,10 @@ describe('DriftClientVM', () => {
     it('handles self-nested @for inside @for (2D matrix grid)', () => {
       const src = `
         <script>
-          let matrix = [
+          let matrix = state([
             [1, 2],
             [3, 4]
-          ];
+          ]);
         </script>
         <div>
           @for row in matrix {
@@ -856,8 +856,8 @@ describe('DriftClientVM', () => {
     it('handles self-nested @switch inside @switch and re-evaluates both discriminants reactively', () => {
       const src = `
         <script>
-          let outer = 'a';
-          let inner = 'x';
+          let outer = state('a');
+          let inner = state('x');
         </script>
         <div>
           @switch outer {
@@ -1062,8 +1062,8 @@ describe('DriftClientVM', () => {
   it('triggers reactive updates when state is mutated from event handlers inside @for loop items', () => {
     const src = `
       <script>
-        let count = 0;
-        let items = [1, 2, 3];
+        let count = state(0);
+        let items = state([1, 2, 3]);
         function inc() {
           count++;
         }
@@ -1131,7 +1131,7 @@ describe('DriftClientVM', () => {
   it('triggers reactive updates when mutating nested object properties and array elements', () => {
     const src = `
       <script>
-        let user = { name: 'Alice', age: 25 };
+        let user = state({ name: 'Alice', age: 25 });
         function updateName() {
           user.name = 'Bob';
         }
@@ -1173,7 +1173,7 @@ describe('DriftClientVM', () => {
   it('triggers reactive updates on arrays via contractual reassignment', () => {
     const src = `
       <script>
-        let items = ['Buy milk'];
+        let items = state(['Buy milk']);
         function addViaReassign() {
           items.push('Walk dog');
           items = items;
@@ -1225,8 +1225,8 @@ describe('DriftClientVM', () => {
   it('triggers reactive updates on destructuring assignments', () => {
     const src = `
       <script>
-        let first = 'Initial';
-        let second = 'State';
+        let first = state('Initial');
+        let second = state('State');
         function swap() {
           [first, second] = ['Swapped1', 'Swapped2'];
         }
@@ -1262,7 +1262,7 @@ describe('DriftClientVM', () => {
   it('cleans up reactive regions and document event listeners on unmount()', () => {
     const src = `
       <script>
-        let count = 0;
+        let count = state(0);
         function inc() { count++; }
       </script>
       <div>
@@ -1295,8 +1295,8 @@ describe('DriftClientVM', () => {
   it('unregisters child regions recursively when nested @if / @for blocks toggle off', () => {
     const src = `
       <script>
-        let show = true;
-        let items = [1, 2, 3];
+        let show = state(true);
+        let items = state([1, 2, 3]);
       </script>
       <div>
         @if show {
@@ -1343,10 +1343,10 @@ describe('DriftClientVM', () => {
   it('supports React-like style objects with reactive updates', () => {
     const src = `
       <script>
-        let bgColor = '#3b82f6';
-        let radius = 12;
-        let pad = 20;
-        let isVisible = true;
+        let bgColor = state('#3b82f6');
+        let radius = state(12);
+        let pad = state(20);
+        let isVisible = state(true);
       </script>
       <div 
         class="card"
@@ -1396,8 +1396,8 @@ describe('DriftClientVM', () => {
   it('correctly evaluates dynamic expression props passed to components', () => {
     const childSrc = `
       <script>
-        let label = props.label || '';
-        let to = props.to || '';
+        let label = state(props.label || '');
+        let to = state(props.to || '');
       </script>
       <a href={to}>{label}</a>
     `;
@@ -1408,7 +1408,7 @@ describe('DriftClientVM', () => {
 
     const parentSrc = `
       <script>
-        let p = { id: 'ada', name: 'Ada' };
+        let p = state({ id: 'ada', name: 'Ada' });
       </script>
       <div>
         <Link to={'/pioneers/' + p.id} label={'View Profile →'} />

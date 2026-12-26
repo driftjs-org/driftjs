@@ -30,7 +30,7 @@ export interface VMSnapshot {
   name: string;
   scope: Record<string, any>;
   declaredVars: string[];
-  reactiveBindings: Array<{ varName: string; pcs: number[] }>;
+  reactiveBindings: Array<{ name: string; type: string; positions: number[] }>;
   registers: VMRegisterSnapshot[];
   constants: any[];
   bytecode: DisassembledInstruction[];

@@ -42,7 +42,7 @@ describe('driftjs-unplugin – Universal Build Tool Plugin', () => {
     it('compiles a .drift Single File Component into valid ESM code', () => {
       const source = `
         <script>
-          let count = 0;
+          let count = state(0);
           function increment() { count++; }
         </script>
         <button onclick={increment}>Count: {count}</button>
@@ -61,7 +61,7 @@ describe('driftjs-unplugin – Universal Build Tool Plugin', () => {
       const source = `
         <script>
           import Header from './Header.drift';
-          let title = "Universal Unplugin";
+          let title = state("Universal Unplugin");
         </script>
         <Header title={title} />
       `;

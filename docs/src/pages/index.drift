@@ -3,8 +3,8 @@
   import RegisterVmVisualizer from '../components/RegisterVmVisualizer.drift';
   import { DriftCodeEditor } from 'driftjs-playground';
 
-  let homeCounterCode = `<script>
-  let count = 0;
+  let homeCounterCode = state(`<script>
+  let count = state(0);
   const double = derive(() => count * 2);
 
   function inc() {
@@ -53,7 +53,7 @@
     border-color: #0284c7;
   }
   .congrats { color: #10b981; font-weight: 700; margin-top: 1rem; }
-</style>`;
+</style>`);
 </script>
 
 <div class="landing-container">

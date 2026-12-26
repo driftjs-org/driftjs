@@ -40,9 +40,10 @@ export interface SwitchCaseSpec {
 }
 
 /**
- * Classification kind for a reactive binding.
+ * Classification kind for a reactive binding (single source of truth: driftjs-shared).
  */
-export type ReactiveBindingKind = 'variable' | 'property' | 'derived' | 'custom';
+import type { ReactiveBindingKind } from 'driftjs-shared';
+export type { ReactiveBindingKind };
 
 /**
  * Describes which bytecode PC positions reference a declared variable,
